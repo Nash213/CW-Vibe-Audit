@@ -353,3 +353,27 @@ other `AC*` failures.
 **Deviation.** The freeze was planned for 20 Nov. The official batch ran before these checks
 existed, so tests for all four apps must be re-run (g1 because the AC5 list changed and
 AC6 to AC9 are new).
+
+## 2026-11-28 — Second-rating sample: seed 3226, stratified by app (Wuth, N-8)
+
+**Decision.** `tools/sample_second.py` (`make second`) draws the protocol's 20% sample
+for second rating with **seed 3226** (the same number as the generation seed).
+
+- **Strata.** One per app within each kind. Each kind has its own sheet, so both kinds
+  are represented. Per stratum the sample is ceil(0.2 × n), at least 1, so every app
+  gets at least 20%.
+- **Reproducible.** Items are sorted by id, and each stratum's generator is seeded
+  from `"3226:<kind>:<app>"`. The draw depends only on the seed and that stratum's
+  items, not on row order or on the other apps. Re-running gives identical files.
+- **Blind to labels.** The draw reads item ids only, so it was made on 28 Nov before
+  any primary label existed. Labels cannot steer it. Protocol section 6 says "after
+  all primary labels exist". That ordering only matters for blinding, and the second
+  sheets hide the first label anyway.
+- **Result.** Findings: 79 of 388 (g1 9/44, g2 20/100, g3 35/171, g4 15/73).
+  Transitions: 13 of 55 (g1 5/21, g3 5/23, g4 3/11). g2 has no pass→fail transition,
+  so it has no transition stratum.
+- **Files.** `results/sheets/sample_findings.csv` and `sample_transitions.csv` list the
+  sampled ids. `findings_second.xlsx` (Faris) and `transitions_second.xlsx` (Wuth) are
+  the second-rater sheets, with label and note blank.
+- A different seed needs a new entry here. Otherwise the agreement figures cannot be
+  re-derived.
