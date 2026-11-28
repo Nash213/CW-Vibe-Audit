@@ -116,6 +116,14 @@ and date it when it is unblocked.
       boot status is real.
 - [x] **Label sheets** in `results/sheets/` (`make sheets`): findings, 388 Semgrep keys
       (under the 400 cut, so all severities; no Gitleaks keys); transitions, 55 rows.
+- [ ] **Re-test with the frozen probe (team decision).** Nazrul's AC6–AC9 and new AC5 list
+      (DECISIONS.md, 28 Nov) change `tests_version` for all four apps, so all 85
+      checkpoints need re-testing. Tool ready: `make retest PY=python3` on WSL
+      (`assess_batch.py --retest`: boot and tests only, scans kept, resumable, flags
+      `BOOT_CHANGED`), then `make ingest`, `make sheets` (transitions), `make second`.
+      Trial on `g1/ABCD/r0`: 53 s, boot ok, old 28 tests unchanged, AC6/AC9 pass and
+      AC7/AC8 fail at baseline. Estimated 1–1.5 h for the batch. Jarred and Wuth label
+      transitions only after this; the findings sheets are not affected.
 - [ ] **Labelling.** Nazrul: findings. Jarred: transitions. Faris: causes for the 27
       non-booted checkpoints and `cause_guess` in `triage.csv`.
 - [x] **Second-rating sample (N-8).** `make second` (`tools/sample_second.py`), seed 3226

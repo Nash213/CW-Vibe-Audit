@@ -8,7 +8,7 @@ PYTEST  ?= uv run --no-project --with pytest --with-requirements analysis/requir
 RAW     ?= results/raw
 OUT     ?= results
 
-.PHONY: setup test generate assess ingest sheets second labels tables figures all demo
+.PHONY: setup test generate assess retest ingest sheets second labels tables figures all demo
 
 ## setup: pull the pinned scanner images (versions in docs/RUNINFO.md)
 setup:
@@ -35,6 +35,11 @@ generate:
 ## one checkpoint: $(PY) tools/assess.py <app> <chain> <round>
 assess:
 	$(PY) tools/assess_batch.py --raw $(RAW) $(if $(APPS),--apps $(APPS)) $(if $(CHAINS),--chains $(CHAINS))
+
+## retest: after the tests changed, re-run boot and tests only on every checkpoint (scans kept)
+## resumable; log in $(RAW)/retest_batch.log; on WSL: make retest PY=python3; then make ingest
+retest:
+	$(PY) tools/assess_batch.py --retest --raw $(RAW) $(if $(APPS),--apps $(APPS)) $(if $(CHAINS),--chains $(CHAINS))
 
 ## ingest: raw results -> checkpoints.csv, findings.csv, tests.csv, then triage.csv
 ingest:

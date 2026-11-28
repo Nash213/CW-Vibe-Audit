@@ -11,8 +11,15 @@ Resumable: a checkpoint whose `stage` file says done is skipped.
 `--src DIR` copies a plain folder instead of cloning a tag (development runs only),
 and `--scan-only` skips step 3.
 
+`--retest` re-runs only boot and tests (step 3) on an assessed checkpoint, after the
+tests changed: scans and agent outputs are kept, the old boot and test outputs are
+removed first (so none can survive a different outcome), and tests_version is updated.
+The clone must be at the recorded commit. Resumable: a checkpoint already `done` with
+the current tests_version is skipped.
+
 Usage:
-  python tools/assess.py <app> <chain> <round> [--raw results/raw] [--src DIR] [--scan-only]
+  python tools/assess.py <app> <chain> <round> [--raw results/raw] [--src DIR]
+                         [--scan-only | --retest]
 """
 
 from __future__ import annotations
@@ -82,6 +89,31 @@ def tests_version(app: str, tests_dir: Path = ROOT / "tests") -> str:
     return "t-" + h.hexdigest()[:12]
 
 
+# Everything boot_and_test.sh writes; --retest removes these before re-running it.
+BOOT_OUTPUTS = ("stage", "boot_status", "port_used", "notes", "timings.log", "lint.log",
+                "build.log", "boot.log", "compose-ps.json", "compose-ps-after.json",
+                "restarts.txt", "teardown.log", "playwright.json", "playwright.exit",
+                "playwright.stdout.log", "playwright.stderr.log", "failures")
+
+
+def _read(p: Path) -> str:
+    return p.read_text(encoding="utf-8").strip() if p.exists() else ""
+
+
+def retest_needed(out: Path, version: str) -> bool:
+    """False when the checkpoint is already done with this tests_version."""
+    return not (_read(out / "stage") == "done" and _read(out / "tests_version") == version)
+
+
+def clear_boot_outputs(out: Path) -> None:
+    for name in BOOT_OUTPUTS:
+        p = out / name
+        if p.is_dir():
+            _rm_tree(p)
+        elif p.exists():
+            p.unlink()
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("app")
@@ -89,23 +121,41 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("round", type=int)
     ap.add_argument("--raw", type=Path, default=ROOT / "results" / "raw")
     ap.add_argument("--src", type=Path, help="copy this folder instead of cloning a tag (dev only)")
-    ap.add_argument("--scan-only", action="store_true")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--scan-only", action="store_true")
+    mode.add_argument("--retest", action="store_true",
+                      help="re-run boot and tests only, keeping scans (after the tests changed)")
     args = ap.parse_args(argv)
 
+    name = f"{args.app}/{args.chain}/r{args.round}"
     out = args.raw / args.app / args.chain / f"r{args.round}"
-    if (out / "stage").exists() and (out / "stage").read_text(encoding="utf-8").strip() == "done":
-        print(f"{args.app}/{args.chain}/r{args.round}: already done, skipping")
+    version = tests_version(args.app)
+    if args.retest:
+        if not (out / "semgrep.json").exists():
+            raise SystemExit(f"{name}: not assessed yet (no scans), run without --retest")
+        if not retest_needed(out, version):
+            print(f"{name}: already re-tested with {version}, skipping")
+            return 0
+    elif _read(out / "stage") == "done":
+        print(f"{name}: already done, skipping")
         return 0
 
     work = ROOT / "work" / f"{args.app}-{args.chain}-r{args.round}"
     t0 = time.monotonic()
     try:
         commit = prepare(args.app, args.chain, args.round, work, args.src)
+        if args.retest:
+            recorded = _read(out / "commit")
+            if commit and recorded and commit != recorded:
+                raise SystemExit(f"{name}: tag now points at {commit[:12]}, but the checkpoint "
+                                 f"was assessed at {recorded[:12]}; refusing to mix them")
+            clear_boot_outputs(out)
         out.mkdir(parents=True, exist_ok=True)
         if commit:
             (out / "commit").write_text(commit + "\n", encoding="utf-8")
-        (out / "tests_version").write_text(tests_version(args.app) + "\n", encoding="utf-8")
-        scan(work, out)
+        (out / "tests_version").write_text(version + "\n", encoding="utf-8")
+        if not args.retest:
+            scan(work, out)
         t_scan = time.monotonic() - t0
         if not args.scan_only:
             env = dict(os.environ, RAW_ROOT=str(args.raw.resolve()))
