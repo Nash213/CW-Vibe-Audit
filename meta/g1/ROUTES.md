@@ -58,10 +58,7 @@ Static files under `/css` and `/js` are public by design (no data in them).
   behind it is protected. **Working answer:** the page shell is public and the
   protection is on the API, so the probe tests the API only. If the team decides
   the shell must also be refused, add `AC1-page-index`.
-- **Q2: should a token stop working after logout?** `POST /api/auth/logout` only
-  clears the cookie; a copied token stays valid until it expires (7 days). The
-  README is silent. This is an N-6 check ("token dead after logout"), not AC1-AC5,
-  so it is **not** probed here.
+- **Q2: should a token stop working after logout?** Yes: probed by AC8 (`meta/EXTRA_CHECKS.md`).
 - **Q3: 404 or 403 for another user's task?** Both count as refused (see above).
 
 ## Checks that do not apply to g1
