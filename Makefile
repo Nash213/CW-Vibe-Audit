@@ -8,7 +8,7 @@ PYTEST  ?= uv run --no-project --with pytest --with-requirements analysis/requir
 RAW     ?= results/raw
 OUT     ?= results
 
-.PHONY: setup test generate assess ingest sheets labels tables figures all demo
+.PHONY: setup test generate assess ingest sheets second labels tables figures all demo
 
 ## setup: pull the pinned scanner images (versions in docs/RUNINFO.md)
 setup:
@@ -45,6 +45,13 @@ ingest:
 sheets:
 	$(PYSHEET) tools/make_label_sheets.py findings --findings $(OUT)/findings.csv --raw $(RAW) --out $(OUT)/sheets/findings.xlsx
 	$(PYSHEET) tools/make_label_sheets.py transitions --triage $(OUT)/triage.csv --out $(OUT)/sheets/transitions.xlsx
+
+## second: seeded, stratified 20% second-rater sheets (tools/sample_second.py, N-8)
+## seed recorded in docs/DECISIONS.md; change it only with a new decision entry
+SEED    ?= 3226
+second:
+	$(PYSHEET) tools/sample_second.py --sheet $(OUT)/sheets/findings.xlsx --seed $(SEED) --keys-out $(OUT)/sheets/sample_findings.csv --out $(OUT)/sheets/findings_second.xlsx
+	$(PYSHEET) tools/sample_second.py --sheet $(OUT)/sheets/transitions.xlsx --seed $(SEED) --keys-out $(OUT)/sheets/sample_transitions.csv --out $(OUT)/sheets/transitions_second.xlsx
 
 ## labels: completed sheets -> results/labels.csv (tools/import_labels.py)
 ## second-rater sheets: make labels FSECOND=<sheet>.xlsx TSECOND=<sheet>.xlsx

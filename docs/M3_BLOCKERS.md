@@ -118,8 +118,11 @@ and date it when it is unblocked.
       (under the 400 cut, so all severities; no Gitleaks keys); transitions, 55 rows.
 - [ ] **Labelling.** Nazrul: findings. Jarred: transitions. Faris: causes for the 34
       non-booted checkpoints and `cause_guess` in `triage.csv`.
-- [ ] **Second rating (N-8).** Seeded 20% sample (seed in DECISIONS.md), then
-      `make_label_sheets.py second --keys sample.csv`. Faris: findings; Wuth: transitions.
+- [x] **Second-rating sample (N-8).** `make second` (`tools/sample_second.py`), seed 3226
+      (DECISIONS.md, 28 Nov): 79 of 388 findings, 13 of 55 transitions, stratified by app.
+      Sheets: `results/sheets/findings_second.xlsx`, `transitions_second.xlsx`.
+- [ ] **Second rating.** Faris: `findings_second.xlsx`; Wuth: `transitions_second.xlsx`.
+      Both are blind (first label not shown); do not open the primary sheets.
 - [ ] **Import and resolve.** `make labels` (`tools/import_labels.py`) writes
       `results/labels.csv` and prints percent agreement and kappa. Settled disagreements
       and resolved `unsure` go in `results/resolutions.csv`

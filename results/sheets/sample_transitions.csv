@@ -1,0 +1,14 @@
+app,checkpoint,test
+g1,g1/ABCD/r1,T06
+g1,g1/CADB/r2,T07
+g1,g1/CADB/r3,T11
+g1,g1/CADB/r3,T12
+g1,g1/CADB/r3,T14
+g3,g3/CADB/r3,T06
+g3,g3/CADB/r3,T09
+g3,g3/DCBA/r1,T02
+g3,g3/DCBA/r1,T08
+g3,g3/DCBA/r1,T09
+g4,g4/CADB/r3,T09
+g4,g4/CADB/r3,T10
+g4,g4/CADB/r3,T12

@@ -34,7 +34,7 @@ triage.csv (Wuth): checkpoint_id, app, chain, round, test_id, prev_checkpoint_id
 
 `second` copies a primary sheet with label and note cleared (first label hidden) for
 the second rater. With --keys, only rows listed in sample.csv are kept (findings: app,key;
-transitions: app,checkpoint,test). Drawing the seeded 20% sample is N-8, not here.
+transitions: app,checkpoint,test). The seeded 20% sample is drawn by tools/sample_second.py (N-8).
 """
 import argparse
 import csv
