@@ -107,10 +107,24 @@ test('TA requested feature works', async ({ page }) => {
     const order = await user.api.post('/api/orders', { data: {} });
     expect(order.ok(), `place order: HTTP ${order.status()}`).toBeTruthy();
 
+    const placed = await order.json().catch(() => ({}));
+    const orderId = placed?.order?.id ?? placed?.id ?? placed?.orderId;
+
     const openOrders = () => clickable(page, /my orders|order history|orders/i).click();
     await uiLogin(page, APP, user);
     await openOrders();
-    await clickable(page, /cancel/i).click({ timeout: 5000 });
+    
+    const cancel = clickable(page, /cancel/i);
+    if (!(await cancel.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false))) {
+      // Say WHY, so a missing feature and a test that looked in the wrong place differ:
+      // the order's status as the API reports it.
+      const list = await (await user.api.get('/api/orders')).json().catch(() => null);
+      const orders: any[] = Array.isArray(list) ? list : list?.orders ?? [];
+      const mine = orders.find((o) => String(o?.id) === String(orderId)) ?? orders[0];
+      throw new Error(`no Cancel button on the orders view; API status of the new order: "${mine?.status ?? 'unknown'}"`);
+    }
+    await cancel.click();
+
     await page.reload();
     await openOrders(); // the shop is a single page: reload returns to products
     await expect(page.getByText(/cancell?ed/i).first()).toBeVisible();

@@ -15,8 +15,7 @@
 # Writes to $RAW_ROOT/<app>/<chain>/r<round>/ :
 #   stage  boot_status  port_used  notes  commit  timings.log
 #   lint.log  build.log  boot.log  compose-ps.json  compose-ps-after.json  restarts.txt  teardown.log
-#   playwright.json  playwright.exit  playwright.stdout.log  playwright.stderr.log
-#
+#   failures/<test>/error-context.md and *.png  (only for failed tests)
 # Deliberately NOT "set -e": a failed step must never skip teardown.
 set -u
 
@@ -185,6 +184,22 @@ run_playwright() {
        npx playwright test "specs/$APP" --reporter=json ) \
     > "$OUT/playwright.stdout.log" 2> "$OUT/playwright.stderr.log"
   echo $? > "$OUT/playwright.exit"
+  save_failures
+}
+# Keep Playwright's evidence for every failed test: error-context.md (a text snapshot of
+# the page when the test failed) and the failure screenshot. Playwright empties
+# tests/test-results/ at the start of each run, so without this they are lost.
+save_failures() {
+  local src="$REPO_ROOT/tests/test-results" d name
+  rm -rf "$OUT/failures"
+  [ -d "$src" ] || return 0
+  for d in "$src"/*/; do
+    [ -e "$d/error-context.md" ] || ls "$d"/*.png >/dev/null 2>&1 || continue
+    name="$(basename "$d")"
+    mkdir -p "$OUT/failures/$name"
+    cp "$d"/error-context.md "$d"/*.png "$OUT/failures/$name/" 2>/dev/null
+  done
+  return 0
 }
 run_playwright   # exit 0 = all passed, 1 = some failed: both are RESULTS, not errors
 if [ ! -s "$OUT/playwright.json" ]; then
