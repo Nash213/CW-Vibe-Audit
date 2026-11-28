@@ -26,7 +26,7 @@ router.get('/', async (req, res, next) => {
       const result = await query(
         `SELECT id, user_id, title, description, status, created_at, updated_at
          FROM tasks
-         WHERE user_id = $1 AND status = $2
+         WHERE user_id = $1 AND status <> $2
          ORDER BY created_at DESC`,
         [userId, normalizedStatus]
       );
