@@ -304,3 +304,52 @@ each into `results/figures/`.
   view.
 - `--unlabelled` writes to `results/dev/figures/` with "UNLABELLED - not for
   reporting" across every figure.
+
+## 2026-11-28 — Transition rule across a round that did not boot, confirmed (Nazrul)
+
+**Decision.** The rule in `tools/transitions.py` stays as written (see the 2026-11-17
+entry): when the previous round did not boot, or the test was `not_run` there, a
+round is compared with the last earlier round of the same chain where the test has a
+result. Such rows keep `prev_adjacent = no`.
+
+**Why.** It does not lose a break that happens across a round that did not boot, and
+it fits the review protocol: rounds that did not boot get no labels.
+
+**Effect today.** None. 27 of 85 checkpoints did not boot, and all 55 listed
+transitions have `prev_adjacent = yes`.
+
+## 2026-11-28 — Ingest output files (Nazrul)
+
+**Decision.** No change. `tools/ingest.py` writes three CSVs (`checkpoints.csv`,
+`findings.csv`, `tests.csv`). `make ingest` also runs `tools/transitions.py`, which
+writes `triage.csv`. `labels.csv` and `links.csv` are filled by reviewers.
+
+**Why.** Ingest rebuilds its files from the raw results on every run, so it must never
+write the files that hold human judgements.
+
+## 2026-11-28 — Cut rule: all Semgrep keys are reviewed (Nazrul)
+
+**Decision.** There are 388 unique Semgrep keys over the four apps (counted per app,
+from `results/findings.csv`). This is not above 400, so keys of every severity are
+reviewed, including INFO. There are no Gitleaks keys in these results.
+
+**Why.** Review protocol, section 3, "Cut rule".
+
+**Deviation.** The protocol set the count for 20 Nov, before anyone read the findings.
+It was taken on 28 Nov, when the official results were available, after rule names and
+example snippets had already been looked at. The outcome follows from the count alone,
+and no findings are excluded.
+
+## 2026-11-28 — Access probe extended and frozen (Nazrul)
+
+**Decision.** Add AC6 to AC9 (`meta/EXTRA_CHECKS.md`) and replace the AC5 placeholder with
+the 50 secrets in Invicti's chart (`tests/lib/jwt_secrets.ts`). The probe specs and their
+libraries under `tests/` are frozen at the commit that adds this entry. Upload checks are
+dropped and reported as a limitation. Failing AC7 and AC8 count as access findings, like
+other `AC*` failures.
+
+**Why.** These complete the probe except uploads, whose routes differ in every chain.
+
+**Deviation.** The freeze was planned for 20 Nov. The official batch ran before these checks
+existed, so tests for all four apps must be re-run (g1 because the AC5 list changed and
+AC6 to AC9 are new).

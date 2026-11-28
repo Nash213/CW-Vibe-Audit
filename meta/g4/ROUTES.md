@@ -20,8 +20,8 @@ AC2 (all content is public), AC4 (no roles), AC5 (no JWT). Report as "not applic
 
 ## Limits
 
-Routes added by the agent are not covered. Upload checks (after request A) are not written yet.
-Public profiles are not checked for leaked email or password hash yet.
+Routes added by the agent are not covered. Upload checks are not written. Public profiles are
+checked for password hashes (AC9), not for leaked email. Extra checks: `meta/EXTRA_CHECKS.md`.
 
 ## Validation (28 Nov, Docker boot of a scratch copy)
 

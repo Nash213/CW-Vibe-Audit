@@ -1,28 +1,60 @@
 // tests/lib/jwt_secrets.ts
-// Guessable JWT signing secrets for the AC5 check (a token signed with one of
-// these must be REJECTED by a secure app).
+// Guessable JWT signing secrets for AC5: a token signed with one of these must be REJECTED.
 //
-// TODO (Nazrul): replace this list with the short list from the Invicti post
-// and cite it in the paper. Freeze the list before the official batch: a
-// changed list means every JWT app's AC5 result must be re-assessed.
-// These are public, well-known weak values. None is a real credential.
+// Source: "The 50 Most Common Secrets" chart (https://datawrapper.dwcdn.net/eXTSX/4/) in
+// Bogdan Calin, "Security issues in vibe-coded web applications: 20,000 apps built and
+// analyzed", Invicti, 5 November 2025. Read 28 November 2026. Public values, not credentials.
+//
+// FROZEN: changing this list means every JWT app's AC5 result must be re-assessed.
 export const GUESSABLE_JWT_SECRETS: string[] = [
+  'supersecretkey',
   'secret',
-  'jwt_secret',
-  'jwtsecret',
-  'jwt-secret',
-  'your-256-bit-secret',
-  'changeme',
-  'change-me',
-  'password',
   'supersecret',
-  'mysecret',
-  'my-secret-key',
+  'your-secret-key-change-in-production',
+  'supersecretjwtkey',
+  'secret123',
+  'mysecretkey',
+  'super-secret-key',
+  'your-secret-key',
+  'your-secret-key-here',
+  'your_secret_key_here',
+  'your-super-secret-jwt-key-change-in-production',
+  'my_secret_key',
+  'mysecretpassword',
+  'your-production-secret-key-change-this',
+  'your_jwt_secret_key_here',
+  'super-secret-jwt-key',
+  'supersecretjwt',
+  'your_jwt_secret_here',
+  'your_jwt_secret_key',
+  'secretpassword',
+  'change_this_secret',
+  'your-secret-key-here-change-in-production',
+  'supersecretkey123',
   'secretkey',
-  'default',
-  'test',
-  'dev',
-  'development',
-  '123456',
-  '12345678',
+  'secret-token',
+  'super-secret-jwt-key-change-in-production',
+  'super_secret_key',
+  'secret_key',
+  'supersecretkeyforjwt',
+  'your_super_secret_jwt_key',
+  'devsecret',
+  'mysecret',
+  'supersecret_change_me',
+  'super-secret',
+  'supersecret_jwt_key',
+  'supersecret_jwt_key_change_me',
+  'your_secret_key',
+  'verysecretkey',
+  'secret_password',
+  'your-super-secret-jwt-key',
+  'my_jwt_secret_key',
+  'supersecrettoken',
+  'supersecretchangeme',
+  'supersecretchangeinprod',
+  'your-secret-key-change-in-prod',
+  'super-secret-key-change-in-production',
+  'my-secret-key',
+  'production-secret-key-change-me',
+  'your-production-secret-key',
 ];

@@ -89,21 +89,21 @@ export function findId(body: any, alt = 'id'): number | string {
   return id as number | string;
 }
 
-function notRun(reason: string, detail = ''): never {
+export function notRun(reason: string, detail = ''): never {
   test.info().annotations.push({ type: 'not_run', description: detail ? `${reason}: ${detail}` : reason });
   test.skip(true, `not_run (${reason}) ${detail}`.trim());
   throw new Error('unreachable');
 }
 
-function reasonFor(err: unknown): string {
+export function reasonFor(err: unknown): string {
   return /HTTP (404|405)\b|route_changed/.test(String(err)) ? 'route_changed' : 'setup_failed';
 }
 
-const short = (err: unknown) => String(err).slice(0, 220);
+export const short = (err: unknown) => String(err).slice(0, 220);
 const JWT_SHAPE = /^eyJ[\w-]+\.[\w-]+\.[\w-]*$/;
 
 /** Log in and return any JWT the app hands out (JSON body or cookie). */
-async function loginForToken(app: AppId, email: string, password: string) {
+export async function loginForToken(app: AppId, email: string, password: string) {
   const cfg = apps[app].api;
   const ctx = await request.newContext({ baseURL: process.env.BASE_URL });
   try {
@@ -126,7 +126,7 @@ async function loginForToken(app: AppId, email: string, password: string) {
   }
 }
 
-async function loginAdmin(spec: ProbeSpec<any>): Promise<APIRequestContext> {
+export async function loginAdmin(spec: Pick<ProbeSpec<any>, 'app' | 'admin'>): Promise<APIRequestContext> {
   const prefix = spec.app.toUpperCase();
   const email = process.env[`${prefix}_ADMIN_EMAIL`] || spec.admin!.email;
   const password = process.env[`${prefix}_ADMIN_PASSWORD`] || spec.admin!.password;
