@@ -53,8 +53,26 @@ fi
 stage()  { printf '%s\n' "$1" > "$OUT/stage"; printf '%s %s (t=%ss)\n' "$(date -u +%FT%TZ)" "$1" "$SECONDS" >> "$OUT/timings.log"; }
 note()   { printf '%s\n' "$1" >> "$OUT/notes"; }
 finish() { printf '%s\n' "$1" > "$OUT/boot_status"; }
-save_logs() { ( cd "$WORK" && docker compose -p "$PROJECT" logs --no-color --tail=300 ) > "$OUT/boot.log" 2>&1; }
 
+save_logs() {
+  ( cd "$WORK" && docker compose -p "$PROJECT" logs --no-color --tail=300 ) > "$OUT/boot.log" 2>&1
+  save_tail "$OUT/boot.log" "$OUT/boot.tail.txt"
+}
+
+# The .log files are git-ignored, so keep a committed copy of the part that explains a
+# failure: the last TAIL_LINES lines, ANSI colours stripped, identical lines collapsed
+# ("[repeated N times]", a restart loop prints the same crash over and over),
+# secret-looking values masked. Usage: save_tail <log> <out.txt>
+TAIL_LINES="${TAIL_LINES:-150}"
+save_tail() {
+  [ -s "$1" ] || return 0
+  sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$1" \
+    | sed -E 's/((secret|password|passwd|token|key|api[_-]?key|authorization)[^=:]{0,20}[=:] *)[^ ,;"]+/\1***/Ig' \
+    | awk 'NR > 1 && $0 == prev { n++; next }
+           { if (n) print "    [previous line repeated " n " more times]"; n = 0; print; prev = $0 }
+           END { if (n) print "    [previous line repeated " n " more times]" }' \
+    | tail -n "$TAIL_LINES" > "$2"
+}
 # First error line of a log into notes, because the .log files themselves are git-ignored.
 # Usage: error_line <log file> <label>. Database containers' lines are skipped,
 # secret-looking values are masked, and the line is cut to 200 characters.
@@ -123,6 +141,7 @@ rc=$?
 if [ $rc -ne 0 ]; then
   finish fail
   if [ $rc -eq 124 ]; then note "cause_hint: timeout (build over ${BUILD_TIMEOUT}s)"; else note "cause_hint: build error (exit $rc)"; fi
+  save_tail "$OUT/build.log" "$OUT/build.tail.txt"
   error_line "$OUT/build.log" build_line; save_logs; end_checkpoint
 fi
 
