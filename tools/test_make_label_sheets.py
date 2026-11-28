@@ -249,7 +249,7 @@ class ImportLabels(unittest.TestCase):
 
     def test_other_peoples_rows_are_kept_and_their_labels_never_overwritten(self):
         with open(self.labels, "a") as fh:
-            fh.write("g1,transition,T02 login works,g1/DCBA/r1,broken_test,Jarred,,,broken_test,\n")
+            fh.write("g1,test_transition,T02 login works,g1/DCBA/r1,broken_test,Jarred,,,broken_test,\n")
             fh.write(f"g1,finding,{GL},g1/baseline/r0,false,Faris,,,false,\n")
         p = self.sheet({SQL: ("true", "")})
         m.main(["import", "--sheet", p, "--rater", "Nazrul", "--labels", self.labels])
@@ -298,7 +298,7 @@ class ImportLabels(unittest.TestCase):
         m.main(["import", "--sheet", p, "--rater", "Jarred", "--labels", self.labels])
         r = self.rows()["T02 login works"]
         self.assertEqual((r["kind"], r["checkpoint_id"], r["label1"], r["final"]),
-                         ("transition", "g1/DCBA/r1", "broken_test", "broken_test"))
+                         ("test_transition", "g1/DCBA/r1", "broken_test", "broken_test"))
 
     def test_unexpected_labels_header_is_refused(self):
         with open(self.labels, "w") as fh:

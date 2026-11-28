@@ -311,7 +311,7 @@ def make_second(rows, kind, keys_path=None):
 
 LABELS_HEADER = ["app", "kind", "key_or_test", "checkpoint_id", "label1", "rater1",
                  "label2", "rater2", "final", "note"]
-KIND = {"findings": "finding", "transitions": "transition"}  # values for the `kind` column
+KIND = {"findings": "finding", "transitions": "test_transition"}  # as analysis/tables.py reads them
 FINAL_LABELS = {"findings": ("true", "false"), "transitions": ("real_break", "broken_test")}
 
 

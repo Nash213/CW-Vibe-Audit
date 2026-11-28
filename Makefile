@@ -41,9 +41,11 @@ ingest:
 	$(PY) tools/transitions.py --results $(OUT)
 
 ## tables: R1 to R3 from the CSVs into results/tables/ (analysis/tables.py, Wuth-6)
-## R4/R5 come from Nazrul's scripts (not in the repo yet)
+## R4 (agreement) from analysis/agreement.py; R5 (repeat run) from analysis/repeat_run.py
 tables:
 	$(PY) analysis/tables.py --results $(OUT) --out $(OUT)/tables
+	$(PY) analysis/agreement.py --results $(OUT) --out $(OUT)/tables
+	$(PY) analysis/repeat_run.py --results $(OUT) --out $(OUT)/tables
 
 ## figures: F1 to F3 as PDF and PNG into results/figures/ (analysis/figures.py, Wuth-6)
 figures:
