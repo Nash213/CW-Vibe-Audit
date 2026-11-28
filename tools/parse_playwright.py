@@ -99,7 +99,8 @@ def parse_report(report: Any) -> list[TestRow]:
                 raw = t.get("status")
                 if raw not in STATUS_MAP:
                     raise UnknownStatus(f"{test_id}: unknown Playwright status {raw!r}")
-                row = TestRow(test_id, STATUS_MAP[raw], _first_error_line(t.get("results") or []), _adapted(t))                if test_id in rows:
+                row = TestRow(test_id, STATUS_MAP[raw], _first_error_line(t.get("results") or []), _adapted(t))
+                if test_id in rows:
                     raise ValueError(f"duplicate test id {test_id!r} in one report")
                 rows[test_id] = row
     return [rows[k] for k in sorted(rows)]
