@@ -22,3 +22,6 @@ results/pilot/
 
 # Python bytecode (agent/, tools/, analysis/)
 __pycache__/
+
+# Failure screenshots stay on the batch host; the error-context.md snapshots are committed
+results/raw/**/failures/*.png

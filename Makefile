@@ -60,9 +60,11 @@ labels:
 	$(PYSHEET) tools/import_labels.py --findings $(OUT)/sheets/findings.xlsx --transitions $(OUT)/sheets/transitions.xlsx $(if $(FSECOND),--findings-second $(FSECOND)) $(if $(TSECOND),--transitions-second $(TSECOND)) --resolutions $(OUT)/resolutions.csv --out $(OUT)/labels.csv
 
 ## tables: R1 to R3 from the CSVs into results/tables/ (analysis/tables.py, Wuth-6)
-## R4/R5 come from Nazrul's scripts (not in the repo yet)
+## R4 (agreement) from analysis/agreement.py; R5 (repeat run) from analysis/repeat_run.py
 tables:
 	$(PY) analysis/tables.py --results $(OUT) --out $(OUT)/tables
+	$(PY) analysis/agreement.py --results $(OUT) --out $(OUT)/tables
+	$(PY) analysis/repeat_run.py --results $(OUT) --out $(OUT)/tables
 
 ## figures: F1 to F3 as PDF and PNG into results/figures/ (analysis/figures.py, Wuth-6)
 figures:

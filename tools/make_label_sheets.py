@@ -32,6 +32,12 @@ triage.csv (Wuth): checkpoint_id, app, chain, round, test_id, prev_checkpoint_id
     One sheet row per pass->fail transition. The diff command uses git tags: round 0
     is `baseline`, other rounds are `<chain>-r<k>`.
 
+    make_label_sheets.py import      --sheet <labelled sheet>.xlsx --rater Nazrul
+                                     [--labels results/labels.csv] [--second]
+`import` copies the labels you typed into results/labels.csv (safe to re-run; it updates
+rows instead of duplicating them, and refuses to overwrite another person's label).
+Use --second for a second-rater sheet. See the "import labels" section below.
+
 `second` copies a primary sheet with label and note cleared (first label hidden) for
 the second rater. With --keys, only rows listed in sample.csv are kept (findings: app,key;
 transitions: app,checkpoint,test). The seeded 20% sample is drawn by tools/sample_second.py (N-8).
@@ -295,6 +301,105 @@ def make_second(rows, kind, keys_path=None):
     return out
 
 
+# ---------------------------------------------------------- import labels ---
+# Copy labels from a completed sheet into results/labels.csv (header fixed by Wuth):
+#   app,kind,key_or_test,checkpoint_id,label1,rater1,label2,rater2,final,note
+# `final` is the agreed label. It is filled automatically only when it is certain:
+#   - first rating is true/false and nobody has second-rated it yet, or
+#   - the second rater agrees with the first.
+# A disagreement or an `unsure` leaves `final` empty, so it cannot be forgotten.
+
+LABELS_HEADER = ["app", "kind", "key_or_test", "checkpoint_id", "label1", "rater1",
+                 "label2", "rater2", "final", "note"]
+KIND = {"findings": "finding", "transitions": "test_transition"}  # as analysis/tables.py reads them
+FINAL_LABELS = {"findings": ("true", "false"), "transitions": ("real_break", "broken_test")}
+
+
+def label_row_id(kind, row):
+    """(app, kind, key_or_test, checkpoint_id) for one sheet row."""
+    app = row["app"]
+    if kind == "findings":
+        first = str(row["checkpoints"]).split(",")[0].strip()
+        return (app, KIND[kind], row["key"], f"{app}/{first}")
+    return (app, KIND[kind], row["test"], row["checkpoint"])
+
+
+def import_labels(sheet_path, labels_path, rater, second=False, log=print):
+    kind, rows = read_sheet(sheet_path)
+    allowed = SHEETS[kind]["labels"]
+    final_ok = FINAL_LABELS[kind]
+
+    with open(labels_path, newline="", encoding="utf-8-sig") as fh:
+        reader = csv.DictReader(fh)
+        if reader.fieldnames != LABELS_HEADER:
+            sys.exit(f"{labels_path}: unexpected header {reader.fieldnames}")
+        existing = OrderedDict(
+            ((r["app"], r["kind"], r["key_or_test"], r["checkpoint_id"]), r) for r in reader)
+
+    added = updated = unchanged = unsure = disagree = 0
+    for row in rows:
+        label = str(row["label"]).strip()
+        if not label:
+            continue  # not labelled yet
+        if label not in allowed:
+            sys.exit(f"{sheet_path}: {row.get('key') or row.get('test')}: label {label!r} is not one of {allowed}")
+        rid = label_row_id(kind, row)
+        cur = existing.get(rid)
+        note = str(row["note"]).strip()
+
+        if not second:  # ---- first rating
+            if cur and cur["label1"] and cur["rater1"] != rater:
+                sys.exit(f"{rid[2]}: already labelled by {cur['rater1']}; refusing to overwrite as {rater}")
+            new = cur or dict.fromkeys(LABELS_HEADER, "")
+            before = dict(new)
+            new.update(app=rid[0], kind=rid[1], key_or_test=rid[2], checkpoint_id=rid[3],
+                       label1=label, rater1=rater)
+            if note:
+                new["note"] = note
+            if new["label2"]:  # already second-rated: keep final consistent
+                new["final"] = label if label == new["label2"] and label in final_ok else ""
+            else:
+                new["final"] = label if label in final_ok else ""
+        else:           # ---- second rating
+            if not cur or not cur["label1"]:
+                sys.exit(f"{rid[2]}: no first label in {labels_path}; import the primary sheet first")
+            if cur["label2"] and cur["rater2"] != rater:
+                sys.exit(f"{rid[2]}: already second-rated by {cur['rater2']}; refusing to overwrite as {rater}")
+            if cur["rater1"] == rater:
+                sys.exit(f"{rid[2]}: the second rater must not be the first rater ({rater})")
+            new = cur
+            before = dict(new)
+            new.update(label2=label, rater2=rater)
+            new["final"] = label if (label == new["label1"] and label in final_ok) else ""
+            if note:
+                new["note"] = (new["note"] + " | " if new["note"] else "") + f"second: {note}"
+
+        if new["label1"] == "unsure" or new["label2"] == "unsure":
+            unsure += 1
+        if new["label2"] and new["label1"] != new["label2"]:
+            disagree += 1
+        if cur is None:
+            added += 1
+        elif new != before:
+            updated += 1
+        else:
+            unchanged += 1
+        existing[rid] = new
+
+    out = sorted(existing.values(), key=lambda r: (r["app"], r["kind"], r["key_or_test"], r["checkpoint_id"]))
+    with open(labels_path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=LABELS_HEADER, lineterminator="\n")
+        w.writeheader()
+        w.writerows(out)
+    log(f"{'second' if second else 'first'} labels by {rater}: {added} added, {updated} updated, "
+        f"{unchanged} unchanged; {len(rows) - added - updated - unchanged} row(s) not labelled yet")
+    if unsure:
+        log(f"  {unsure} row(s) are `unsure`: resolve each to a final label (no `unsure` may remain)")
+    if disagree:
+        log(f"  {disagree} disagreement(s): talk it through, then write the agreed label in `final`")
+    return len(out)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -310,8 +415,17 @@ def main(argv=None):
     s.add_argument("--sheet", required=True)
     s.add_argument("--out", required=True)
     s.add_argument("--keys")
+    i = sub.add_parser("import")
+    i.add_argument("--sheet", required=True)
+    i.add_argument("--rater", required=True, help="your name, e.g. Nazrul")
+    i.add_argument("--labels", default="results/labels.csv")
+    i.add_argument("--second", action="store_true", help="the sheet is a second-rater sheet")
     args = ap.parse_args(argv)
 
+    if args.cmd == "import":
+        n = import_labels(args.sheet, args.labels, args.rater, args.second)
+        print(f"{args.labels} now has {n} row(s)")
+        return 0
     if args.cmd == "findings":
         rows = build_findings(read_csv(args.findings, FINDING_REQUIRED), args.raw, args.cut_threshold)
         write_sheet(args.out, "findings", rows)
