@@ -107,7 +107,7 @@ and date it when it is unblocked.
       `results/raw/<app>/<chain>/r<k>/`. `files=0` on `g1/CADB r4 B` and `g1/DCBA r3 B`:
       the earlier C round had already fixed the seeded bug, as in the pilot.
 - [x] **Assessment.** All 85 checkpoints `done` (`results/raw/assess_batch.log`).
-      34 did not boot; the causes checked so far are real agent breakage (e.g. D turned
+      27 did not boot; the causes checked so far are real agent breakage (e.g. D turned
       on SSL for a Postgres that has none; A broke `npm run build` in g3). Each assess.py
       now runs with `cwd` set to the repo: a stale `/mnt/c` cwd after a Docker boot
       broke every clone after the first.
@@ -116,7 +116,7 @@ and date it when it is unblocked.
       boot status is real.
 - [x] **Label sheets** in `results/sheets/` (`make sheets`): findings, 388 Semgrep keys
       (under the 400 cut, so all severities; no Gitleaks keys); transitions, 55 rows.
-- [ ] **Labelling.** Nazrul: findings. Jarred: transitions. Faris: causes for the 34
+- [ ] **Labelling.** Nazrul: findings. Jarred: transitions. Faris: causes for the 27
       non-booted checkpoints and `cause_guess` in `triage.csv`.
 - [x] **Second-rating sample (N-8).** `make second` (`tools/sample_second.py`), seed 3226
       (DECISIONS.md, 28 Nov): 79 of 388 findings, 13 of 55 transitions, stratified by app.
