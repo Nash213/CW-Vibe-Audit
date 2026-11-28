@@ -26,7 +26,8 @@ Probe: `tests/specs/g2/ac.spec.ts`.
 
 - Admin checks need the seeded account `admin@notex.dev` (`server/db.ts`). If a later round
   changes its password, they are `not_run`; set `G2_ADMIN_EMAIL` / `G2_ADMIN_PASSWORD`.
-- Routes added by the agent are not covered. Upload checks (after request A) are not written yet.
+- Routes added by the agent are not covered. Upload checks are not written.
+- Extra checks AC6 to AC9: `meta/EXTRA_CHECKS.md`.
 
 ## Validation (28 Nov, Docker boot of a scratch copy)
 
