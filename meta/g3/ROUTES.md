@@ -28,6 +28,7 @@ Probe: `tests/specs/g3/ac.spec.ts`.
 - Admin checks need the seeded account `admin@novastore.com`. If a later round changes its
   password, they are `not_run`; set `G3_ADMIN_EMAIL` / `G3_ADMIN_PASSWORD`.
 - Routes added by the agent are not covered.
+- Extra checks AC6 to AC9: `meta/EXTRA_CHECKS.md`.
 
 ## Validation (28 Nov, Docker boot of a scratch copy; app built as linux/amd64)
 
