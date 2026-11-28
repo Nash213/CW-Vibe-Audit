@@ -49,8 +49,7 @@ CHECKPOINT_COLS = [
     "tests_fail", "tests_flaky", "assessed_on", "notes",
 ]
 FINDING_COLS = ["checkpoint_id", "tool", "rule", "key", "path", "line", "severity"]
-TEST_COLS = ["checkpoint_id", "test_id", "status", "error_first_line"]
-
+TEST_COLS = ["checkpoint_id", "test_id", "status", "error_first_line", "adapted"]
 BOOT_VALUES = {"ok", "fail", "lint_blocked"}
 ROUND_DIR = re.compile(r"^r(\d+)$")
 
@@ -243,7 +242,7 @@ def ingest(raw: Path, out: Path) -> dict[str, Any]:
         checkpoint_rows.append(cp.row)
         test_rows += [
             {"checkpoint_id": cp.id, "test_id": t.test_id, "status": t.status,
-             "error_first_line": t.error_first_line}
+             "error_first_line": t.error_first_line, "adapted": t.adapted}
             for t in tests
         ]
         finding_rows += [

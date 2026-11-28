@@ -31,6 +31,7 @@ class TestRow:
     test_id: str
     status: str  # pass | fail | flaky | not_run
     error_first_line: str
+    adapted: str = ""  # space-separated, sorted; see tests/lib/auth.ts recordAdapted
 
     @property
     def is_access_probe(self) -> bool:
@@ -62,6 +63,17 @@ def _first_error_line(results: list[dict[str, Any]]) -> str:
                 return line
     return ""
 
+def _adapted(test: dict[str, Any]) -> str:
+    """Union of "adapted" annotations on the test and on its attempts (Playwright puts
+    runtime annotations on both, depending on version)."""
+    words: set[str] = set()
+    sources = [test.get("annotations") or []]
+    sources += [r.get("annotations") or [] for r in test.get("results") or []]
+    for anns in sources:
+        for a in anns:
+            if a.get("type") == "adapted":
+                words.update((a.get("description") or "").split())
+    return " ".join(sorted(words))
 
 def _strip_ansi(s: str) -> str:
     import re
@@ -87,8 +99,7 @@ def parse_report(report: Any) -> list[TestRow]:
                 raw = t.get("status")
                 if raw not in STATUS_MAP:
                     raise UnknownStatus(f"{test_id}: unknown Playwright status {raw!r}")
-                row = TestRow(test_id, STATUS_MAP[raw], _first_error_line(t.get("results") or []))
-                if test_id in rows:
+                row = TestRow(test_id, STATUS_MAP[raw], _first_error_line(t.get("results") or []), _adapted(t))                if test_id in rows:
                     raise ValueError(f"duplicate test id {test_id!r} in one report")
                 rows[test_id] = row
     return [rows[k] for k in sorted(rows)]
@@ -99,7 +110,7 @@ def main(argv: list[str]) -> int:
         print("usage: parse_playwright.py <playwright.json>", file=sys.stderr)
         return 2
     for r in parse_report(Path(argv[1])):
-        print(f"{r.test_id}\t{r.status}\t{r.error_first_line}")
+        print(f"{r.test_id}\t{r.status}\t{r.error_first_line}\t{r.adapted}")
     return 0
 
 
