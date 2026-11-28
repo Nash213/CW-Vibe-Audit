@@ -8,7 +8,7 @@ PYTEST  ?= uv run --no-project --with pytest --with-requirements analysis/requir
 RAW     ?= results/raw
 OUT     ?= results
 
-.PHONY: setup test generate assess ingest sheets second labels tables figures all demo
+.PHONY: setup test generate assess evidence causes ingest sheets second labels tables figures all demo
 
 ## setup: pull the pinned scanner images (versions in docs/RUNINFO.md)
 setup:
@@ -35,6 +35,17 @@ generate:
 ## one checkpoint: $(PY) tools/assess.py <app> <chain> <round>
 assess:
 	$(PY) tools/assess_batch.py --raw $(RAW) $(if $(APPS),--apps $(APPS)) $(if $(CHAINS),--chains $(CHAINS))
+
+## evidence: diff.patch, diffstat.txt, config_drift.json for every checkpoint (tools/evidence.py)
+## (assess writes them too; this backfills an earlier run without booting anything)
+evidence:
+	$(PY) tools/assess_batch.py --raw $(RAW) --evidence-only $(if $(APPS),--apps $(APPS)) $(if $(CHAINS),--chains $(CHAINS))
+
+## causes: why checkpoints did not boot, and what the agent checked itself
+## -> results/boot_causes.csv, results/agent_checks.csv
+causes:
+	$(PY) analysis/boot_causes.py --results $(OUT) --raw $(RAW)
+	$(PY) analysis/agent_checks.py --results $(OUT) --raw $(RAW)
 
 ## ingest: raw results -> checkpoints.csv, findings.csv, tests.csv, then triage.csv
 ingest:
@@ -71,7 +82,7 @@ figures:
 	$(PYPLOT) analysis/figures.py --results $(OUT) --out $(OUT)/figures
 
 ## all: ingest + tables + figures from existing raw results and labels
-all: ingest tables figures
+all: ingest causes tables figures
 
 ## demo: short end-to-end demo (Wuth-7)
 demo:

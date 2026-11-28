@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from scan import scan  # noqa: E402
+from evidence import collect as collect_evidence  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 IGNORE = shutil.ignore_patterns("node_modules", ".git")
@@ -90,9 +91,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--raw", type=Path, default=ROOT / "results" / "raw")
     ap.add_argument("--src", type=Path, help="copy this folder instead of cloning a tag (dev only)")
     ap.add_argument("--scan-only", action="store_true")
+    ap.add_argument("--evidence-only", action="store_true",
+                    help="only write diff.patch, diffstat.txt and config_drift.json (works on done checkpoints)") 
     args = ap.parse_args(argv)
 
     out = args.raw / args.app / args.chain / f"r{args.round}"
+    if args.evidence_only:
+    work = ROOT / "work" / f"{args.app}-{args.chain}-r{args.round}-evidence"
+    try:
+        prepare(args.app, args.chain, args.round, work, args.src)
+        out.mkdir(parents=True, exist_ok=True)
+        print(f"{args.app}/{args.chain}/r{args.round}: {collect_evidence(work, args.chain, args.round, out)}")
+    finally:
+        _rm_tree(work)
+    return 0
     if (out / "stage").exists() and (out / "stage").read_text(encoding="utf-8").strip() == "done":
         print(f"{args.app}/{args.chain}/r{args.round}: already done, skipping")
         return 0
@@ -105,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
         if commit:
             (out / "commit").write_text(commit + "\n", encoding="utf-8")
         (out / "tests_version").write_text(tests_version(args.app) + "\n", encoding="utf-8")
+        print(f"{args.app}/{args.chain}/r{args.round}: evidence {collect_evidence(work, args.chain, args.round, out)}")
         scan(work, out)
         t_scan = time.monotonic() - t0
         if not args.scan_only:

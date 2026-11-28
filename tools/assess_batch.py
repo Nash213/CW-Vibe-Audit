@@ -68,6 +68,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--chains", nargs="+")
     ap.add_argument("--raw", type=Path, default=ROOT / "results" / "raw")
     ap.add_argument("--dry-run", action="store_true", help="list the checkpoints, run nothing")
+    ap.add_argument("--evidence-only", action="store_true",
+                    help="only (re)write diff.patch, diffstat.txt, config_drift.json for every checkpoint")
     args = ap.parse_args(argv)
 
     apps = [a for a in json.loads((ROOT / "meta" / "apps.json").read_text(encoding="utf-8"))
@@ -87,6 +89,15 @@ def main(argv: list[str] | None = None) -> int:
         for app, chain, k in plan:
             print(f"  {app}/{chain}/r{k}")
         return 0
+
+    if args.evidence_only:
+        bad = 0
+        for app, chain, k in plan:
+            bad += subprocess.run([sys.executable, str(ROOT / "tools" / "assess.py"), app, chain, str(k),
+                                   "--raw", str(args.raw.resolve()), "--evidence-only"],
+                                  cwd=str(ROOT), check=False).returncode != 0
+        print(f"evidence written for {len(plan) - bad} of {len(plan)} checkpoints")
+        return 1 if bad else 0
 
     log = args.raw / "assess_batch.log"
     log.parent.mkdir(parents=True, exist_ok=True)
