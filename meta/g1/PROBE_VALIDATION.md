@@ -35,8 +35,7 @@ Not applicable on g1: AC4 (no roles), upload checks (no upload route before requ
   triage script has to read that annotation and report how many tests could not run.
 - Users created by a test remain in the database (the app has no delete-user
   route). Emails are unique per run, so reruns do not collide.
-- `tests/lib/jwt_secrets.ts` is a generic short list. It still has to be replaced
-  with the list from the Invicti post and frozen.
+- The AC5 secrets list now comes from the Invicti post (28 Nov). Extra checks AC6 to AC9: `meta/EXTRA_CHECKS.md`.
 - g1's own `docker-compose.yml` publishes `3000:3000` on all interfaces.
   `tools/compose_check.py` blocks that (rule C12), as our "localhost-only ports" rule
   says. Either the apps' Compose files are changed to `127.0.0.1:3000:3000`, or the
