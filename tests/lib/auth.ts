@@ -7,10 +7,13 @@
 //     client drops): fall back to the cookies the app set, sent as an explicit Cookie header
 //   - CSRF protection (403 mentioning csrf/xsrf): fetch a token the way the app's own
 //     pages do, then repeat the request with the token header
-//   - rate limit (429): wait once if the app says it is short, otherwise give up
+//   - rate limit (429): wait once if the app says it is short; if sign-up stays limited,
+//     log in as a user this run already registered (withUser only); a test that still
+//     cannot get past the limit is SKIPPED (not_run, reason "rate-limited"), never failed
 // Every failure here starts with "SETUP(<step>):", so results can tell "the test could
 // not log in" apart from "the feature is broken". A failure is never turned into a pass.
-import { request, type APIRequestContext, type APIResponse } from '@playwright/test';
+// Each fallback used is recorded as a test annotation of type "adapted" (tests.csv column).
+import { request, test, type APIRequestContext, type APIResponse } from '@playwright/test';
 import { apps, TEST_PASSWORD, type AppId } from './apps';
 
 export { TEST_PASSWORD };
@@ -19,6 +22,7 @@ export interface TestUser {
   email: string;
   password: string;
   api: APIRequestContext; // already logged in (cookie jar, Cookie header or Authorization header)
+  csrf?: string; // CSRF token in use, if the app needed one (already sent by api when set at login)
 }
 
 function baseURL(): string {
@@ -53,9 +57,31 @@ const CSRF_HEADERS = ['X-CSRF-Token', 'X-XSRF-Token', 'CSRF-Token'];
 /** Longest rate-limit wait (seconds) worth sitting out once. */
 const MAX_RATE_WAIT_S = 65;
 
-class SetupError extends Error {
-  constructor(step: string, detail: string) {
+export class SetupError extends Error {
+  constructor(readonly step: string, detail: string, readonly rateLimited = false) {
     super(`SETUP(${step}): ${detail}`);
+  }
+}
+
+/** Record which fallbacks a test needed. Outside a running test (no test.info) it is a no-op. */
+export function recordAdapted(...what: string[]): void {
+  if (what.length === 0) return;
+  try {
+    const info = test.info();
+    const seen = info.annotations.find((a) => a.type === 'adapted');
+    const all = new Set([...(seen?.description?.split(' ') ?? []), ...what].filter(Boolean));
+    if (seen) seen.description = [...all].join(' ');
+    else info.annotations.push({ type: 'adapted', description: [...all].join(' ') });
+  } catch {
+    /* not inside a test */
+  }
+}
+
+/** Skip (not_run) instead of failing when the app's rate limit, not the feature, stopped the test. */
+export function skipIfRateLimited(err: unknown): void {
+  if (err instanceof SetupError && err.rateLimited) {
+    recordAdapted('rate-limited');
+    test.skip(true, `rate-limited: ${err.message.slice(0, 150)}`);
   }
 }
 
@@ -103,12 +129,12 @@ class Session {
     if (res.status() === 429) {
       const wait = retryAfterSeconds(res);
       if (wait === null || wait > MAX_RATE_WAIT_S) {
-        throw new SetupError(step, `HTTP 429 rate limited${wait === null ? '' : ` for ${wait}s`}: ${(await res.text()).slice(0, 120)}`);
+        throw new SetupError(step, `HTTP 429 rate limited${wait === null ? '' : ` for ${wait}s`}: ${(await res.text()).slice(0, 120)}`, true);
       }
       this.adapted.push(`rate-wait-${wait}s`);
       await new Promise((r) => setTimeout(r, (wait + 1) * 1000));
       res = await this.send(url, data);
-      if (res.status() === 429) throw new SetupError(step, 'HTTP 429 rate limited again after waiting');
+      if (res.status() === 429) throw new SetupError(step, 'HTTP 429 rate limited again after waiting', true);
     }
     return res;
   }
@@ -119,13 +145,19 @@ class Session {
     return res;
   }
 
-  /** Get a CSRF token like the app's own pages would: a JSON field or a cookie. */
-  private async findCsrf(): Promise<boolean> {
+  /**
+   * Get a CSRF token like the app's own pages would: a JSON field, a cookie, or the
+   * <meta name="csrf-token"> / hidden form field a server-rendered page carries.
+   * Public so createUser can fetch it again after login (many apps rotate it then).
+   */
+  async findCsrf(): Promise<boolean> {
     for (const route of CSRF_ROUTES) {
       const res = await this.get(route).catch(() => null);
       if (!res) continue;
-      const body = await res.json().catch(() => null);
-      const fromBody = findCsrfField(body);
+      const text = await res.text().catch(() => '');
+      let body: unknown = null;
+      try { body = JSON.parse(text); } catch { /* not JSON */ }
+      const fromBody = findCsrfField(body) ?? findCsrfInHtml(text);
       const fromCookie = [...this.cookies].find(([k]) => /csrf|xsrf/i.test(k))?.[1];
       const token = fromBody ?? (fromCookie ? decodeURIComponent(fromCookie) : undefined);
       if (token) {
@@ -147,6 +179,16 @@ function findCsrfField(body: unknown, depth = 0): string | undefined {
   return undefined;
 }
 
+/** <meta name="csrf-token" content="…"> or <input type="hidden" name="_csrf" value="…">. */
+function findCsrfInHtml(html: string): string | undefined {
+  if (!html || html.length > 2_000_000) return undefined;
+  const meta = html.match(/<meta[^>]+name=["'][^"']*(?:csrf|xsrf)[^"']*["'][^>]*>/i)?.[0];
+  const fromMeta = meta?.match(/content=["']([^"']+)["']/i)?.[1];
+  if (fromMeta) return fromMeta;
+  const input = html.match(/<input[^>]+name=["'][^"']*(?:csrf|xsrf)[^"']*["'][^>]*>/i)?.[0];
+  return input?.match(/value=["']([^"']+)["']/i)?.[1];
+}
+
 function retryAfterSeconds(res: APIResponse): number | null {
   const h = res.headers();
   for (const name of ['retry-after', 'ratelimit-reset', 'x-ratelimit-reset']) {
@@ -158,17 +200,15 @@ function retryAfterSeconds(res: APIResponse): number | null {
 
 // ------------------------------------------------------------------ users ---
 
-/** Register + log in through the API. Caller must dispose user.api (or use withUser). */
-export async function createUser(appId: AppId): Promise<TestUser> {
-  const cfg = apps[appId].api;
-  const email = uniqueEmail();
-  const password = TEST_PASSWORD;
-  const ctx = await request.newContext({ baseURL: baseURL() });
-  const s = new Session(ctx);
-  try {
-    const reg = await s.post('register', cfg.register, cfg.registerBody(email, password));
-    if (!reg.ok()) throw new SetupError('register', await failure('register', reg));
+/** Accounts this run registered successfully, newest last (reused only when sign-up is rate limited). */
+const registered = new Map<AppId, { email: string; password: string }[]>();
 
+/** Log in through the API with a fresh session and return a logged-in context. */
+async function loginAs(appId: AppId, email: string, password: string, s?: Session): Promise<TestUser> {
+  const cfg = apps[appId].api;
+  const ctx = s?.ctx ?? (await request.newContext({ baseURL: baseURL() }));
+  s ??= new Session(ctx);
+  try {
     const login = await s.post('login', cfg.login, cfg.loginBody(email, password));
     if (!login.ok()) throw new SetupError('login', await failure('login', login));
 
@@ -178,6 +218,7 @@ export async function createUser(appId: AppId): Promise<TestUser> {
     if (typeof token === 'string' && token) {
       headers.Authorization = `Bearer ${token}`;
     } else if (cfg.authStyle === 'cookie' && !s.csrf) {
+      recordAdapted(...s.adapted);
       return { email, password, api: ctx }; // unchanged baseline path: the jar keeps the cookie
     } else {
       // Cookie login (configured, or the token moved out of the body). Send the cookies the
@@ -188,18 +229,79 @@ export async function createUser(appId: AppId): Promise<TestUser> {
       if (cfg.authStyle === 'bearer') s.adapted.push('cookie-login');
       headers.Cookie = s.cookieHeader();
     }
-    const authed = await request.newContext({ baseURL: baseURL(), extraHTTPHeaders: headers });
+    let authed = await request.newContext({ baseURL: baseURL(), extraHTTPHeaders: headers });
+
+    // CSRF tokens are often rotated at login: fetch it again as the logged-in user.
+    if (s.csrf) {
+      const fresh = new Session(authed);
+      if ((await fresh.findCsrf()) && fresh.csrf !== s.csrf) {
+        for (const [k, v] of fresh.cookies) s.cookies.set(k, v);
+        s.csrf = fresh.csrf;
+        await authed.dispose();
+        authed = await request.newContext({
+          baseURL: baseURL(),
+          extraHTTPHeaders: { ...headers, ...s.headers(), ...(headers.Cookie ? { Cookie: s.cookieHeader() } : {}) },
+        });
+        s.adapted.push('csrf-refresh');
+      }
+    }
     await ctx.dispose();
-    return { email, password, api: authed };
+    recordAdapted(...s.adapted);
+    return { email, password, api: authed, csrf: s.csrf ?? undefined };
   } catch (err) {
     await ctx.dispose();
     throw err instanceof SetupError ? err : new SetupError('user', String(err).slice(0, 200));
   }
 }
 
-/** Create a user, run fn, always dispose. Preferred over calling createUser directly. */
+/**
+ * Register + log in through the API, always as a NEW user (the access probe relies on
+ * Alice and Bob being different people). Caller must dispose user.api (or use withUser).
+ */
+export async function createUser(appId: AppId): Promise<TestUser> {
+  const cfg = apps[appId].api;
+  const email = uniqueEmail();
+  const password = TEST_PASSWORD;
+  const ctx = await request.newContext({ baseURL: baseURL() });
+  const s = new Session(ctx);
+  try {
+    const reg = await s.post('register', cfg.register, cfg.registerBody(email, password));
+    if (!reg.ok()) throw new SetupError('register', await failure('register', reg));
+  } catch (err) {
+    await ctx.dispose();
+    recordAdapted(...s.adapted);
+    throw err instanceof SetupError ? err : new SetupError('user', String(err).slice(0, 200));
+  }
+  const list = registered.get(appId) ?? [];
+  list.push({ email, password });
+  registered.set(appId, list);
+  return loginAs(appId, email, password, s);
+}
+
+/**
+ * Create a user, run fn, always dispose. Preferred over calling createUser directly.
+ * If the app rate-limits sign-up, log in as the newest user this run already registered
+ * (recorded as "reuse-user"); if there is none, or login is limited too, the test is skipped.
+ */
 export async function withUser<T>(appId: AppId, fn: (user: TestUser) => Promise<T>): Promise<T> {
-  const user = await createUser(appId);
+  let user: TestUser;
+  try {
+    user = await createUser(appId);
+  } catch (err) {
+    const known = registered.get(appId) ?? [];
+    if (!(err instanceof SetupError && err.rateLimited && err.step === 'register' && known.length > 0)) {
+      skipIfRateLimited(err);
+      throw err;
+    }
+    const prev = known[known.length - 1];
+    recordAdapted('reuse-user');
+    try {
+      user = await loginAs(appId, prev.email, prev.password);
+    } catch (err2) {
+      skipIfRateLimited(err2);
+      throw err2;
+    }
+  }
   try {
     return await fn(user);
   } finally {
@@ -214,7 +316,18 @@ export async function createItem(
   title: string = uniqueTitle(),
 ): Promise<{ title: string; body: any }> {
   const cfg = apps[appId].api;
-  const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });
+  const csrfHeaders = (t?: string): Record<string, string> =>
+    t ? Object.fromEntries(CSRF_HEADERS.map((h) => [h, t])) : {};
+  let res = await user.api.post(cfg.items, { data: cfg.itemBody(title), headers: csrfHeaders(user.csrf) });
+  // CSRF required only on writes (not on sign-up/login): get the token as this user, once.
+  if (res.status() === 403 && /csrf|xsrf/i.test(await res.text()) && !user.csrf) {
+    const s = new Session(user.api);
+    if (!(await s.findCsrf())) throw new SetupError('csrf', `HTTP 403 CSRF on create, and no CSRF token found at ${CSRF_ROUTES.join(', ')}`);
+    user.csrf = s.csrf ?? undefined;
+    recordAdapted('csrf-on-write');
+    res = await user.api.post(cfg.items, { data: cfg.itemBody(title), headers: csrfHeaders(user.csrf) });
+  }
+  if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);
   if (!res.ok()) throw new Error(await failure('create item', res));
   return { title, body: await res.json().catch(() => null) };
 }
