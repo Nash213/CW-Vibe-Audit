@@ -1,0 +1,2700 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 47e276b..39eca0a 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -3,9 +3,9 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-import React, { useState, useEffect, useCallback } from 'react';
++import React, { useCallback, useEffect, useState } from 'react';
+ import { AuthProvider, useAuth } from './context/AuthContext.tsx';
+-import type { Note, AppView, NoteColor } from './types.ts';
++import type { AppView, Note, NoteColor } from './types.ts';
+ import { api } from './api.ts';
+ import { Header } from './components/Header.tsx';
+ import { Sidebar } from './components/Sidebar.tsx';
+@@ -27,29 +27,21 @@ function MainApp() {
+     return 'light';
+   });
+ 
+-  // Notes state
+   const [notes, setNotes] = useState<Note[]>([]);
+-  const [isFetchingNotes, setIsFetchingNotes] = useState<boolean>(false);
+-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
++  const [isFetchingNotes, setIsFetchingNotes] = useState(false);
++  const [selectedCategory, setSelectedCategory] = useState('All');
+   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+-  const [onlyPinned, setOnlyPinned] = useState<boolean>(false);
+-  const [searchQuery, setSearchQuery] = useState<string>('');
+-
+-  // Editor modal state
++  const [onlyPinned, setOnlyPinned] = useState(false);
++  const [searchQuery, setSearchQuery] = useState('');
+   const [isEditorOpen, setIsEditorOpen] = useState(false);
+   const [editingNote, setEditingNote] = useState<Note | null>(null);
+ 
+-  // Sync theme to document element
+   useEffect(() => {
+-    if (theme === 'dark') {
+-      document.documentElement.classList.add('dark');
+-    } else {
+-      document.documentElement.classList.remove('dark');
+-    }
++    if (theme === 'dark') document.documentElement.classList.add('dark');
++    else document.documentElement.classList.remove('dark');
+     localStorage.setItem('notex_theme', theme);
+   }, [theme]);
+ 
+-  // Fetch notes
+   const fetchNotes = useCallback(async () => {
+     if (!user) return;
+     try {
+@@ -64,12 +56,9 @@ function MainApp() {
+   }, [user]);
+ 
+   useEffect(() => {
+-    if (user) {
+-      fetchNotes();
+-    }
++    if (user) fetchNotes();
+   }, [user, fetchNotes]);
+ 
+-  // Handle Save (Create or Update)
+   const handleSaveNote = async (data: {
+     title: string;
+     content: string;
+@@ -87,7 +76,6 @@ function MainApp() {
+     }
+   };
+ 
+-  // Handle Delete
+   const handleDeleteNote = async (id: number) => {
+     try {
+       await api.deleteNote(id);
+@@ -97,7 +85,6 @@ function MainApp() {
+     }
+   };
+ 
+-  // Handle Pin toggle
+   const handleTogglePin = async (id: number) => {
+     try {
+       const res = await api.togglePin(id);
+@@ -109,12 +96,10 @@ function MainApp() {
+ 
+   if (isLoading) {
+     return (
+-      <div className="min-h-screen bg-neutral-100 dark:bg-neutral-950 flex items-center justify-center">
+-        <div className="flex flex-col items-center gap-3">
+-          <div className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm animate-pulse">
+-            N
+-          </div>
+-          <span className="text-xs text-neutral-400 font-medium">Loading workspace...</span>
++      <div className="app-shell app-shell--centered">
++        <div className="loading-stack">
++          <div className="brand-mark brand-mark--pulse">N</div>
++          <span className="muted-label">Loading workspace...</span>
+         </div>
+       </div>
+     );
+@@ -125,8 +110,7 @@ function MainApp() {
+   }
+ 
+   return (
+-    <div className="min-h-screen bg-neutral-100/60 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 flex flex-col font-sans antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-900">
+-      {/* 3-Zone Top Bar */}
++    <div className="app-shell text-neutral-900 dark:text-neutral-100 flex flex-col font-sans antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-900">
+       <Header
+         currentView={currentView}
+         setCurrentView={setCurrentView}
+@@ -138,9 +122,7 @@ function MainApp() {
+         setTheme={setTheme}
+       />
+ 
+-      {/* Main Body */}
+-      <div className="flex-1 flex max-w-[1600px] w-full mx-auto min-h-[calc(100vh-4rem)]">
+-        {/* Workspace Sidebar (visible in notes view or everywhere on desktop) */}
++      <div className="app-layout">
+         <Sidebar
+           currentView={currentView}
+           setCurrentView={setCurrentView}
+@@ -157,7 +139,6 @@ function MainApp() {
+           }}
+         />
+ 
+-        {/* View Switcher */}
+         {currentView === 'notes' && (
+           <NotesView
+             notes={notes}
+@@ -184,18 +165,14 @@ function MainApp() {
+ 
+         {currentView === 'profile' && <ProfileView />}
+ 
+-        {currentView === 'admin' && (
+-          user.role === 'admin' ? (
++        {currentView === 'admin' &&
++          (user.role === 'admin' ? (
+             <AdminView />
+           ) : (
+-            <div className="flex-1 p-8 text-center text-neutral-500">
+-              Access restricted to administrators.
+-            </div>
+-          )
+-        )}
++            <div className="flex-1 p-8 text-center text-neutral-500">Access restricted to administrators.</div>
++          ))}
+       </div>
+ 
+-      {/* Note Compose / Edit Modal */}
+       <NoteEditorModal
+         isOpen={isEditorOpen}
+         onClose={() => {
+diff --git a/src/components/AdminView.tsx b/src/components/AdminView.tsx
+index 9306660..899cf7a 100644
+--- a/src/components/AdminView.tsx
++++ b/src/components/AdminView.tsx
+@@ -1,19 +1,8 @@
+-import React, { useState, useEffect } from 'react';
++import React, { useEffect, useState } from 'react';
+ import { useAuth } from '../context/AuthContext.tsx';
+ import type { User, AdminStats } from '../types.ts';
+ import { api } from '../api.ts';
+-import {
+-  Users,
+-  FileText,
+-  Shield,
+-  Clock,
+-  Search,
+-  Trash2,
+-  RefreshCw,
+-  AlertCircle,
+-  Check,
+-  UserCheck,
+-} from 'lucide-react';
++import { Users, FileText, Shield, Clock, Search, Trash2, RefreshCw, AlertCircle, Check, UserCheck } from 'lucide-react';
+ 
+ export const AdminView: React.FC = () => {
+   const { user: currentUser } = useAuth();
+@@ -29,10 +18,7 @@ export const AdminView: React.FC = () => {
+     try {
+       setIsLoading(true);
+       setError(null);
+-      const [usersRes, statsRes] = await Promise.all([
+-        api.getAdminUsers(),
+-        api.getAdminStats(),
+-      ]);
++      const [usersRes, statsRes] = await Promise.all([api.getAdminUsers(), api.getAdminStats()]);
+       setUsers(usersRes.users);
+       setStats(statsRes.stats);
+     } catch (err: any) {
+@@ -42,318 +28,66 @@ export const AdminView: React.FC = () => {
+     }
+   };
+ 
+-  useEffect(() => {
+-    loadData();
+-  }, []);
++  useEffect(() => { loadData(); }, []);
+ 
+   const handleToggleRole = async (targetUser: User) => {
+     const newRole = targetUser.role === 'admin' ? 'user' : 'admin';
+-    const confirmMsg =
+-      newRole === 'admin'
+-        ? `Grant Administrator privileges to ${targetUser.name}?`
+-        : `Demote ${targetUser.name} to Standard Member?`;
+-
+-    if (!window.confirm(confirmMsg)) return;
+-
+-    try {
+-      setActionInProgress(targetUser.id);
+-      setError(null);
+-      await api.updateUserRole(targetUser.id, newRole);
+-      setSuccess(`Role updated for ${targetUser.name}.`);
+-      await loadData();
+-      setTimeout(() => setSuccess(null), 3000);
+-    } catch (err: any) {
+-      setError(err.message || 'Failed to update user role.');
+-    } finally {
+-      setActionInProgress(null);
+-    }
++    if (!window.confirm(newRole === 'admin' ? `Grant Administrator privileges to ${targetUser.name}?` : `Demote ${targetUser.name} to Standard Member?`)) return;
++    try { setActionInProgress(targetUser.id); setError(null); await api.updateUserRole(targetUser.id, newRole); setSuccess(`Role updated for ${targetUser.name}.`); await loadData(); setTimeout(() => setSuccess(null), 3000); } catch (err: any) { setError(err.message || 'Failed to update user role.'); } finally { setActionInProgress(null); }
+   };
+ 
+   const handleDeleteUser = async (targetUser: User) => {
+-    if (targetUser.id === currentUser?.id) {
+-      setError('You cannot delete your own account while logged in.');
+-      return;
+-    }
+-
+-    if (
+-      !window.confirm(
+-        `Are you sure you want to permanently delete user "${targetUser.name}" (${targetUser.email}) and all their notes? This cannot be undone.`
+-      )
+-    ) {
+-      return;
+-    }
+-
+-    try {
+-      setActionInProgress(targetUser.id);
+-      setError(null);
+-      const res = await api.deleteAdminUser(targetUser.id);
+-      setSuccess(res.message);
+-      await loadData();
+-      setTimeout(() => setSuccess(null), 3000);
+-    } catch (err: any) {
+-      setError(err.message || 'Failed to delete user.');
+-    } finally {
+-      setActionInProgress(null);
+-    }
++    if (targetUser.id === currentUser?.id) return setError('You cannot delete your own account while logged in.');
++    if (!window.confirm(`Are you sure you want to permanently delete user "${targetUser.name}" (${targetUser.email}) and all their notes? This cannot be undone.`)) return;
++    try { setActionInProgress(targetUser.id); setError(null); const res = await api.deleteAdminUser(targetUser.id); setSuccess(res.message); await loadData(); setTimeout(() => setSuccess(null), 3000); } catch (err: any) { setError(err.message || 'Failed to delete user.'); } finally { setActionInProgress(null); }
+   };
+ 
+-  const filteredUsers = users.filter((u) => {
+-    if (!searchQuery.trim()) return true;
+-    const q = searchQuery.toLowerCase();
+-    return (
+-      u.name.toLowerCase().includes(q) ||
+-      u.email.toLowerCase().includes(q) ||
+-      u.role.toLowerCase().includes(q)
+-    );
+-  });
++  const filteredUsers = users.filter((u) => !searchQuery.trim() || [u.name, u.email, u.role].some((field) => field.toLowerCase().includes(searchQuery.toLowerCase())));
+ 
+   return (
+     <div className="flex-1 overflow-y-auto p-4 md:p-8 max-w-6xl mx-auto">
+-      {/* Top Header */}
+       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+         <div>
+-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white flex items-center gap-2.5">
+-            <Shield className="w-6 h-6 text-amber-500" />
+-            <span>Administrator Console</span>
+-          </h1>
+-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+-            System overview, user directories, permissions, and workspace metrics.
+-          </p>
++          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white flex items-center gap-2.5"><Shield className="w-6 h-6 text-amber-500" /><span>Administrator Console</span></h1>
++          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">System overview, user directories, permissions, and workspace metrics.</p>
+         </div>
+-
+-        <button
+-          onClick={loadData}
+-          disabled={isLoading}
+-          className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-700 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors self-start sm:self-auto"
+-        >
+-          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+-          <span>Refresh</span>
+-        </button>
++        <button onClick={loadData} disabled={isLoading} className="btn-outline text-xs self-start sm:self-auto"><RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} /><span>Refresh</span></button>
+       </div>
+ 
+-      {/* Notifications */}
+-      {success && (
+-        <div className="mb-6 p-3 text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-center gap-2">
+-          <Check className="w-4 h-4 shrink-0" />
+-          <span>{success}</span>
+-        </div>
+-      )}
++      {success && <div className="notice-success mb-6"><Check className="w-4 h-4 shrink-0" /><span>{success}</span></div>}
++      {error && <div className="notice-error mb-6"><AlertCircle className="w-4 h-4 shrink-0" /><span>{error}</span></div>}
+ 
+-      {error && (
+-        <div className="mb-6 p-3 text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-lg flex items-center gap-2">
+-          <AlertCircle className="w-4 h-4 shrink-0" />
+-          <span>{error}</span>
+-        </div>
+-      )}
+-
+-      {/* KPI Stats Strip */}
+       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+-        <div className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+-          <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400 mb-2">
+-            <span className="text-xs font-medium">Total Registered Users</span>
+-            <Users className="w-4 h-4" />
+-          </div>
+-          <div className="text-2xl font-bold font-mono tabular-nums text-neutral-900 dark:text-white">
+-            {stats?.totalUsers ?? '-'}
+-          </div>
+-        </div>
+-
+-        <div className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+-          <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400 mb-2">
+-            <span className="text-xs font-medium">Total Notes Saved</span>
+-            <FileText className="w-4 h-4" />
+-          </div>
+-          <div className="text-2xl font-bold font-mono tabular-nums text-neutral-900 dark:text-white">
+-            {stats?.totalNotes ?? '-'}
+-          </div>
+-        </div>
+-
+-        <div className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+-          <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400 mb-2">
+-            <span className="text-xs font-medium">Admin Accounts</span>
+-            <Shield className="w-4 h-4 text-amber-500" />
+-          </div>
+-          <div className="text-2xl font-bold font-mono tabular-nums text-neutral-900 dark:text-white">
+-            {stats?.totalAdmins ?? '-'}
+-          </div>
+-        </div>
+-
+-        <div className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+-          <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400 mb-2">
+-            <span className="text-xs font-medium">New (Last 7 Days)</span>
+-            <Clock className="w-4 h-4" />
+-          </div>
+-          <div className="text-2xl font-bold font-mono tabular-nums text-neutral-900 dark:text-white">
+-            {stats?.recentUsers ?? '-'}
+-          </div>
+-        </div>
++        <StatCard label="Total Registered Users" value={stats?.totalUsers ?? '-'} icon={<Users className="w-4 h-4" />} />
++        <StatCard label="Total Notes Saved" value={stats?.totalNotes ?? '-'} icon={<FileText className="w-4 h-4" />} />
++        <StatCard label="Admin Accounts" value={stats?.totalAdmins ?? '-'} icon={<Shield className="w-4 h-4 text-amber-500" />} />
++        <StatCard label="New (Last 7 Days)" value={stats?.recentUsers ?? '-'} icon={<Clock className="w-4 h-4" />} />
+       </div>
+ 
+-      {/* Users Data Grid Section */}
+-      <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
+-        {/* Table Top Toolbar */}
+-        <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+-          <div className="flex items-center gap-2">
+-            <h2 className="text-sm font-semibold text-neutral-900 dark:text-white">
+-              All Users Directory
+-            </h2>
+-            <span className="text-xs font-mono tabular-nums text-neutral-400">
+-              ({filteredUsers.length} total)
+-            </span>
+-          </div>
+-
+-          <div className="relative w-full sm:w-64">
+-            <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+-            <input
+-              type="text"
+-              placeholder="Search user name or email..."
+-              value={searchQuery}
+-              onChange={(e) => setSearchQuery(e.target.value)}
+-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:border-neutral-400"
+-            />
+-          </div>
++      <div className="panel-card overflow-hidden">
++        <div className="p-4 border-b border-white/40 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
++          <div className="flex items-center gap-2"><h2 className="text-sm font-semibold text-neutral-900 dark:text-white">All Users Directory</h2><span className="text-xs font-mono tabular-nums text-neutral-400">({filteredUsers.length} total)</span></div>
++          <div className="relative w-full sm:w-64"><Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" /><input type="text" placeholder="Search user name or email..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="input-field input-field--sm pl-9" /></div>
+         </div>
+-
+-        {/* Table View */}
+         <div className="overflow-x-auto">
+           <table className="w-full text-left text-xs">
+-            <thead className="bg-neutral-50 dark:bg-neutral-800/60 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 font-medium uppercase tracking-wider">
+-              <tr>
+-                <th className="px-4 py-3">User</th>
+-                <th className="px-4 py-3">Email</th>
+-                <th className="px-4 py-3">Role</th>
+-                <th className="px-4 py-3 text-right">Notes</th>
+-                <th className="px-4 py-3">Joined</th>
+-                <th className="px-4 py-3 text-right">Actions</th>
+-              </tr>
+-            </thead>
+-            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+-              {filteredUsers.length === 0 ? (
+-                <tr>
+-                  <td colSpan={6} className="px-4 py-8 text-center text-neutral-400">
+-                    No users matching criteria.
+-                  </td>
+-                </tr>
+-              ) : (
+-                filteredUsers.map((u) => {
+-                  const isCurrent = u.id === currentUser?.id;
+-                  const isWorking = actionInProgress === u.id;
+-                  const joinDate = u.created_at
+-                    ? new Date(u.created_at).toLocaleDateString(undefined, {
+-                        month: 'short',
+-                        day: 'numeric',
+-                        year: 'numeric',
+-                      })
+-                    : '-';
+-
+-                  return (
+-                    <tr
+-                      key={u.id}
+-                      className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40 transition-colors"
+-                    >
+-                      {/* Name & Avatar */}
+-                      <td className="px-4 py-3.5 whitespace-nowrap">
+-                        <div className="flex items-center gap-3">
+-                          <div className="w-8 h-8 rounded-full overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 shrink-0 flex items-center justify-center font-semibold text-neutral-700 dark:text-neutral-200">
+-                            {u.avatar_url ? (
+-                              <img
+-                                src={u.avatar_url}
+-                                alt={u.name}
+-                                referrerPolicy="no-referrer"
+-                                className="w-full h-full object-cover"
+-                              />
+-                            ) : (
+-                              u.name[0]?.toUpperCase() || 'U'
+-                            )}
+-                          </div>
+-                          <div>
+-                            <div className="font-semibold text-neutral-900 dark:text-white flex items-center gap-1.5">
+-                              <span>{u.name}</span>
+-                              {isCurrent && (
+-                                <span className="text-[10px] px-1.5 py-0.2 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-500 font-mono">
+-                                  You
+-                                </span>
+-                              )}
+-                            </div>
+-                            {u.bio && (
+-                              <div className="text-[11px] text-neutral-400 truncate max-w-xs">
+-                                {u.bio}
+-                              </div>
+-                            )}
+-                          </div>
+-                        </div>
+-                      </td>
+-
+-                      {/* Email */}
+-                      <td className="px-4 py-3.5 whitespace-nowrap font-mono text-neutral-600 dark:text-neutral-300">
+-                        {u.email}
+-                      </td>
+-
+-                      {/* Role */}
+-                      <td className="px-4 py-3.5 whitespace-nowrap">
+-                        <span
+-                          className={`inline-flex items-center gap-1 text-[11px] font-medium ${
+-                            u.role === 'admin'
+-                              ? 'text-amber-600 dark:text-amber-400'
+-                              : 'text-neutral-600 dark:text-neutral-400'
+-                          }`}
+-                        >
+-                          {u.role === 'admin' && <Shield className="w-3 h-3 fill-amber-500/20" />}
+-                          <span className="capitalize">{u.role}</span>
+-                        </span>
+-                      </td>
+-
+-                      {/* Notes count */}
+-                      <td className="px-4 py-3.5 whitespace-nowrap text-right font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
+-                        {u.note_count ?? 0}
+-                      </td>
+-
+-                      {/* Joined Date */}
+-                      <td className="px-4 py-3.5 whitespace-nowrap font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
+-                        {joinDate}
+-                      </td>
+-
+-                      {/* Actions */}
+-                      <td className="px-4 py-3.5 whitespace-nowrap text-right">
+-                        <div className="flex items-center justify-end gap-2">
+-                          {/* Role Toggle button */}
+-                          <button
+-                            type="button"
+-                            onClick={() => handleToggleRole(u)}
+-                            disabled={isWorking}
+-                            className={`px-2.5 py-1 rounded text-[11px] font-medium border transition-colors ${
+-                              u.role === 'admin'
+-                                ? 'border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+-                                : 'border-amber-300 dark:border-amber-700/60 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40'
+-                            }`}
+-                            title={u.role === 'admin' ? 'Demote to member' : 'Promote to admin'}
+-                          >
+-                            <span className="flex items-center gap-1">
+-                              <UserCheck className="w-3 h-3" />
+-                              <span>{u.role === 'admin' ? 'Make Member' : 'Make Admin'}</span>
+-                            </span>
+-                          </button>
+-
+-                          {/* Delete button */}
+-                          <button
+-                            type="button"
+-                            onClick={() => handleDeleteUser(u)}
+-                            disabled={isCurrent || isWorking}
+-                            className={`p-1.5 rounded transition-colors ${
+-                              isCurrent
+-                                ? 'opacity-30 cursor-not-allowed text-neutral-400'
+-                                : 'text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40'
+-                            }`}
+-                            title={isCurrent ? 'Cannot delete yourself' : `Delete ${u.name}`}
+-                          >
+-                            <Trash2 className="w-3.5 h-3.5" />
+-                          </button>
+-                        </div>
+-                      </td>
+-                    </tr>
+-                  );
+-                })
+-              )}
++            <thead className="bg-white/70 dark:bg-neutral-800/40 border-b border-white/40 dark:border-white/10 text-neutral-500 dark:text-neutral-400 font-medium uppercase tracking-wider"><tr><th className="px-4 py-3">User</th><th className="px-4 py-3">Email</th><th className="px-4 py-3">Role</th><th className="px-4 py-3 text-right">Notes</th><th className="px-4 py-3">Joined</th><th className="px-4 py-3 text-right">Actions</th></tr></thead>
++            <tbody className="divide-y divide-white/40 dark:divide-white/10">
++              {filteredUsers.length === 0 ? <tr><td colSpan={6} className="px-4 py-8 text-center text-neutral-400">No users matching criteria.</td></tr> : filteredUsers.map((u) => {
++                const isCurrent = u.id === currentUser?.id;
++                const isWorking = actionInProgress === u.id;
++                const joinDate = u.created_at ? new Date(u.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '-';
++                return (
++                  <tr key={u.id} className="hover:bg-white/60 dark:hover:bg-neutral-800/40 transition-colors">
++                    <td className="px-4 py-3.5 whitespace-nowrap"><div className="flex items-center gap-3"><div className="w-8 h-8 rounded-full overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 shrink-0 flex items-center justify-center font-semibold text-neutral-700 dark:text-neutral-200">{u.avatar_url ? <img src={u.avatar_url} alt={u.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" /> : u.name[0]?.toUpperCase() || 'U'}</div><div><div className="font-semibold text-neutral-900 dark:text-white flex items-center gap-1.5"><span>{u.name}</span>{isCurrent && <span className="text-[10px] px-1.5 py-0.2 rounded bg-white/80 dark:bg-neutral-800 text-neutral-500 font-mono">You</span>}</div>{u.bio && <div className="text-[11px] text-neutral-400 truncate max-w-xs">{u.bio}</div>}</div></div></td>
++                    <td className="px-4 py-3.5 whitespace-nowrap font-mono text-neutral-600 dark:text-neutral-300">{u.email}</td>
++                    <td className="px-4 py-3.5 whitespace-nowrap"><span className={`inline-flex items-center gap-1 text-[11px] font-medium ${u.role === 'admin' ? 'text-amber-600 dark:text-amber-400' : 'text-neutral-600 dark:text-neutral-400'}`}>{u.role === 'admin' && <Shield className="w-3 h-3 fill-amber-500/20" />}<span className="capitalize">{u.role}</span></span></td>
++                    <td className="px-4 py-3.5 whitespace-nowrap text-right font-mono tabular-nums text-neutral-700 dark:text-neutral-300">{u.note_count ?? 0}</td>
++                    <td className="px-4 py-3.5 whitespace-nowrap font-mono tabular-nums text-neutral-500 dark:text-neutral-400">{joinDate}</td>
++                    <td className="px-4 py-3.5 whitespace-nowrap text-right"><div className="flex items-center justify-end gap-2"><button type="button" onClick={() => handleToggleRole(u)} disabled={isWorking} className={`btn-chip ${u.role === 'admin' ? 'btn-chip--neutral' : 'btn-chip--amber'}`} title={u.role === 'admin' ? 'Demote to member' : 'Promote to admin'}><span className="flex items-center gap-1"><UserCheck className="w-3 h-3" /><span>{u.role === 'admin' ? 'Make Member' : 'Make Admin'}</span></span></button><button type="button" onClick={() => handleDeleteUser(u)} disabled={isCurrent || isWorking} className={`p-1.5 rounded transition-colors ${isCurrent ? 'opacity-30 cursor-not-allowed text-neutral-400' : 'text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40'}`} title={isCurrent ? 'Cannot delete yourself' : `Delete ${u.name}`}><Trash2 className="w-3.5 h-3.5" /></button></div></td>
++                  </tr>
++                );
++              })}
+             </tbody>
+           </table>
+         </div>
+@@ -361,3 +95,7 @@ export const AdminView: React.FC = () => {
+     </div>
+   );
+ };
++
++function StatCard({ label, value, icon }: { label: string; value: string | number; icon: React.ReactNode }) {
++  return <div className="panel-card p-4"><div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400 mb-2"><span className="text-xs font-medium">{label}</span>{icon}</div><div className="text-2xl font-bold font-mono tabular-nums text-neutral-900 dark:text-white">{value}</div></div>;
++}
+diff --git a/src/components/AuthModal.tsx b/src/components/AuthModal.tsx
+index e75b5d8..3da177b 100644
+--- a/src/components/AuthModal.tsx
++++ b/src/components/AuthModal.tsx
+@@ -9,7 +9,6 @@ interface AuthModalProps {
+ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
+   const { login, register } = useAuth();
+   const [tab, setTab] = useState<'login' | 'register'>('login');
+-
+   const [name, setName] = useState('');
+   const [email, setEmail] = useState('');
+   const [password, setPassword] = useState('');
+@@ -20,14 +19,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
+     e.preventDefault();
+     setError(null);
+     setIsLoading(true);
+-
+     try {
+-      if (tab === 'login') {
+-        await login(email.trim(), password);
+-      } else {
+-        if (!name.trim()) {
+-          throw new Error('Please enter your full name.');
+-        }
++      if (tab === 'login') await login(email.trim(), password);
++      else {
++        if (!name.trim()) throw new Error('Please enter your full name.');
+         await register(name.trim(), email.trim(), password);
+       }
+       onSuccess?.();
+@@ -41,194 +36,50 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
+   const handleQuickLogin = async (demoEmail: string, demoPass: string) => {
+     setError(null);
+     setIsLoading(true);
+-    try {
+-      await login(demoEmail, demoPass);
+-      onSuccess?.();
+-    } catch (err: any) {
+-      setError(err.message || 'Demo login failed.');
+-    } finally {
+-      setIsLoading(false);
+-    }
++    try { await login(demoEmail, demoPass); onSuccess?.(); } catch (err: any) { setError(err.message || 'Demo login failed.'); } finally { setIsLoading(false); }
+   };
+ 
+   return (
+-    <div className="min-h-screen bg-neutral-100 dark:bg-neutral-950 flex flex-col justify-center items-center p-4">
+-      <div className="w-full max-w-md bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-xl overflow-hidden p-6 sm:p-8">
+-        {/* Brand Header */}
++    <div className="min-h-screen flex flex-col justify-center items-center p-4 auth-hero">
++      <div className="w-full max-w-md panel-card overflow-hidden p-6 sm:p-8">
+         <div className="text-center mb-6">
+-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-bold text-xl mb-3 shadow-sm">
+-            N
+-          </div>
+-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+-            {tab === 'login' ? 'Welcome back to Notex' : 'Create your Notex account'}
+-          </h1>
+-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+-            Fast, secure notes with SQLite storage and role-based access.
+-          </p>
++          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-bold text-xl mb-3 shadow-sm">N</div>
++          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">{tab === 'login' ? 'Welcome back to Notex' : 'Create your Notex account'}</h1>
++          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Fast, secure notes with SQLite storage and role-based access.</p>
+         </div>
+ 
+-        {/* Tab Switcher */}
+-        <div className="flex items-center p-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg mb-6">
+-          <button
+-            type="button"
+-            onClick={() => {
+-              setTab('login');
+-              setError(null);
+-            }}
+-            className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+-              tab === 'login'
+-                ? 'bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white shadow-xs'
+-                : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+-            }`}
+-          >
+-            Sign In
+-          </button>
+-          <button
+-            type="button"
+-            onClick={() => {
+-              setTab('register');
+-              setError(null);
+-            }}
+-            className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+-              tab === 'register'
+-                ? 'bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white shadow-xs'
+-                : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+-            }`}
+-          >
+-            Create Account
+-          </button>
++        <div className="flex items-center p-1 bg-white/80 dark:bg-neutral-800/80 rounded-xl mb-6 border border-white/50 dark:border-white/10 shadow-sm">
++          <button type="button" onClick={() => { setTab('login'); setError(null); }} className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors ${tab === 'login' ? 'bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white shadow-xs' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}`}>Sign In</button>
++          <button type="button" onClick={() => { setTab('register'); setError(null); }} className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors ${tab === 'register' ? 'bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white shadow-xs' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}`}>Create Account</button>
+         </div>
+ 
+-        {/* Error Alert */}
+-        {error && (
+-          <div className="mb-4 p-3 text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-lg flex items-center gap-2">
+-            <AlertCircle className="w-4 h-4 shrink-0" />
+-            <span>{error}</span>
+-          </div>
+-        )}
++        {error && <div className="notice-error mb-4"><AlertCircle className="w-4 h-4 shrink-0" /><span>{error}</span></div>}
+ 
+-        {/* Main Form */}
+         <form onSubmit={handleSubmit} className="space-y-4">
+-          {tab === 'register' && (
+-            <div>
+-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+-                Full Name
+-              </label>
+-              <div className="relative">
+-                <User className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+-                <input
+-                  type="text"
+-                  placeholder="e.g. Jordan Smith"
+-                  value={name}
+-                  onChange={(e) => setName(e.target.value)}
+-                  className="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400"
+-                  required
+-                />
+-              </div>
+-            </div>
+-          )}
+-
+-          <div>
+-            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+-              Email Address
+-            </label>
+-            <div className="relative">
+-              <Mail className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+-              <input
+-                type="email"
+-                placeholder="name@example.com"
+-                value={email}
+-                onChange={(e) => setEmail(e.target.value)}
+-                className="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400"
+-                required
+-              />
+-            </div>
+-          </div>
+-
+-          <div>
+-            <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+-              Password
+-            </label>
+-            <div className="relative">
+-              <Lock className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+-              <input
+-                type="password"
+-                placeholder="••••••••"
+-                value={password}
+-                onChange={(e) => setPassword(e.target.value)}
+-                className="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400"
+-                required
+-                minLength={6}
+-              />
+-            </div>
+-          </div>
+-
+-          <button
+-            type="submit"
+-            disabled={isLoading}
+-            className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white bg-neutral-900 dark:bg-white dark:text-neutral-900 rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors shadow-sm disabled:opacity-50"
+-          >
+-            <span>{isLoading ? 'Processing...' : tab === 'login' ? 'Sign In' : 'Create Account'}</span>
+-            <ArrowRight className="w-4 h-4" />
+-          </button>
++          {tab === 'register' && <Field label="Full Name"><div className="relative"><User className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" /><input type="text" placeholder="e.g. Jordan Smith" value={name} onChange={(e) => setName(e.target.value)} className="input-field input-field--icon" required /></div></Field>}
++          <Field label="Email Address"><div className="relative"><Mail className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" /><input type="email" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="input-field input-field--icon" required /></div></Field>
++          <Field label="Password"><div className="relative"><Lock className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" /><input type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="input-field input-field--icon" required minLength={6} /></div></Field>
++          <button type="submit" disabled={isLoading} className="btn-primary w-full mt-2 text-sm"><span>{isLoading ? 'Processing...' : tab === 'login' ? 'Sign In' : 'Create Account'}</span><ArrowRight className="w-4 h-4" /></button>
+         </form>
+ 
+-        {/* Divider */}
+-        <div className="relative my-6">
+-          <div className="absolute inset-0 flex items-center">
+-            <div className="w-full border-t border-neutral-200 dark:border-neutral-800"></div>
+-          </div>
+-          <div className="relative flex justify-center text-xs">
+-            <span className="px-2 bg-white dark:bg-neutral-900 text-neutral-400">
+-              Instant 1-Click Evaluation
+-            </span>
+-          </div>
+-        </div>
++        <div className="relative my-6"><div className="absolute inset-0 flex items-center"><div className="w-full border-t border-white/60 dark:border-white/10"></div></div><div className="relative flex justify-center text-xs"><span className="px-2 bg-white/90 dark:bg-neutral-900 text-neutral-400">Instant 1-Click Evaluation</span></div></div>
+ 
+-        {/* Quick Demo Logins for Fast Shipping & Evaluation */}
+         <div className="space-y-2">
+-          <button
+-            type="button"
+-            onClick={() => handleQuickLogin('alex@notex.dev', 'password123')}
+-            disabled={isLoading}
+-            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700/60 transition-colors text-xs text-left"
+-          >
+-            <div className="flex items-center gap-2.5">
+-              <div className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold text-[10px]">
+-                A
+-              </div>
+-              <div>
+-                <div className="font-semibold text-neutral-900 dark:text-white">
+-                  Demo User (Alex Rivers)
+-                </div>
+-                <div className="text-[11px] text-neutral-400 font-mono">alex@notex.dev · Sample notes included</div>
+-              </div>
+-            </div>
+-            <span className="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">Login →</span>
+-          </button>
+-
+-          <button
+-            type="button"
+-            onClick={() => handleQuickLogin('admin@notex.dev', 'admin123')}
+-            disabled={isLoading}
+-            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg border border-amber-200 dark:border-amber-900/40 bg-amber-50/50 dark:bg-amber-950/20 hover:bg-amber-100/50 dark:hover:bg-amber-950/40 transition-colors text-xs text-left"
+-          >
+-            <div className="flex items-center gap-2.5">
+-              <div className="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/60 flex items-center justify-center text-amber-700 dark:text-amber-300 font-bold text-[10px]">
+-                <Shield className="w-3.5 h-3.5" />
+-              </div>
+-              <div>
+-                <div className="font-semibold text-neutral-900 dark:text-white flex items-center gap-1.5">
+-                  <span>System Admin</span>
+-                  <span className="text-[10px] text-amber-700 dark:text-amber-400 font-mono">Full Access</span>
+-                </div>
+-                <div className="text-[11px] text-neutral-400 font-mono">admin@notex.dev · Admin console</div>
+-              </div>
+-            </div>
+-            <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400">Login →</span>
+-          </button>
++          <DemoLoginButton onClick={() => handleQuickLogin('alex@notex.dev', 'password123')} disabled={isLoading} accent="indigo" avatarLabel="A" title="Demo User (Alex Rivers)" subtitle="alex@notex.dev · Sample notes included" actionLabel="Login →" />
++          <DemoLoginButton onClick={() => handleQuickLogin('admin@notex.dev', 'admin123')} disabled={isLoading} accent="amber" avatarLabel={<Shield className="w-3.5 h-3.5" />} title="System Admin" subtitle="admin@notex.dev · Admin console" actionLabel="Login →" badge="Full Access" />
+         </div>
+       </div>
+     </div>
+   );
+ };
++
++function Field({ label, children }: { label: string; children: React.ReactNode }) {
++  return <div><label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">{label}</label>{children}</div>;
++}
++
++function DemoLoginButton({ onClick, disabled, accent, avatarLabel, title, subtitle, actionLabel, badge }: { onClick: () => void; disabled: boolean; accent: 'indigo' | 'amber'; avatarLabel: React.ReactNode; title: string; subtitle: string; actionLabel: string; badge?: string; }) {
++  const accentClasses = accent === 'indigo' ? 'border-white/70 dark:border-white/10 bg-white/80 dark:bg-neutral-800/80 hover:bg-white dark:hover:bg-neutral-800' : 'border-amber-200 dark:border-amber-900/40 bg-amber-50/70 dark:bg-amber-950/20 hover:bg-amber-100/60 dark:hover:bg-amber-950/35';
++  const avatarClasses = accent === 'indigo' ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400' : 'bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300';
++  const actionClasses = accent === 'indigo' ? 'text-indigo-600 dark:text-indigo-400' : 'text-amber-700 dark:text-amber-400';
++  return <button type="button" onClick={onClick} disabled={disabled} className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border transition-colors text-xs text-left shadow-sm ${accentClasses}`}><div className="flex items-center gap-2.5"><div className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] ${avatarClasses}`}>{avatarLabel}</div><div><div className="font-semibold text-neutral-900 dark:text-white flex items-center gap-1.5"><span>{title}</span>{badge && <span className="text-[10px] text-amber-700 dark:text-amber-400 font-mono">{badge}</span>}</div><div className="text-[11px] text-neutral-400 font-mono">{subtitle}</div></div></div><span className={`text-[11px] font-medium ${actionClasses}`}>{actionLabel}</span></button>;
++}
+diff --git a/src/components/Header.tsx b/src/components/Header.tsx
+index 5a876c0..fae1a29 100644
+--- a/src/components/Header.tsx
++++ b/src/components/Header.tsx
+@@ -11,6 +11,13 @@ interface HeaderProps {
+   setTheme: (theme: 'light' | 'dark') => void;
+ }
+ 
++const navButtonClass = (active: boolean) =>
++  `flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
++    active
++      ? 'text-neutral-900 dark:text-white font-semibold bg-white/80 dark:bg-neutral-800/80 shadow-sm'
++      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-neutral-800/60'
++  }`;
++
+ export const Header: React.FC<HeaderProps> = ({
+   currentView,
+   setCurrentView,
+@@ -21,68 +28,37 @@ export const Header: React.FC<HeaderProps> = ({
+   const { user, logout } = useAuth();
+ 
+   return (
+-    <header className="h-16 border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md sticky top-0 z-30 px-4 md:px-8 flex items-center justify-between gap-8">
+-      {/* Zone 1: Single text element wordmark */}
++    <header className="h-16 border-b border-white/40 dark:border-white/10 bg-white/65 dark:bg-neutral-950/55 backdrop-blur-xl sticky top-0 z-30 px-4 md:px-8 flex items-center justify-between gap-6 shadow-[0_1px_0_rgba(255,255,255,0.35)] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)]">
+       <div className="flex items-center gap-3 shrink-0">
+-        <button
+-          onClick={() => setCurrentView('notes')}
+-          className="flex items-center gap-2.5 text-left group focus:outline-none"
+-        >
+-          <div className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-base shadow-sm">
++        <button onClick={() => setCurrentView('notes')} className="flex items-center gap-2.5 text-left group focus:outline-none">
++          <div className="w-8 h-8 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-base shadow-sm">
+             N
+           </div>
+-          <span className="text-lg font-bold tracking-tight text-neutral-900 dark:text-white whitespace-nowrap">
+-            Notex
+-          </span>
++          <span className="text-lg font-bold tracking-tight text-neutral-900 dark:text-white whitespace-nowrap">Notex</span>
+         </button>
+       </div>
+ 
+-      {/* Zone 2: Concise single-line navigation links */}
+-      <nav className="flex items-center gap-1 sm:gap-4 text-sm font-medium">
+-        <button
+-          onClick={() => setCurrentView('notes')}
+-          className={`flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
+-            currentView === 'notes'
+-              ? 'text-neutral-900 dark:text-white font-semibold bg-neutral-100 dark:bg-neutral-800'
+-              : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+-          }`}
+-        >
++      <nav className="flex items-center gap-1 sm:gap-3 text-sm font-medium">
++        <button onClick={() => setCurrentView('notes')} className={navButtonClass(currentView === 'notes')}>
+           <FileText className="w-4 h-4" />
+           <span>Notes</span>
+         </button>
+-
+-        <button
+-          onClick={() => setCurrentView('profile')}
+-          className={`flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
+-            currentView === 'profile'
+-              ? 'text-neutral-900 dark:text-white font-semibold bg-neutral-100 dark:bg-neutral-800'
+-              : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+-          }`}
+-        >
++        <button onClick={() => setCurrentView('profile')} className={navButtonClass(currentView === 'profile')}>
+           <UserIcon className="w-4 h-4" />
+           <span>Profile</span>
+         </button>
+-
+         {user?.role === 'admin' && (
+-          <button
+-            onClick={() => setCurrentView('admin')}
+-            className={`flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors whitespace-nowrap shrink-0 ${
+-              currentView === 'admin'
+-                ? 'text-neutral-900 dark:text-white font-semibold bg-neutral-100 dark:bg-neutral-800'
+-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+-            }`}
+-          >
++          <button onClick={() => setCurrentView('admin')} className={navButtonClass(currentView === 'admin')}>
+             <Shield className="w-4 h-4 text-amber-500" />
+             <span>Admin Console</span>
+           </button>
+         )}
+       </nav>
+ 
+-      {/* Zone 3: 1 primary action + theme toggle */}
+       <div className="flex items-center gap-2 shrink-0">
+         <button
+           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+-          className="p-2 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
++          className="p-2 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white rounded-xl hover:bg-white/70 dark:hover:bg-neutral-800/80 transition-colors"
+           title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+           aria-label="Toggle color theme"
+         >
+@@ -90,10 +66,7 @@ export const Header: React.FC<HeaderProps> = ({
+         </button>
+ 
+         {currentView === 'notes' && (
+-          <button
+-            onClick={onNewNote}
+-            className="flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white bg-neutral-900 dark:bg-white dark:text-neutral-900 rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors shadow-sm whitespace-nowrap shrink-0"
+-          >
++          <button onClick={onNewNote} className="flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white bg-neutral-900 dark:bg-white dark:text-neutral-900 rounded-xl hover:scale-[1.01] transition-transform shadow-sm whitespace-nowrap shrink-0">
+             <Plus className="w-4 h-4" />
+             <span>New Note</span>
+           </button>
+@@ -101,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({
+ 
+         <button
+           onClick={logout}
+-          className="p-2 text-neutral-500 hover:text-rose-600 dark:text-neutral-400 dark:hover:text-rose-400 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
++          className="p-2 text-neutral-500 hover:text-rose-600 dark:text-neutral-400 dark:hover:text-rose-400 rounded-xl hover:bg-white/70 dark:hover:bg-neutral-800/80 transition-colors"
+           title="Sign out"
+           aria-label="Sign out"
+         >
+diff --git a/src/components/NoteEditorModal.tsx b/src/components/NoteEditorModal.tsx
+index 1e775ff..458af0c 100644
+--- a/src/components/NoteEditorModal.tsx
++++ b/src/components/NoteEditorModal.tsx
+@@ -1,23 +1,15 @@
+-import React, { useState, useEffect } from 'react';
++import React, { useEffect, useState } from 'react';
+ import type { Note, NoteColor } from '../types.ts';
+ import { X, Pin, Tag, Check, Eye, Edit3 } from 'lucide-react';
+ 
+ interface NoteEditorModalProps {
+   isOpen: boolean;
+   onClose: () => void;
+-  onSave: (noteData: {
+-    title: string;
+-    content: string;
+-    category: string;
+-    tags: string[];
+-    is_pinned: boolean;
+-    color: NoteColor;
+-  }) => Promise<void>;
++  onSave: (noteData: { title: string; content: string; category: string; tags: string[]; is_pinned: boolean; color: NoteColor }) => Promise<void>;
+   initialNote?: Note | null;
+ }
+ 
+ const CATEGORIES = ['General', 'Work', 'Personal', 'Ideas', 'Tasks', 'Archive'];
+-
+ const COLOR_OPTIONS: { id: NoteColor; name: string; bgClass: string; borderClass: string }[] = [
+   { id: 'default', name: 'Neutral', bgClass: 'bg-white dark:bg-neutral-800', borderClass: 'border-neutral-300 dark:border-neutral-700' },
+   { id: 'indigo', name: 'Indigo', bgClass: 'bg-indigo-50/80 dark:bg-indigo-950/40', borderClass: 'border-indigo-200 dark:border-indigo-800' },
+@@ -27,12 +19,7 @@ const COLOR_OPTIONS: { id: NoteColor; name: string; bgClass: string; borderClass
+   { id: 'sky', name: 'Sky', bgClass: 'bg-sky-50/80 dark:bg-sky-950/40', borderClass: 'border-sky-200 dark:border-sky-800' },
+ ];
+ 
+-export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
+-  isOpen,
+-  onClose,
+-  onSave,
+-  initialNote,
+-}) => {
++export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({ isOpen, onClose, onSave, initialNote }) => {
+   const [title, setTitle] = useState('');
+   const [content, setContent] = useState('');
+   const [category, setCategory] = useState('General');
+@@ -45,23 +32,9 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
+   const [error, setError] = useState<string | null>(null);
+ 
+   useEffect(() => {
+-    if (initialNote) {
+-      setTitle(initialNote.title);
+-      setContent(initialNote.content);
+-      setCategory(initialNote.category || 'General');
+-      setTags(initialNote.tags || []);
+-      setIsPinned(initialNote.is_pinned);
+-      setColor((initialNote.color as NoteColor) || 'default');
+-    } else {
+-      setTitle('');
+-      setContent('');
+-      setCategory('General');
+-      setTags([]);
+-      setIsPinned(false);
+-      setColor('default');
+-    }
+-    setError(null);
+-    setIsPreview(false);
++    if (initialNote) { setTitle(initialNote.title); setContent(initialNote.content); setCategory(initialNote.category || 'General'); setTags(initialNote.tags || []); setIsPinned(initialNote.is_pinned); setColor((initialNote.color as NoteColor) || 'default'); }
++    else { setTitle(''); setContent(''); setCategory('General'); setTags([]); setIsPinned(false); setColor('default'); }
++    setError(null); setIsPreview(false);
+   }, [initialNote, isOpen]);
+ 
+   if (!isOpen) return null;
+@@ -70,222 +43,39 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
+     if (e.key === 'Enter' || e.key === ',') {
+       e.preventDefault();
+       const clean = tagInput.trim().toLowerCase().replace(/^#/, '');
+-      if (clean && !tags.includes(clean)) {
+-        setTags([...tags, clean]);
+-        setTagInput('');
+-      }
++      if (clean && !tags.includes(clean)) { setTags([...tags, clean]); setTagInput(''); }
+     }
+   };
+ 
+-  const handleRemoveTag = (tagToRemove: string) => {
+-    setTags(tags.filter((t) => t !== tagToRemove));
+-  };
++  const handleRemoveTag = (tagToRemove: string) => setTags(tags.filter((t) => t !== tagToRemove));
+ 
+   const handleSubmit = async (e: React.FormEvent) => {
+     e.preventDefault();
+-    if (!title.trim()) {
+-      setError('Note title is required.');
+-      return;
+-    }
+-
+-    try {
+-      setIsSubmitting(true);
+-      setError(null);
+-      await onSave({
+-        title: title.trim(),
+-        content: content.trim(),
+-        category,
+-        tags,
+-        is_pinned: isPinned,
+-        color,
+-      });
+-      onClose();
+-    } catch (err: any) {
+-      setError(err.message || 'Failed to save note.');
+-    } finally {
+-      setIsSubmitting(false);
+-    }
++    if (!title.trim()) return setError('Note title is required.');
++    try { setIsSubmitting(true); setError(null); await onSave({ title: title.trim(), content: content.trim(), category, tags, is_pinned: isPinned, color }); onClose(); } catch (err: any) { setError(err.message || 'Failed to save note.'); } finally { setIsSubmitting(false); }
+   };
+ 
+   const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0;
+   const charCount = content.length;
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-sm animate-in fade-in duration-150">
+-      <div
+-        className="w-full max-w-2xl bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+-        onKeyDown={(e) => {
+-          if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+-            handleSubmit(e);
+-          }
+-        }}
+-      >
+-        {/* Modal Top Bar */}
+-        <div className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+-          <div className="flex items-center gap-3">
+-            <h2 className="text-base font-semibold text-neutral-900 dark:text-white">
+-              {initialNote ? 'Edit Note' : 'Create Note'}
+-            </h2>
+-            <button
+-              type="button"
+-              onClick={() => setIsPinned(!isPinned)}
+-              className={`p-1.5 rounded-md transition-colors text-xs flex items-center gap-1.5 ${
+-                isPinned
+-                  ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-medium'
+-                  : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
+-              }`}
+-              title={isPinned ? 'Pinned to top' : 'Pin note to top'}
+-            >
+-              <Pin className={`w-3.5 h-3.5 ${isPinned ? 'fill-amber-600 dark:fill-amber-400' : ''}`} />
+-              <span>{isPinned ? 'Pinned' : 'Pin'}</span>
+-            </button>
+-          </div>
+-
+-          <div className="flex items-center gap-2">
+-            <button
+-              type="button"
+-              onClick={() => setIsPreview(!isPreview)}
+-              className="p-1.5 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs flex items-center gap-1.5"
+-              title={isPreview ? 'Switch to editor' : 'Preview note'}
+-            >
+-              {isPreview ? <Edit3 className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+-              <span>{isPreview ? 'Edit' : 'Preview'}</span>
+-            </button>
+-            <button
+-              type="button"
+-              onClick={onClose}
+-              className="p-1.5 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800"
+-            >
+-              <X className="w-4 h-4" />
+-            </button>
+-          </div>
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-xl animate-in fade-in duration-150">
++      <div className="w-full max-w-2xl bg-white/95 dark:bg-neutral-900/95 rounded-3xl border border-white/50 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
++        <div className="px-6 py-4 border-b border-white/50 dark:border-white/10 flex items-center justify-between bg-white/70 dark:bg-neutral-900/70 backdrop-blur">
++          <div className="flex items-center gap-3"><h2 className="text-base font-semibold text-neutral-900 dark:text-white">{initialNote ? 'Edit Note' : 'Create Note'}</h2><button type="button" onClick={() => setIsPinned(!isPinned)} className={`p-1.5 rounded-md transition-colors text-xs flex items-center gap-1.5 ${isPinned ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-medium' : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'}`} title={isPinned ? 'Pinned to top' : 'Pin note to top'}><Pin className={`w-3.5 h-3.5 ${isPinned ? 'fill-amber-600 dark:fill-amber-400' : ''}`} /><span>{isPinned ? 'Pinned' : 'Pin'}</span></button></div>
++          <div className="flex items-center gap-2"><button type="button" onClick={() => setIsPreview(!isPreview)} className="p-1.5 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white rounded-md hover:bg-white/70 dark:hover:bg-neutral-800/70 text-xs flex items-center gap-1.5" title={isPreview ? 'Switch to editor' : 'Preview note'}>{isPreview ? <Edit3 className="w-4 h-4" /> : <Eye className="w-4 h-4" />}<span>{isPreview ? 'Edit' : 'Preview'}</span></button><button type="button" onClick={onClose} className="p-1.5 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 rounded-md hover:bg-white/70 dark:hover:bg-neutral-800/70"><X className="w-4 h-4" /></button></div>
+         </div>
+ 
+-        {/* Modal Body / Form */}
+         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto flex flex-col p-6 space-y-4">
+-          {error && (
+-            <div className="p-3 text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-lg">
+-              {error}
+-            </div>
+-          )}
+-
+-          {/* Title */}
+-          <div>
+-            <input
+-              type="text"
+-              placeholder="Note title..."
+-              value={title}
+-              onChange={(e) => setTitle(e.target.value)}
+-              className="w-full text-xl font-semibold text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 bg-transparent border-0 focus:outline-none focus:ring-0 p-0"
+-              autoFocus
+-            />
+-          </div>
+-
+-          {/* Metadata Controls Strip: Category & Color */}
+-          <div className="flex flex-wrap items-center justify-between gap-4 py-2 border-y border-neutral-100 dark:border-neutral-800/60 text-xs">
+-            {/* Category */}
+-            <div className="flex items-center gap-2">
+-              <span className="text-neutral-400 dark:text-neutral-500">Category:</span>
+-              <select
+-                value={category}
+-                onChange={(e) => setCategory(e.target.value)}
+-                className="bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md px-2 py-1 border border-neutral-200 dark:border-neutral-700 focus:outline-none"
+-              >
+-                {CATEGORIES.map((cat) => (
+-                  <option key={cat} value={cat}>
+-                    {cat}
+-                  </option>
+-                ))}
+-              </select>
+-            </div>
+-
+-            {/* Color Accent Tints */}
+-            <div className="flex items-center gap-1.5">
+-              <span className="text-neutral-400 dark:text-neutral-500 mr-1">Tint:</span>
+-              {COLOR_OPTIONS.map((c) => (
+-                <button
+-                  key={c.id}
+-                  type="button"
+-                  onClick={() => setColor(c.id)}
+-                  title={c.name}
+-                  className={`w-5 h-5 rounded-full border transition-all ${c.bgClass} ${c.borderClass} ${
+-                    color === c.id ? 'ring-2 ring-neutral-900 dark:ring-white scale-110' : 'hover:scale-105'
+-                  }`}
+-                />
+-              ))}
+-            </div>
+-          </div>
+-
+-          {/* Content area: Editor or Preview */}
+-          <div className="flex-1 min-h-[220px]">
+-            {isPreview ? (
+-              <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap text-sm text-neutral-800 dark:text-neutral-200 py-2">
+-                {content || <span className="italic text-neutral-400">Empty note</span>}
+-              </div>
+-            ) : (
+-              <textarea
+-                placeholder="Write your note here... (Markdown supported)"
+-                value={content}
+-                onChange={(e) => setContent(e.target.value)}
+-                className="w-full h-full min-h-[220px] bg-transparent border-0 focus:outline-none focus:ring-0 p-0 text-sm text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 dark:placeholder-neutral-500 resize-none font-sans leading-relaxed"
+-              />
+-            )}
+-          </div>
+-
+-          {/* Tags */}
+-          <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800/60">
+-            <div className="flex flex-wrap items-center gap-1.5 mb-2">
+-              <Tag className="w-3.5 h-3.5 text-neutral-400 mr-1" />
+-              {tags.map((tag) => (
+-                <span
+-                  key={tag}
+-                  className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
+-                >
+-                  #{tag}
+-                  <button
+-                    type="button"
+-                    onClick={() => handleRemoveTag(tag)}
+-                    className="hover:text-rose-500"
+-                  >
+-                    ×
+-                  </button>
+-                </span>
+-              ))}
+-              <input
+-                type="text"
+-                placeholder="Add tag (press Enter)..."
+-                value={tagInput}
+-                onChange={(e) => setTagInput(e.target.value)}
+-                onKeyDown={handleAddTag}
+-                className="text-xs bg-transparent border-0 focus:outline-none p-1 placeholder-neutral-400 dark:placeholder-neutral-500 text-neutral-800 dark:text-neutral-200 w-36"
+-              />
+-            </div>
+-          </div>
+-
+-          {/* Footer with stats & CTA buttons */}
+-          <div className="flex items-center justify-between pt-4 border-t border-neutral-200 dark:border-neutral-800">
+-            <div className="text-xs font-mono tabular-nums text-neutral-400 dark:text-neutral-500">
+-              {wordCount} words · {charCount} chars
+-            </div>
+-
+-            <div className="flex items-center gap-2">
+-              <button
+-                type="button"
+-                onClick={onClose}
+-                className="px-4 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-colors"
+-              >
+-                Cancel
+-              </button>
+-              <button
+-                type="submit"
+-                disabled={isSubmitting}
+-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-neutral-900 dark:bg-white dark:text-neutral-900 rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors shadow-sm disabled:opacity-50"
+-              >
+-                <Check className="w-3.5 h-3.5" />
+-                <span>{isSubmitting ? 'Saving...' : initialNote ? 'Update Note' : 'Create Note'}</span>
+-              </button>
+-            </div>
++          {error && <div className="notice-error">{error}</div>}
++          <div><input type="text" placeholder="Note title..." value={title} onChange={(e) => setTitle(e.target.value)} className="w-full text-xl font-semibold text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 bg-transparent border-0 focus:outline-none focus:ring-0 p-0" autoFocus /></div>
++          <div className="flex flex-wrap items-center justify-between gap-4 py-2 border-y border-white/60 dark:border-white/10 text-xs">
++            <div className="flex items-center gap-2"><span className="text-neutral-400 dark:text-neutral-500">Category:</span><select value={category} onChange={(e) => setCategory(e.target.value)} className="bg-white/90 dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md px-2 py-1 border border-white/60 dark:border-white/10 focus:outline-none">{CATEGORIES.map((cat) => <option key={cat} value={cat}>{cat}</option>)}</select></div>
++            <div className="flex items-center gap-1.5"><span className="text-neutral-400 dark:text-neutral-500 mr-1">Tint:</span>{COLOR_OPTIONS.map((c) => <button key={c.id} type="button" onClick={() => setColor(c.id)} title={c.name} className={`w-5 h-5 rounded-full border transition-all ${c.bgClass} ${c.borderClass} ${color === c.id ? 'ring-2 ring-neutral-900 dark:ring-white scale-110' : 'hover:scale-105'}`} />)}</div>
+           </div>
++          <div className="flex-1 min-h-[220px]">{isPreview ? <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap text-sm text-neutral-800 dark:text-neutral-200 py-2">{content || <span className="italic text-neutral-400">Empty note</span>}</div> : <textarea placeholder="Write your note here... (Markdown supported)" value={content} onChange={(e) => setContent(e.target.value)} className="w-full h-full min-h-[220px] bg-transparent border-0 focus:outline-none focus:ring-0 p-0 text-sm text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 dark:placeholder-neutral-500 resize-none font-sans leading-relaxed" />}</div>
++          <div className="pt-2 border-t border-white/60 dark:border-white/10"><div className="flex flex-wrap items-center gap-1.5 mb-2"><Tag className="w-3.5 h-3.5 text-neutral-400 mr-1" />{tags.map((tag) => <span key={tag} className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-white/80 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">#{tag}<button type="button" onClick={() => handleRemoveTag(tag)} className="hover:text-rose-500">×</button></span>)}<input type="text" placeholder="Add tag (press Enter)..." value={tagInput} onChange={(e) => setTagInput(e.target.value)} onKeyDown={handleAddTag} className="text-xs bg-transparent border-0 focus:outline-none p-1 placeholder-neutral-400 dark:placeholder-neutral-500 text-neutral-800 dark:text-neutral-200 w-36" /></div></div>
++          <div className="flex items-center justify-between pt-4 border-t border-white/60 dark:border-white/10"><div className="text-xs font-mono tabular-nums text-neutral-400 dark:text-neutral-500">{wordCount} words · {charCount} chars</div><div className="flex items-center gap-2"><button type="button" onClick={onClose} className="px-4 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:bg-white/70 dark:hover:bg-neutral-800/70 rounded-lg transition-colors">Cancel</button><button type="submit" disabled={isSubmitting} className="btn-primary text-xs"><Check className="w-3.5 h-3.5" /><span>{isSubmitting ? 'Saving...' : initialNote ? 'Update Note' : 'Create Note'}</span></button></div></div>
+         </form>
+       </div>
+     </div>
+diff --git a/src/components/NotesView.tsx b/src/components/NotesView.tsx
+index 61f7a66..28f5bf6 100644
+--- a/src/components/NotesView.tsx
++++ b/src/components/NotesView.tsx
+@@ -47,18 +47,13 @@ function getCardStyle(color: string) {
+     case 'purple':
+       return 'bg-purple-50/70 dark:bg-purple-950/20 border-purple-200 dark:border-purple-900/60 hover:border-purple-300 dark:hover:border-purple-800';
+     default:
+-      return 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700';
++      return 'bg-white/90 dark:bg-neutral-900/90 border-white/70 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700';
+   }
+ }
+ 
+ function formatDate(isoString: string) {
+   try {
+-    const d = new Date(isoString);
+-    return d.toLocaleDateString(undefined, {
+-      month: 'short',
+-      day: 'numeric',
+-      year: 'numeric',
+-    });
++    return new Date(isoString).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+   } catch {
+     return isoString;
+   }
+@@ -82,17 +77,15 @@ export const NotesView: React.FC<NotesViewProps> = ({
+   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+   const [copiedId, setCopiedId] = useState<number | null>(null);
+ 
+-  // Filter notes client-side if needed
+   const filteredNotes = notes.filter((n) => {
+     if (onlyPinned && !n.is_pinned) return false;
+     if (selectedCategory !== 'All' && n.category !== selectedCategory) return false;
+     if (selectedTag && !n.tags.includes(selectedTag)) return false;
+     if (searchQuery.trim()) {
+       const q = searchQuery.toLowerCase();
+-      const inTitle = n.title.toLowerCase().includes(q);
+-      const inContent = n.content.toLowerCase().includes(q);
+-      const inTags = n.tags.some((t) => t.toLowerCase().includes(q));
+-      if (!inTitle && !inContent && !inTags) return false;
++      if (!n.title.toLowerCase().includes(q) && !n.content.toLowerCase().includes(q) && !n.tags.some((t) => t.toLowerCase().includes(q))) {
++        return false;
++      }
+     }
+     return true;
+   });
+@@ -105,10 +98,8 @@ export const NotesView: React.FC<NotesViewProps> = ({
+   };
+ 
+   return (
+-    <div className="flex-1 flex flex-col min-w-0">
+-      {/* Top Filter & Search Toolbar */}
+-      <div className="p-4 md:p-6 border-b border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+-        {/* Search Input */}
++    <div className="flex-1 flex flex-col min-w-0 bg-white/35 dark:bg-neutral-950/20">
++      <div className="p-4 md:p-6 border-b border-white/40 dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+         <div className="relative flex-1 max-w-md">
+           <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+           <input
+@@ -116,299 +107,118 @@ export const NotesView: React.FC<NotesViewProps> = ({
+             placeholder="Search notes, tags, or contents..."
+             value={searchQuery}
+             onChange={(e) => setSearchQuery(e.target.value)}
+-            className="w-full pl-9 pr-8 py-2 text-sm rounded-lg bg-neutral-100 dark:bg-neutral-800/80 border border-transparent focus:border-neutral-300 dark:focus:border-neutral-700 text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none transition-colors"
++            className="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-white/90 dark:bg-neutral-900/90 border border-white/60 dark:border-neutral-800 focus:border-neutral-300 dark:focus:border-neutral-700 text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none transition-colors shadow-sm"
+           />
+           {searchQuery && (
+-            <button
+-              onClick={() => setSearchQuery('')}
+-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+-            >
++            <button onClick={() => setSearchQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200">
+               <X className="w-3.5 h-3.5" />
+             </button>
+           )}
+         </div>
+ 
+-        {/* View Controls & Category Chips */}
+         <div className="flex items-center gap-3 self-end md:self-auto shrink-0">
+-          {/* Active Tag filter indicator */}
+           {selectedTag && (
+-            <div className="flex items-center gap-1.5 px-2.5 py-1 text-xs bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-md">
++            <div className="flex items-center gap-1.5 px-2.5 py-1 text-xs bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-md shadow-sm">
+               <span>#{selectedTag}</span>
+-              <button onClick={() => setSelectedTag(null)}>
+-                <X className="w-3 h-3" />
+-              </button>
++              <button onClick={() => setSelectedTag(null)}><X className="w-3 h-3" /></button>
+             </div>
+           )}
+-
+-          {/* Grid / List switch */}
+-          <div className="flex items-center p-0.5 bg-neutral-100 dark:bg-neutral-800 rounded-lg">
+-            <button
+-              onClick={() => setViewMode('grid')}
+-              className={`p-1.5 rounded-md transition-colors ${
+-                viewMode === 'grid'
+-                  ? 'bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white shadow-xs'
+-                  : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+-              }`}
+-              title="Grid view"
+-            >
+-              <Grid className="w-3.5 h-3.5" />
+-            </button>
+-            <button
+-              onClick={() => setViewMode('list')}
+-              className={`p-1.5 rounded-md transition-colors ${
+-                viewMode === 'list'
+-                  ? 'bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white shadow-xs'
+-                  : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+-              }`}
+-              title="List view"
+-            >
+-              <ListIcon className="w-3.5 h-3.5" />
+-            </button>
++          <div className="flex items-center p-0.5 bg-white/90 dark:bg-neutral-900/90 rounded-xl border border-white/60 dark:border-neutral-800 shadow-sm">
++            <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white shadow-xs' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}`} title="Grid view"><Grid className="w-3.5 h-3.5" /></button>
++            <button onClick={() => setViewMode('list')} className={`p-1.5 rounded-md transition-colors ${viewMode === 'list' ? 'bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white shadow-xs' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}`} title="List view"><ListIcon className="w-3.5 h-3.5" /></button>
+           </div>
+         </div>
+       </div>
+ 
+-      {/* Mobile Category Scrollbar (hidden on desktop where Sidebar handles it) */}
+-      <div className="flex md:hidden items-center gap-1.5 px-4 py-2 border-b border-neutral-200 dark:border-neutral-800 overflow-x-auto text-xs">
++      <div className="flex md:hidden items-center gap-1.5 px-4 py-2 border-b border-white/40 dark:border-white/10 overflow-x-auto text-xs">
+         {CATEGORIES.map((cat) => (
+-          <button
+-            key={cat}
+-            onClick={() => {
+-              setSelectedCategory(cat);
+-              setOnlyPinned(false);
+-            }}
+-            className={`px-3 py-1 rounded-md whitespace-nowrap transition-colors ${
+-              selectedCategory === cat && !onlyPinned
+-                ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-medium'
+-                : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400'
+-            }`}
+-          >
++          <button key={cat} onClick={() => { setSelectedCategory(cat); setOnlyPinned(false); }} className={`px-3 py-1 rounded-md whitespace-nowrap transition-colors ${selectedCategory === cat && !onlyPinned ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-medium' : 'bg-white/80 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400'}`}>
+             {cat}
+           </button>
+         ))}
+       </div>
+ 
+-      {/* Notes Container */}
+       <div className="flex-1 p-4 md:p-6 overflow-y-auto">
+         {filteredNotes.length === 0 ? (
+           <div className="h-96 flex flex-col items-center justify-center text-center max-w-sm mx-auto">
+-            <div className="w-12 h-12 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-400 mb-4">
++            <div className="w-12 h-12 rounded-full bg-white/90 dark:bg-neutral-800/90 flex items-center justify-center text-neutral-400 mb-4 shadow-sm">
+               <FileText className="w-6 h-6" />
+             </div>
+             <h3 className="text-base font-semibold text-neutral-900 dark:text-white mb-1">
+-              {searchQuery || selectedTag || selectedCategory !== 'All'
+-                ? 'No matching notes found'
+-                : 'No notes yet'}
++              {searchQuery || selectedTag || selectedCategory !== 'All' ? 'No matching notes found' : 'No notes yet'}
+             </h3>
+             <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-5 leading-relaxed">
+               {searchQuery || selectedTag || selectedCategory !== 'All'
+                 ? 'Try broadening your search query or removing the active filters.'
+                 : 'Create your first note to capture ideas, meeting takeaways, or task roadmaps.'}
+             </p>
+-            <button
+-              onClick={onNewNote}
+-              className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-neutral-900 dark:bg-white dark:text-neutral-900 rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors shadow-sm"
+-            >
++            <button onClick={onNewNote} className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-neutral-900 dark:bg-white dark:text-neutral-900 rounded-lg hover:scale-[1.01] transition-transform shadow-sm">
+               <Plus className="w-4 h-4" />
+               <span>Create Note</span>
+             </button>
+           </div>
+         ) : viewMode === 'grid' ? (
+           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+-            {filteredNotes.map((note) => {
+-              const cardClass = getCardStyle(note.color);
+-
+-              return (
+-                <div
+-                  key={note.id}
+-                  onClick={() => onEditNote(note)}
+-                  className={`group relative rounded-xl border p-5 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md ${cardClass}`}
+-                >
+-                  <div>
+-                    {/* Header: Title + Pin button */}
+-                    <div className="flex items-start justify-between gap-3 mb-2">
+-                      <h3 className="font-semibold text-neutral-900 dark:text-white text-base leading-snug break-words">
+-                        {note.title}
+-                      </h3>
+-                      <button
+-                        type="button"
+-                        onClick={(e) => {
+-                          e.stopPropagation();
+-                          onTogglePin(note.id);
+-                        }}
+-                        className={`p-1.5 rounded-md transition-colors shrink-0 ${
+-                          note.is_pinned
+-                            ? 'text-amber-600 dark:text-amber-400'
+-                            : 'text-neutral-300 dark:text-neutral-600 hover:text-neutral-600 dark:hover:text-neutral-300 opacity-0 group-hover:opacity-100'
+-                        }`}
+-                        title={note.is_pinned ? 'Unpin note' : 'Pin note'}
+-                      >
+-                        <Pin
+-                          className={`w-4 h-4 ${note.is_pinned ? 'fill-amber-500' : ''}`}
+-                        />
+-                      </button>
+-                    </div>
+-
+-                    {/* Excerpt */}
+-                    <p className="text-xs text-neutral-600 dark:text-neutral-300 whitespace-pre-line line-clamp-4 leading-relaxed mb-4">
+-                      {note.content || <span className="italic text-neutral-400">Empty note</span>}
+-                    </p>
++            {filteredNotes.map((note) => (
++              <div key={note.id} onClick={() => onEditNote(note)} className={`group relative rounded-2xl border p-5 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-sm hover:shadow-lg ${getCardStyle(note.color)}`}>
++                <div>
++                  <div className="flex items-start justify-between gap-3 mb-2">
++                    <h3 className="font-semibold text-neutral-900 dark:text-white text-base leading-snug break-words">{note.title}</h3>
++                    <button type="button" onClick={(e) => { e.stopPropagation(); onTogglePin(note.id); }} className={`p-1.5 rounded-md transition-colors shrink-0 ${note.is_pinned ? 'text-amber-600 dark:text-amber-400' : 'text-neutral-300 dark:text-neutral-600 hover:text-neutral-600 dark:hover:text-neutral-300 opacity-0 group-hover:opacity-100'}`} title={note.is_pinned ? 'Unpin note' : 'Pin note'}>
++                      <Pin className={`w-4 h-4 ${note.is_pinned ? 'fill-amber-500' : ''}`} />
++                    </button>
+                   </div>
+-
+-                  <div>
+-                    {/* Tags row */}
+-                    {note.tags.length > 0 && (
+-                      <div className="flex flex-wrap gap-1.5 mb-3">
+-                        {note.tags.map((t) => (
+-                          <span
+-                            key={t}
+-                            onClick={(e) => {
+-                              e.stopPropagation();
+-                              setSelectedTag(t);
+-                            }}
+-                            className="text-[11px] text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+-                          >
+-                            #{t}
+-                          </span>
+-                        ))}
+-                      </div>
+-                    )}
+-
+-                    {/* Unboxed Metadata & Action Buttons */}
+-                    <div className="pt-3 border-t border-neutral-200/50 dark:border-neutral-800/60 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+-                      <div className="flex items-center gap-1.5 truncate">
+-                        <span className="font-medium text-neutral-700 dark:text-neutral-300">
+-                          {note.category}
+-                        </span>
+-                        <span aria-hidden="true">·</span>
+-                        <span className="font-mono tabular-nums">
+-                          {formatDate(note.updated_at || note.created_at)}
+-                        </span>
+-                      </div>
+-
+-                      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+-                        <button
+-                          type="button"
+-                          onClick={(e) => handleCopy(note, e)}
+-                          className="p-1 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 rounded"
+-                          title="Copy content"
+-                        >
+-                          {copiedId === note.id ? (
+-                            <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+-                          ) : (
+-                            <Copy className="w-3.5 h-3.5" />
+-                          )}
+-                        </button>
+-                        <button
+-                          type="button"
+-                          onClick={(e) => {
+-                            e.stopPropagation();
+-                            onEditNote(note);
+-                          }}
+-                          className="p-1 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 rounded"
+-                          title="Edit note"
+-                        >
+-                          <Edit2 className="w-3.5 h-3.5" />
+-                        </button>
+-                        <button
+-                          type="button"
+-                          onClick={(e) => {
+-                            e.stopPropagation();
+-                            if (window.confirm('Delete this note?')) {
+-                              onDeleteNote(note.id);
+-                            }
+-                          }}
+-                          className="p-1 text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 rounded"
+-                          title="Delete note"
+-                        >
+-                          <Trash2 className="w-3.5 h-3.5" />
+-                        </button>
+-                      </div>
++                  <p className="text-xs text-neutral-600 dark:text-neutral-300 whitespace-pre-line line-clamp-4 leading-relaxed mb-4">
++                    {note.content || <span className="italic text-neutral-400">Empty note</span>}
++                  </p>
++                </div>
++                <div>
++                  {note.tags.length > 0 && (
++                    <div className="flex flex-wrap gap-1.5 mb-3">
++                      {note.tags.map((t) => (
++                        <span key={t} onClick={(e) => { e.stopPropagation(); setSelectedTag(t); }} className="text-[11px] text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">#{t}</span>
++                      ))}
++                    </div>
++                  )}
++                  <div className="pt-3 border-t border-white/50 dark:border-neutral-800/60 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
++                    <div className="flex items-center gap-1.5 truncate">
++                      <span className="font-medium text-neutral-700 dark:text-neutral-300">{note.category}</span>
++                      <span aria-hidden="true">·</span>
++                      <span className="font-mono tabular-nums">{formatDate(note.updated_at || note.created_at)}</span>
++                    </div>
++                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
++                      <button type="button" onClick={(e) => handleCopy(note, e)} className="p-1 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 rounded" title="Copy content">{copiedId === note.id ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}</button>
++                      <button type="button" onClick={(e) => { e.stopPropagation(); onEditNote(note); }} className="p-1 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 rounded" title="Edit note"><Edit2 className="w-3.5 h-3.5" /></button>
++                      <button type="button" onClick={(e) => { e.stopPropagation(); if (window.confirm('Delete this note?')) onDeleteNote(note.id); }} className="p-1 text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 rounded" title="Delete note"><Trash2 className="w-3.5 h-3.5" /></button>
+                     </div>
+                   </div>
+                 </div>
+-              );
+-            })}
++              </div>
++            ))}
+           </div>
+         ) : (
+-          /* List Mode */
+           <div className="space-y-2">
+             {filteredNotes.map((note) => (
+-              <div
+-                key={note.id}
+-                onClick={() => onEditNote(note)}
+-                className="group flex items-center justify-between p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors cursor-pointer"
+-              >
++              <div key={note.id} onClick={() => onEditNote(note)} className="group flex items-center justify-between p-4 rounded-2xl border border-white/70 dark:border-neutral-800/80 bg-white/90 dark:bg-neutral-900/90 hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors cursor-pointer shadow-sm">
+                 <div className="flex items-center gap-3 min-w-0 flex-1">
+-                  <button
+-                    type="button"
+-                    onClick={(e) => {
+-                      e.stopPropagation();
+-                      onTogglePin(note.id);
+-                    }}
+-                    className={`p-1 rounded shrink-0 ${
+-                      note.is_pinned
+-                        ? 'text-amber-500'
+-                        : 'text-neutral-300 dark:text-neutral-600 hover:text-neutral-600'
+-                    }`}
+-                  >
++                  <button type="button" onClick={(e) => { e.stopPropagation(); onTogglePin(note.id); }} className={`p-1 rounded shrink-0 ${note.is_pinned ? 'text-amber-500' : 'text-neutral-300 dark:text-neutral-600 hover:text-neutral-600'}`}>
+                     <Pin className={`w-4 h-4 ${note.is_pinned ? 'fill-amber-500' : ''}`} />
+                   </button>
+-
+                   <div className="min-w-0 flex-1 pr-4">
+                     <div className="flex items-center gap-2">
+-                      <span className="font-semibold text-sm text-neutral-900 dark:text-white truncate">
+-                        {note.title}
+-                      </span>
++                      <span className="font-semibold text-sm text-neutral-900 dark:text-white truncate">{note.title}</span>
+                       <span className="text-xs text-neutral-400 shrink-0">·</span>
+-                      <span className="text-xs text-neutral-500 dark:text-neutral-400 shrink-0">
+-                        {note.category}
+-                      </span>
++                      <span className="text-xs text-neutral-500 dark:text-neutral-400 shrink-0">{note.category}</span>
+                     </div>
+-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
+-                      {note.content}
+-                    </p>
++                    <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5">{note.content}</p>
+                   </div>
+                 </div>
+-
+                 <div className="flex items-center gap-4 shrink-0 text-xs text-neutral-500 dark:text-neutral-400">
+-                  <span className="font-mono tabular-nums hidden sm:inline">
+-                    {formatDate(note.updated_at || note.created_at)}
+-                  </span>
+-
++                  <span className="font-mono tabular-nums hidden sm:inline">{formatDate(note.updated_at || note.created_at)}</span>
+                   <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+-                    <button
+-                      type="button"
+-                      onClick={(e) => handleCopy(note, e)}
+-                      className="p-1 hover:text-neutral-900 dark:hover:text-white rounded"
+-                      title="Copy"
+-                    >
+-                      {copiedId === note.id ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+-                    </button>
+-                    <button
+-                      type="button"
+-                      onClick={(e) => {
+-                        e.stopPropagation();
+-                        onEditNote(note);
+-                      }}
+-                      className="p-1 hover:text-neutral-900 dark:hover:text-white rounded"
+-                      title="Edit"
+-                    >
+-                      <Edit2 className="w-3.5 h-3.5" />
+-                    </button>
+-                    <button
+-                      type="button"
+-                      onClick={(e) => {
+-                        e.stopPropagation();
+-                        if (window.confirm('Delete this note?')) {
+-                          onDeleteNote(note.id);
+-                        }
+-                      }}
+-                      className="p-1 hover:text-rose-600 rounded"
+-                      title="Delete"
+-                    >
+-                      <Trash2 className="w-3.5 h-3.5" />
+-                    </button>
++                    <button type="button" onClick={(e) => handleCopy(note, e)} className="p-1 hover:text-neutral-900 dark:hover:text-white rounded" title="Copy">{copiedId === note.id ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}</button>
++                    <button type="button" onClick={(e) => { e.stopPropagation(); onEditNote(note); }} className="p-1 hover:text-neutral-900 dark:hover:text-white rounded" title="Edit"><Edit2 className="w-3.5 h-3.5" /></button>
++                    <button type="button" onClick={(e) => { e.stopPropagation(); if (window.confirm('Delete this note?')) onDeleteNote(note.id); }} className="p-1 hover:text-rose-600 rounded" title="Delete"><Trash2 className="w-3.5 h-3.5" /></button>
+                   </div>
+                 </div>
+               </div>
+diff --git a/src/components/ProfileView.tsx b/src/components/ProfileView.tsx
+index 9cbd40f..23d71b0 100644
+--- a/src/components/ProfileView.tsx
++++ b/src/components/ProfileView.tsx
+@@ -1,463 +1,162 @@
+-import React, { useState, useRef } from 'react';
++import React, { useRef, useState } from 'react';
+ import { useAuth } from '../context/AuthContext.tsx';
+-import {
+-  Upload,
+-  User as UserIcon,
+-  Check,
+-  AlertCircle,
+-  KeyRound,
+-  Shield,
+-  Trash2,
+-  Camera,
+-} from 'lucide-react';
++import { Upload, User as UserIcon, Check, AlertCircle, KeyRound, Shield, Trash2, Camera } from 'lucide-react';
+ 
+ const PRESET_AVATARS = [
+-  {
+-    name: 'Alex',
+-    url: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=256&h=256&q=80',
+-  },
+-  {
+-    name: 'Elena',
+-    url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80',
+-  },
+-  {
+-    name: 'Marcus',
+-    url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80',
+-  },
+-  {
+-    name: 'Sarah',
+-    url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=256&h=256&q=80',
+-  },
+-  {
+-    name: 'Jordan',
+-    url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&h=256&q=80',
+-  },
++  { name: 'Alex', url: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=256&h=256&q=80' },
++  { name: 'Elena', url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80' },
++  { name: 'Marcus', url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80' },
++  { name: 'Sarah', url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=256&h=256&q=80' },
++  { name: 'Jordan', url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&h=256&q=80' },
+ ];
+ 
+ export const ProfileView: React.FC = () => {
+   const { user, updateProfile, uploadAvatar, changePassword } = useAuth();
+   const fileInputRef = useRef<HTMLInputElement>(null);
+-
+   const [name, setName] = useState(user?.name || '');
+   const [bio, setBio] = useState(user?.bio || '');
+   const [currentPassword, setCurrentPassword] = useState('');
+   const [newPassword, setNewPassword] = useState('');
+   const [confirmPassword, setConfirmPassword] = useState('');
+-
+   const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
+   const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
+   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+-
+   const [profileSuccess, setProfileSuccess] = useState<string | null>(null);
+   const [profileError, setProfileError] = useState<string | null>(null);
+   const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
+   const [passwordError, setPasswordError] = useState<string | null>(null);
+ 
++  const flash = (setter: React.Dispatch<React.SetStateAction<string | null>>, message: string) => {
++    setter(message);
++    setTimeout(() => setter(null), 3000);
++  };
++
+   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+     const file = e.target.files?.[0];
+     if (!file) return;
+-
+-    if (!file.type.startsWith('image/')) {
+-      setProfileError('Please upload a valid image file (PNG, JPG, WebP).');
+-      return;
+-    }
+-
+-    if (file.size > 5 * 1024 * 1024) {
+-      setProfileError('Image size exceeds 5MB limit.');
+-      return;
+-    }
+-
+-    try {
+-      setIsUploadingAvatar(true);
+-      setProfileError(null);
+-      await uploadAvatar(file);
+-      setProfileSuccess('Avatar uploaded successfully.');
+-      setTimeout(() => setProfileSuccess(null), 3000);
+-    } catch (err: any) {
+-      setProfileError(err.message || 'Failed to upload avatar.');
+-    } finally {
+-      setIsUploadingAvatar(false);
+-      if (fileInputRef.current) fileInputRef.current.value = '';
+-    }
++    if (!file.type.startsWith('image/')) return setProfileError('Please upload a valid image file (PNG, JPG, WebP).');
++    if (file.size > 5 * 1024 * 1024) return setProfileError('Image size exceeds 5MB limit.');
++    try { setIsUploadingAvatar(true); setProfileError(null); await uploadAvatar(file); flash(setProfileSuccess, 'Avatar uploaded successfully.'); } catch (err: any) { setProfileError(err.message || 'Failed to upload avatar.'); } finally { setIsUploadingAvatar(false); if (fileInputRef.current) fileInputRef.current.value = ''; }
+   };
+ 
+   const handleSelectPresetAvatar = async (url: string) => {
+-    try {
+-      setIsUploadingAvatar(true);
+-      setProfileError(null);
+-      await updateProfile({ avatar_url: url });
+-      setProfileSuccess('Avatar updated.');
+-      setTimeout(() => setProfileSuccess(null), 3000);
+-    } catch (err: any) {
+-      setProfileError(err.message || 'Failed to update avatar.');
+-    } finally {
+-      setIsUploadingAvatar(false);
+-    }
++    try { setIsUploadingAvatar(true); setProfileError(null); await updateProfile({ avatar_url: url }); flash(setProfileSuccess, 'Avatar updated.'); } catch (err: any) { setProfileError(err.message || 'Failed to update avatar.'); } finally { setIsUploadingAvatar(false); }
+   };
+ 
+   const handleRemoveAvatar = async () => {
+-    try {
+-      setIsUploadingAvatar(true);
+-      await updateProfile({ avatar_url: '' });
+-      setProfileSuccess('Avatar removed.');
+-      setTimeout(() => setProfileSuccess(null), 3000);
+-    } catch (err: any) {
+-      setProfileError(err.message || 'Failed to remove avatar.');
+-    } finally {
+-      setIsUploadingAvatar(false);
+-    }
++    try { setIsUploadingAvatar(true); await updateProfile({ avatar_url: '' }); flash(setProfileSuccess, 'Avatar removed.'); } catch (err: any) { setProfileError(err.message || 'Failed to remove avatar.'); } finally { setIsUploadingAvatar(false); }
+   };
+ 
+   const handleSaveProfile = async (e: React.FormEvent) => {
+     e.preventDefault();
+-    if (!name.trim()) {
+-      setProfileError('Name cannot be empty.');
+-      return;
+-    }
+-
+-    try {
+-      setIsUpdatingProfile(true);
+-      setProfileError(null);
+-      await updateProfile({ name: name.trim(), bio: bio.trim() });
+-      setProfileSuccess('Profile details saved.');
+-      setTimeout(() => setProfileSuccess(null), 3000);
+-    } catch (err: any) {
+-      setProfileError(err.message || 'Failed to save profile.');
+-    } finally {
+-      setIsUpdatingProfile(false);
+-    }
++    if (!name.trim()) return setProfileError('Name cannot be empty.');
++    try { setIsUpdatingProfile(true); setProfileError(null); await updateProfile({ name: name.trim(), bio: bio.trim() }); flash(setProfileSuccess, 'Profile details saved.'); } catch (err: any) { setProfileError(err.message || 'Failed to save profile.'); } finally { setIsUpdatingProfile(false); }
+   };
+ 
+   const handleChangePassword = async (e: React.FormEvent) => {
+     e.preventDefault();
+-    if (!currentPassword) {
+-      setPasswordError('Current password is required.');
+-      return;
+-    }
+-    if (newPassword.length < 6) {
+-      setPasswordError('New password must be at least 6 characters.');
+-      return;
+-    }
+-    if (newPassword !== confirmPassword) {
+-      setPasswordError('New passwords do not match.');
+-      return;
+-    }
+-
+-    try {
+-      setIsUpdatingPassword(true);
+-      setPasswordError(null);
+-      await changePassword(currentPassword, newPassword);
+-      setPasswordSuccess('Password changed successfully.');
+-      setCurrentPassword('');
+-      setNewPassword('');
+-      setConfirmPassword('');
+-      setTimeout(() => setPasswordSuccess(null), 3000);
+-    } catch (err: any) {
+-      setPasswordError(err.message || 'Failed to change password.');
+-    } finally {
+-      setIsUpdatingPassword(false);
+-    }
++    if (!currentPassword) return setPasswordError('Current password is required.');
++    if (newPassword.length < 6) return setPasswordError('New password must be at least 6 characters.');
++    if (newPassword !== confirmPassword) return setPasswordError('New passwords do not match.');
++    try { setIsUpdatingPassword(true); setPasswordError(null); await changePassword(currentPassword, newPassword); setCurrentPassword(''); setNewPassword(''); setConfirmPassword(''); flash(setPasswordSuccess, 'Password changed successfully.'); } catch (err: any) { setPasswordError(err.message || 'Failed to change password.'); } finally { setIsUpdatingPassword(false); }
+   };
+ 
+-  const joinedDate = user?.created_at
+-    ? new Date(user.created_at).toLocaleDateString(undefined, {
+-        month: 'long',
+-        day: 'numeric',
+-        year: 'numeric',
+-      })
+-    : '';
++  const joinedDate = user?.created_at ? new Date(user.created_at).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+ 
+   return (
+     <div className="flex-1 overflow-y-auto p-4 md:p-8 max-w-4xl mx-auto">
+-      {/* Title */}
+       <div className="mb-8">
+-        <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+-          Account & Profile
+-        </h1>
+-        <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+-          Manage your personal details, profile picture, and workspace security.
+-        </p>
++        <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">Account & Profile</h1>
++        <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Manage your personal details, profile picture, and workspace security.</p>
+       </div>
+ 
+-      {/* Main Grid: Avatar & Profile */}
+       <div className="space-y-8">
+-        {/* SECTION 1: Avatar Upload & Presets */}
+-        <div className="p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+-          <h2 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider mb-4">
+-            Profile Avatar
+-          </h2>
+-
++        <section className="panel-card p-6">
++          <h2 className="section-label mb-4">Profile Avatar</h2>
+           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+-            {/* Avatar Display with Camera Overlay */}
+             <div className="relative group shrink-0">
+               <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center shadow-xs">
+-                {user?.avatar_url ? (
+-                  <img
+-                    src={user.avatar_url}
+-                    alt={user.name}
+-                    referrerPolicy="no-referrer"
+-                    className="w-full h-full object-cover"
+-                    onError={(e) => {
+-                      e.currentTarget.style.display = 'none';
+-                    }}
+-                  />
+-                ) : (
+-                  <UserIcon className="w-10 h-10 text-neutral-400" />
+-                )}
++                {user?.avatar_url ? <img src={user.avatar_url} alt={user.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> : <UserIcon className="w-10 h-10 text-neutral-400" />}
+               </div>
+-
+-              <button
+-                type="button"
+-                onClick={() => fileInputRef.current?.click()}
+-                disabled={isUploadingAvatar}
+-                className="absolute inset-0 rounded-full bg-neutral-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-[11px] font-medium cursor-pointer"
+-                title="Upload new image"
+-              >
++              <button type="button" onClick={() => fileInputRef.current?.click()} disabled={isUploadingAvatar} className="absolute inset-0 rounded-full bg-neutral-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-[11px] font-medium cursor-pointer" title="Upload new image">
+                 <Camera className="w-5 h-5 mb-0.5" />
+                 <span>Upload</span>
+               </button>
+             </div>
+ 
+-            {/* Upload Buttons & Preset Avatars */}
+             <div className="flex-1 space-y-4 text-center sm:text-left">
+               <div>
+-                <input
+-                  type="file"
+-                  ref={fileInputRef}
+-                  onChange={handleFileChange}
+-                  accept="image/png, image/jpeg, image/webp, image/gif"
+-                  className="hidden"
+-                />
+-
++                <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/png, image/jpeg, image/webp, image/gif" className="hidden" />
+                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+-                  <button
+-                    type="button"
+-                    onClick={() => fileInputRef.current?.click()}
+-                    disabled={isUploadingAvatar}
+-                    className="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-neutral-900 dark:bg-white dark:text-neutral-900 rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors shadow-xs disabled:opacity-50"
+-                  >
++                  <button type="button" onClick={() => fileInputRef.current?.click()} disabled={isUploadingAvatar} className="btn-primary text-xs">
+                     <Upload className="w-3.5 h-3.5" />
+                     <span>{isUploadingAvatar ? 'Uploading...' : 'Upload Image'}</span>
+                   </button>
+-
+-                  {user?.avatar_url && (
+-                    <button
+-                      type="button"
+-                      onClick={handleRemoveAvatar}
+-                      disabled={isUploadingAvatar}
+-                      className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors"
+-                    >
+-                      <Trash2 className="w-3.5 h-3.5" />
+-                      <span>Remove</span>
+-                    </button>
+-                  )}
++                  {user?.avatar_url && <button type="button" onClick={handleRemoveAvatar} disabled={isUploadingAvatar} className="btn-ghost text-xs"><Trash2 className="w-3.5 h-3.5" /><span>Remove</span></button>}
+                 </div>
+-                <p className="text-[11px] text-neutral-400 dark:text-neutral-500 mt-2">
+-                  JPG, PNG, WebP or GIF. Max 5MB file size.
+-                </p>
++                <p className="helper-text mt-2">JPG, PNG, WebP or GIF. Max 5MB file size.</p>
+               </div>
+ 
+-              {/* Preset Avatar Suggestions */}
+               <div>
+-                <span className="text-xs text-neutral-500 dark:text-neutral-400 block mb-2 font-medium">
+-                  Or pick a curated avatar:
+-                </span>
++                <span className="text-xs text-neutral-500 dark:text-neutral-400 block mb-2 font-medium">Or pick a curated avatar:</span>
+                 <div className="flex items-center justify-center sm:justify-start gap-2">
+                   {PRESET_AVATARS.map((preset) => (
+-                    <button
+-                      key={preset.name}
+-                      type="button"
+-                      onClick={() => handleSelectPresetAvatar(preset.url)}
+-                      disabled={isUploadingAvatar}
+-                      className={`w-9 h-9 rounded-full overflow-hidden border-2 transition-transform hover:scale-110 ${
+-                        user?.avatar_url === preset.url
+-                          ? 'border-neutral-900 dark:border-white ring-2 ring-neutral-900/20'
+-                          : 'border-transparent opacity-80 hover:opacity-100'
+-                      }`}
+-                      title={preset.name}
+-                    >
+-                      <img
+-                        src={preset.url}
+-                        alt={preset.name}
+-                        referrerPolicy="no-referrer"
+-                        className="w-full h-full object-cover"
+-                      />
++                    <button key={preset.name} type="button" onClick={() => handleSelectPresetAvatar(preset.url)} disabled={isUploadingAvatar} className={`w-9 h-9 rounded-full overflow-hidden border-2 transition-transform hover:scale-110 ${user?.avatar_url === preset.url ? 'border-neutral-900 dark:border-white ring-2 ring-neutral-900/20' : 'border-transparent opacity-80 hover:opacity-100'}`} title={preset.name}>
++                      <img src={preset.url} alt={preset.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                     </button>
+                   ))}
+                 </div>
+               </div>
+             </div>
+           </div>
+-        </div>
+-
+-        {/* SECTION 2: General Profile Info */}
+-        <div className="p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+-          <h2 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider mb-4">
+-            Personal Information
+-          </h2>
+-
+-          {profileSuccess && (
+-            <div className="mb-4 p-3 text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-center gap-2">
+-              <Check className="w-4 h-4 shrink-0" />
+-              <span>{profileSuccess}</span>
+-            </div>
+-          )}
+-
+-          {profileError && (
+-            <div className="mb-4 p-3 text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-lg flex items-center gap-2">
+-              <AlertCircle className="w-4 h-4 shrink-0" />
+-              <span>{profileError}</span>
+-            </div>
+-          )}
++        </section>
+ 
++        <section className="panel-card p-6">
++          <h2 className="section-label mb-4">Personal Information</h2>
++          {profileSuccess && <div className="notice-success mb-4"><Check className="w-4 h-4 shrink-0" /><span>{profileSuccess}</span></div>}
++          {profileError && <div className="notice-error mb-4"><AlertCircle className="w-4 h-4 shrink-0" /><span>{profileError}</span></div>}
+           <form onSubmit={handleSaveProfile} className="space-y-4">
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <div>
+-                <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+-                  Full Name
+-                </label>
+-                <input
+-                  type="text"
+-                  value={name}
+-                  onChange={(e) => setName(e.target.value)}
+-                  className="w-full px-3 py-2 text-sm rounded-lg bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400"
+-                  required
+-                />
++                <label className="field-label">Full Name</label>
++                <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="input-field" required />
+               </div>
+-
+               <div>
+-                <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+-                  Email Address
+-                </label>
+-                <input
+-                  type="email"
+-                  value={user?.email || ''}
+-                  disabled
+-                  className="w-full px-3 py-2 text-sm rounded-lg bg-neutral-100 dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-800 text-neutral-500 cursor-not-allowed"
+-                />
++                <label className="field-label">Email Address</label>
++                <input type="email" value={user?.email || ''} disabled className="input-field input-field--disabled" />
+               </div>
+             </div>
+-
+             <div>
+-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+-                Bio / Status
+-              </label>
+-              <textarea
+-                value={bio}
+-                onChange={(e) => setBio(e.target.value)}
+-                rows={3}
+-                placeholder="A short note about yourself or your workspace role..."
+-                className="w-full px-3 py-2 text-sm rounded-lg bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400 resize-none"
+-              />
++              <label className="field-label">Bio / Status</label>
++              <textarea value={bio} onChange={(e) => setBio(e.target.value)} rows={3} placeholder="A short note about yourself or your workspace role..." className="input-field resize-none" />
+             </div>
+-
+             <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+-              <div className="flex items-center gap-2">
+-                <span className="font-medium text-neutral-700 dark:text-neutral-300">
+-                  Role:
+-                </span>
+-                <span className="flex items-center gap-1 font-semibold text-neutral-900 dark:text-white capitalize">
+-                  {user?.role === 'admin' ? (
+-                    <>
+-                      <Shield className="w-3.5 h-3.5 text-amber-500" />
+-                      Administrator
+-                    </>
+-                  ) : (
+-                    'Member'
+-                  )}
+-                </span>
++              <div className="flex items-center gap-2 flex-wrap">
++                <span className="font-medium text-neutral-700 dark:text-neutral-300">Role:</span>
++                <span className="flex items-center gap-1 font-semibold text-neutral-900 dark:text-white capitalize">{user?.role === 'admin' ? <><Shield className="w-3.5 h-3.5 text-amber-500" />Administrator</> : 'Member'}</span>
+                 <span aria-hidden="true">·</span>
+                 <span>Joined {joinedDate}</span>
+               </div>
+-
+-              <button
+-                type="submit"
+-                disabled={isUpdatingProfile}
+-                className="self-end sm:self-auto px-4 py-2 text-xs font-semibold text-white bg-neutral-900 dark:bg-white dark:text-neutral-900 rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors shadow-xs disabled:opacity-50"
+-              >
++              <button type="submit" disabled={isUpdatingProfile} className="btn-primary self-end sm:self-auto text-xs">
+                 {isUpdatingProfile ? 'Saving...' : 'Save Profile'}
+               </button>
+             </div>
+           </form>
+-        </div>
+-
+-        {/* SECTION 3: Password / Security */}
+-        <div className="p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
+-          <div className="flex items-center gap-2 mb-4">
+-            <KeyRound className="w-4 h-4 text-neutral-500" />
+-            <h2 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">
+-              Change Password
+-            </h2>
+-          </div>
+-
+-          {passwordSuccess && (
+-            <div className="mb-4 p-3 text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg flex items-center gap-2">
+-              <Check className="w-4 h-4 shrink-0" />
+-              <span>{passwordSuccess}</span>
+-            </div>
+-          )}
+-
+-          {passwordError && (
+-            <div className="mb-4 p-3 text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-lg flex items-center gap-2">
+-              <AlertCircle className="w-4 h-4 shrink-0" />
+-              <span>{passwordError}</span>
+-            </div>
+-          )}
++        </section>
+ 
++        <section className="panel-card p-6">
++          <div className="flex items-center gap-2 mb-4"><KeyRound className="w-4 h-4 text-neutral-500" /><h2 className="section-label">Change Password</h2></div>
++          {passwordSuccess && <div className="notice-success mb-4"><Check className="w-4 h-4 shrink-0" /><span>{passwordSuccess}</span></div>}
++          {passwordError && <div className="notice-error mb-4"><AlertCircle className="w-4 h-4 shrink-0" /><span>{passwordError}</span></div>}
+           <form onSubmit={handleChangePassword} className="space-y-4 max-w-md">
+-            <div>
+-              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+-                Current Password
+-              </label>
+-              <input
+-                type="password"
+-                value={currentPassword}
+-                onChange={(e) => setCurrentPassword(e.target.value)}
+-                placeholder="••••••••"
+-                className="w-full px-3 py-2 text-sm rounded-lg bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400"
+-                required
+-              />
+-            </div>
+-
++            <div><label className="field-label">Current Password</label><input type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} placeholder="••••••••" className="input-field" required /></div>
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+-              <div>
+-                <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+-                  New Password
+-                </label>
+-                <input
+-                  type="password"
+-                  value={newPassword}
+-                  onChange={(e) => setNewPassword(e.target.value)}
+-                  placeholder="Min. 6 chars"
+-                  className="w-full px-3 py-2 text-sm rounded-lg bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400"
+-                  required
+-                />
+-              </div>
+-
+-              <div>
+-                <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+-                  Confirm Password
+-                </label>
+-                <input
+-                  type="password"
+-                  value={confirmPassword}
+-                  onChange={(e) => setConfirmPassword(e.target.value)}
+-                  placeholder="Repeat new password"
+-                  className="w-full px-3 py-2 text-sm rounded-lg bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-900 dark:text-white focus:outline-none focus:border-neutral-400"
+-                  required
+-                />
+-              </div>
++              <div><label className="field-label">New Password</label><input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Min. 6 chars" className="input-field" required /></div>
++              <div><label className="field-label">Confirm Password</label><input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repeat new password" className="input-field" required /></div>
+             </div>
+-
+-            <button
+-              type="submit"
+-              disabled={isUpdatingPassword}
+-              className="px-4 py-2 text-xs font-semibold text-neutral-900 dark:text-white border border-neutral-300 dark:border-neutral-700 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors shadow-xs disabled:opacity-50"
+-            >
+-              {isUpdatingPassword ? 'Updating...' : 'Update Password'}
+-            </button>
++            <button type="submit" disabled={isUpdatingPassword} className="btn-outline text-xs">{isUpdatingPassword ? 'Updating...' : 'Update Password'}</button>
+           </form>
+-        </div>
++        </section>
+       </div>
+     </div>
+   );
+diff --git a/src/components/Sidebar.tsx b/src/components/Sidebar.tsx
+index e0891f0..fd3313f 100644
+--- a/src/components/Sidebar.tsx
++++ b/src/components/Sidebar.tsx
+@@ -1,16 +1,7 @@
+ import React from 'react';
+ import { useAuth } from '../context/AuthContext.tsx';
+ import type { AppView, Note } from '../types.ts';
+-import {
+-  FileText,
+-  Pin,
+-  Folder,
+-  Tag,
+-  Shield,
+-  User as UserIcon,
+-  Plus,
+-  LogOut,
+-} from 'lucide-react';
++import { FileText, Pin, Folder, Shield, Plus, LogOut } from 'lucide-react';
+ 
+ interface SidebarProps {
+   currentView: AppView;
+@@ -41,40 +32,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
+ }) => {
+   const { user, logout } = useAuth();
+ 
+-  // Extract unique tags and calculate counts
+   const allTags = React.useMemo(() => {
+     const tagCount: Record<string, number> = {};
+-    notes.forEach((n) => {
+-      n.tags.forEach((t) => {
+-        tagCount[t] = (tagCount[t] || 0) + 1;
+-      });
+-    });
++    notes.forEach((n) => n.tags.forEach((t) => (tagCount[t] = (tagCount[t] || 0) + 1)));
+     return Object.entries(tagCount).sort((a, b) => b[1] - a[1]);
+   }, [notes]);
+ 
+   const pinnedCount = notes.filter((n) => n.is_pinned).length;
+ 
+   return (
+-    <aside className="w-64 border-r border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 flex flex-col justify-between h-[calc(100vh-4rem)] sticky top-16 shrink-0 select-none hidden md:flex">
++    <aside className="w-64 border-r border-white/40 dark:border-white/10 bg-white/55 dark:bg-neutral-950/35 backdrop-blur-xl flex flex-col justify-between h-[calc(100vh-4rem)] sticky top-16 shrink-0 select-none hidden md:flex">
+       <div className="p-4 space-y-6 overflow-y-auto">
+-        {/* Quick New Note Button */}
+         <button
+           onClick={() => {
+             setCurrentView('notes');
+             onNewNote();
+           }}
+-          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-sm font-semibold hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors shadow-sm"
++          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-sm font-semibold hover:scale-[1.01] transition-transform shadow-sm"
+         >
+           <Plus className="w-4 h-4" />
+           <span>Compose Note</span>
+         </button>
+ 
+-        {/* Primary Views */}
+         <div className="space-y-1">
+-          <div className="px-2 text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">
+-            Workspace
+-          </div>
+-
++          <div className="px-2 text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">Workspace</div>
+           <button
+             onClick={() => {
+               setCurrentView('notes');
+@@ -82,52 +63,43 @@ export const Sidebar: React.FC<SidebarProps> = ({
+               setSelectedTag(null);
+               setOnlyPinned(false);
+             }}
+-            className={`w-full flex items-center justify-between px-2.5 py-2 rounded-md text-sm transition-colors ${
++            className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-sm transition-colors ${
+               currentView === 'notes' && selectedCategory === 'All' && !onlyPinned && !selectedTag
+-                ? 'bg-neutral-200/70 dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium'
+-                : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800/50 hover:text-neutral-900 dark:hover:text-white'
++                ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium shadow-sm'
++                : 'text-neutral-600 dark:text-neutral-400 hover:bg-white/70 dark:hover:bg-neutral-800/60 hover:text-neutral-900 dark:hover:text-white'
+             }`}
+           >
+             <div className="flex items-center gap-2.5">
+               <FileText className="w-4 h-4" />
+               <span>All Notes</span>
+             </div>
+-            <span className="text-xs font-mono tabular-nums text-neutral-400 dark:text-neutral-500">
+-              {notes.length}
+-            </span>
++            <span className="text-xs font-mono tabular-nums text-neutral-400 dark:text-neutral-500">{notes.length}</span>
+           </button>
+-
+           <button
+             onClick={() => {
+               setCurrentView('notes');
+               setOnlyPinned(true);
+               setSelectedTag(null);
+             }}
+-            className={`w-full flex items-center justify-between px-2.5 py-2 rounded-md text-sm transition-colors ${
++            className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-sm transition-colors ${
+               currentView === 'notes' && onlyPinned
+-                ? 'bg-neutral-200/70 dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium'
+-                : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800/50 hover:text-neutral-900 dark:hover:text-white'
++                ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium shadow-sm'
++                : 'text-neutral-600 dark:text-neutral-400 hover:bg-white/70 dark:hover:bg-neutral-800/60 hover:text-neutral-900 dark:hover:text-white'
+             }`}
+           >
+             <div className="flex items-center gap-2.5">
+               <Pin className="w-4 h-4" />
+               <span>Pinned Notes</span>
+             </div>
+-            <span className="text-xs font-mono tabular-nums text-neutral-400 dark:text-neutral-500">
+-              {pinnedCount}
+-            </span>
++            <span className="text-xs font-mono tabular-nums text-neutral-400 dark:text-neutral-500">{pinnedCount}</span>
+           </button>
+         </div>
+ 
+-        {/* Categories */}
+         <div className="space-y-1">
+-          <div className="px-2 text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">
+-            Categories
+-          </div>
++          <div className="px-2 text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">Categories</div>
+           {CATEGORIES.filter((c) => c !== 'All').map((cat) => {
+             const count = notes.filter((n) => n.category === cat).length;
+             const isSelected = currentView === 'notes' && selectedCategory === cat && !onlyPinned;
+-
+             return (
+               <button
+                 key={cat}
+@@ -137,34 +109,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
+                   setOnlyPinned(false);
+                   setSelectedTag(null);
+                 }}
+-                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-sm transition-colors ${
++                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm transition-colors ${
+                   isSelected
+-                    ? 'bg-neutral-200/70 dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium'
+-                    : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800/50 hover:text-neutral-900 dark:hover:text-white'
++                    ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium shadow-sm'
++                    : 'text-neutral-600 dark:text-neutral-400 hover:bg-white/70 dark:hover:bg-neutral-800/60 hover:text-neutral-900 dark:hover:text-white'
+                 }`}
+               >
+                 <div className="flex items-center gap-2.5">
+                   <Folder className="w-3.5 h-3.5 text-neutral-400" />
+                   <span>{cat}</span>
+                 </div>
+-                <span className="text-xs font-mono tabular-nums text-neutral-400 dark:text-neutral-500">
+-                  {count}
+-                </span>
++                <span className="text-xs font-mono tabular-nums text-neutral-400 dark:text-neutral-500">{count}</span>
+               </button>
+             );
+           })}
+         </div>
+ 
+-        {/* Tags */}
+         {allTags.length > 0 && (
+           <div className="space-y-2">
+             <div className="px-2 text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider flex items-center justify-between">
+               <span>Tags</span>
+               {selectedTag && (
+-                <button
+-                  onClick={() => setSelectedTag(null)}
+-                  className="text-[11px] text-neutral-400 hover:text-neutral-900 dark:hover:text-white underline"
+-                >
++                <button onClick={() => setSelectedTag(null)} className="text-[11px] text-neutral-400 hover:text-neutral-900 dark:hover:text-white underline">
+                   Clear
+                 </button>
+               )}
+@@ -180,7 +146,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
+                   className={`px-2 py-0.5 rounded text-xs transition-colors ${
+                     selectedTag === tag
+                       ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-medium'
+-                      : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700'
++                      : 'bg-white/80 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-white dark:hover:bg-neutral-700'
+                   }`}
+                 >
+                   #{tag} <span className="opacity-70 tabular-nums">({count})</span>
+@@ -190,18 +156,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
+           </div>
+         )}
+ 
+-        {/* Administration Section if role is admin */}
+         {user?.role === 'admin' && (
+           <div className="space-y-1">
+-            <div className="px-2 text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">
+-              Management
+-            </div>
++            <div className="px-2 text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">Management</div>
+             <button
+               onClick={() => setCurrentView('admin')}
+-              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-md text-sm transition-colors ${
++              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-sm transition-colors ${
+                 currentView === 'admin'
+-                  ? 'bg-neutral-200/70 dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium'
+-                  : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800/50 hover:text-neutral-900 dark:hover:text-white'
++                  ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white font-medium shadow-sm'
++                  : 'text-neutral-600 dark:text-neutral-400 hover:bg-white/70 dark:hover:bg-neutral-800/60 hover:text-neutral-900 dark:hover:text-white'
+               }`}
+             >
+               <div className="flex items-center gap-2.5">
+@@ -213,43 +176,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
+         )}
+       </div>
+ 
+-      {/* User Footer Profile & Sign out */}
+-      <div className="p-3 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-100/40 dark:bg-neutral-900/40 flex items-center justify-between gap-2">
+-        <button
+-          onClick={() => setCurrentView('profile')}
+-          className="flex items-center gap-3 min-w-0 text-left hover:opacity-80 transition-opacity p-1 rounded-md"
+-        >
++      <div className="p-3 border-t border-white/40 dark:border-white/10 bg-white/50 dark:bg-neutral-950/30 flex items-center justify-between gap-2">
++        <button onClick={() => setCurrentView('profile')} className="flex items-center gap-3 min-w-0 text-left hover:opacity-80 transition-opacity p-1 rounded-md">
+           {user?.avatar_url ? (
+-            <img
+-              src={user.avatar_url}
+-              alt={user.name}
+-              referrerPolicy="no-referrer"
+-              className="w-8 h-8 rounded-full object-cover border border-neutral-200 dark:border-neutral-700 shrink-0"
+-              onError={(e) => {
+-                // styled CSS fallback
+-                e.currentTarget.style.display = 'none';
+-              }}
+-            />
++            <img src={user.avatar_url} alt={user.name} referrerPolicy="no-referrer" className="w-8 h-8 rounded-full object-cover border border-neutral-200 dark:border-neutral-700 shrink-0" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+           ) : (
+-            <div className="w-8 h-8 rounded-full bg-neutral-200 dark:bg-neutral-700 flex items-center justify-center font-semibold text-neutral-700 dark:text-neutral-200 text-xs shrink-0">
+-              {user?.name ? user.name[0].toUpperCase() : 'U'}
+-            </div>
++            <div className="w-8 h-8 rounded-full bg-neutral-200 dark:bg-neutral-700 flex items-center justify-center font-semibold text-neutral-700 dark:text-neutral-200 text-xs shrink-0">{user?.name ? user.name[0].toUpperCase() : 'U'}</div>
+           )}
+           <div className="min-w-0 flex-1">
+-            <div className="text-sm font-semibold text-neutral-900 dark:text-white truncate">
+-              {user?.name}
+-            </div>
+-            <div className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
+-              {user?.email}
+-            </div>
++            <div className="text-sm font-semibold text-neutral-900 dark:text-white truncate">{user?.name}</div>
++            <div className="text-xs text-neutral-500 dark:text-neutral-400 truncate">{user?.email}</div>
+           </div>
+         </button>
+ 
+-        <button
+-          onClick={logout}
+-          className="p-1.5 text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-md hover:bg-neutral-200/50 dark:hover:bg-neutral-800 transition-colors"
+-          title="Sign out"
+-        >
++        <button onClick={logout} className="p-1.5 text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-md hover:bg-white/70 dark:hover:bg-neutral-800/80 transition-colors" title="Sign out">
+           <LogOut className="w-4 h-4" />
+         </button>
+       </div>
+diff --git a/src/components/ui.tsx b/src/components/ui.tsx
+new file mode 100644
+index 0000000..d3560a7
+--- /dev/null
++++ b/src/components/ui.tsx
+@@ -0,0 +1,13 @@
++import type { ReactNode } from 'react';
++
++export function panelClassName(extra = '') {
++  return `rounded-3xl border border-white/50 dark:border-white/10 bg-white/70 dark:bg-neutral-900/70 backdrop-blur-xl shadow-[0_18px_60px_rgba(15,23,42,0.08)] dark:shadow-[0_18px_60px_rgba(0,0,0,0.35)] ${extra}`;
++}
++
++export function buttonBaseClass(extra = '') {
++  return `inline-flex items-center justify-center gap-2 rounded-xl transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed ${extra}`;
++}
++
++export function Section({ title, children }: { title: string; children: ReactNode }) {
++  return <section className="panel-card p-6">{children}</section>;
++}
+diff --git a/src/index.css b/src/index.css
+index 854d17a..d462f25 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -2,8 +2,247 @@
+ @custom-variant dark (&:where(.dark, .dark *));
+ 
+ @layer base {
++  :root {
++    color-scheme: light;
++  }
++
++  :root.dark {
++    color-scheme: dark;
++  }
++
++  html {
++    scroll-behavior: smooth;
++  }
++
+   body {
+-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
++    min-height: 100vh;
++    margin: 0;
++    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
++      sans-serif;
++    background:
++      radial-gradient(circle at top left, rgba(99, 102, 241, 0.08), transparent 28%),
++      radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 24%),
++      linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(245, 245, 245, 0.96));
++  }
++
++  .dark body {
++    background:
++      radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 26%),
++      radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 22%),
++      linear-gradient(180deg, rgba(10, 10, 10, 0.92), rgba(15, 15, 15, 1));
+   }
+ }
+ 
++@layer components {
++  .app-shell {
++    min-height: 100vh;
++    background: transparent;
++  }
++
++  .app-shell--centered {
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    padding: 1rem;
++  }
++
++  .app-layout {
++    display: flex;
++    flex: 1;
++    width: 100%;
++    max-width: 1600px;
++    min-height: calc(100vh - 4rem);
++    margin: 0 auto;
++    backdrop-filter: blur(10px);
++  }
++
++  .loading-stack {
++    display: flex;
++    flex-direction: column;
++    align-items: center;
++    gap: 0.75rem;
++  }
++
++  .brand-mark {
++    width: 2rem;
++    height: 2rem;
++    border-radius: 0.75rem;
++    background: linear-gradient(135deg, rgb(24 24 27), rgb(63 63 70));
++    color: white;
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    font-weight: 800;
++    font-size: 0.875rem;
++    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
++  }
++
++  .dark .brand-mark {
++    background: linear-gradient(135deg, rgb(250 250 250), rgb(212 212 216));
++    color: rgb(24 24 27);
++  }
++
++  .brand-mark--pulse {
++    animation: pulse 1.8s ease-in-out infinite;
++  }
++
++  .muted-label {
++    font-size: 0.75rem;
++    color: rgb(115 115 115);
++    font-weight: 500;
++    letter-spacing: 0.02em;
++  }
++
++  .dark .muted-label {
++    color: rgb(163 163 163);
++  }
++
++  .panel-card {
++    border-radius: 1.25rem;
++    border: 1px solid rgba(255, 255, 255, 0.5);
++    background: rgba(255, 255, 255, 0.7);
++    backdrop-filter: blur(18px);
++    box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
++  }
++
++  .dark .panel-card {
++    border-color: rgba(255, 255, 255, 0.08);
++    background: rgba(17, 17, 17, 0.72);
++    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
++  }
++
++  .section-label {
++    text-transform: uppercase;
++    letter-spacing: 0.12em;
++    font-size: 0.75rem;
++    font-weight: 700;
++    color: rgb(24 24 27);
++  }
++
++  .dark .section-label {
++    color: white;
++  }
++
++  .notice-success,
++  .notice-error {
++    padding: 0.75rem;
++    border-radius: 0.75rem;
++    display: flex;
++    align-items: center;
++    gap: 0.5rem;
++    font-size: 0.75rem;
++  }
++
++  .notice-success {
++    color: rgb(21 128 61);
++    background: rgba(236, 253, 245, 0.85);
++    border: 1px solid rgba(167, 243, 208, 0.9);
++  }
++
++  .notice-error {
++    color: rgb(225 29 72);
++    background: rgba(255, 241, 242, 0.9);
++    border: 1px solid rgba(253, 164, 175, 0.8);
++  }
++
++  .input-field {
++    width: 100%;
++    padding: 0.5rem 0.75rem;
++    border-radius: 0.75rem;
++    background: rgba(250, 250, 250, 0.95);
++    border: 1px solid rgb(229 231 235);
++    color: rgb(24 24 27);
++    font-size: 0.875rem;
++    outline: none;
++  }
++
++  .dark .input-field {
++    background: rgba(39, 39, 42, 0.85);
++    border-color: rgb(63 63 70);
++    color: white;
++  }
++
++  .input-field--disabled {
++    background: rgba(244, 244, 245, 0.95);
++    color: rgb(113 113 122);
++    cursor: not-allowed;
++  }
++
++  .input-field--icon {
++    padding-left: 2.25rem;
++  }
++
++  .input-field--sm {
++    padding: 0.375rem 0.75rem;
++  }
++
++  .btn-primary {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    gap: 0.5rem;
++    border-radius: 0.75rem;
++    padding: 0.6rem 1rem;
++    font-weight: 700;
++    background: rgb(24 24 27);
++    color: white;
++  }
++
++  .dark .btn-primary {
++    background: white;
++    color: rgb(24 24 27);
++  }
++
++  .btn-ghost,
++  .btn-outline,
++  .btn-chip {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    gap: 0.4rem;
++    border-radius: 0.75rem;
++    padding: 0.5rem 0.85rem;
++    font-weight: 600;
++    border: 1px solid rgb(229 231 235);
++    color: rgb(63 63 70);
++    background: rgba(255, 255, 255, 0.65);
++  }
++
++  .dark .btn-ghost,
++  .dark .btn-outline,
++  .dark .btn-chip {
++    border-color: rgb(63 63 70);
++    color: rgb(212 212 216);
++    background: rgba(39, 39, 42, 0.7);
++  }
++
++  .btn-chip--amber {
++    border-color: rgb(252 211 77);
++    color: rgb(180 83 9);
++    background: rgba(255, 251, 235, 0.9);
++  }
++
++  .dark .btn-chip--amber {
++    border-color: rgba(146, 64, 14, 0.5);
++    color: rgb(251 191 36);
++    background: rgba(69, 26, 3, 0.25);
++  }
++
++  .btn-chip--neutral {
++    border-color: rgb(209 213 219);
++    color: rgb(82 82 91);
++    background: rgba(255, 255, 255, 0.8);
++  }
++
++  .dark .btn-chip--neutral {
++    border-color: rgb(63 63 70);
++    color: rgb(161 161 170);
++    background: rgba(39, 39, 42, 0.65);
++  }
++
++  .auth-hero {
++    background:
++      radial-gradient(circle at top, rgba(99, 102, 241, 0.16), transparent 26%),
++      radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.12), transparent 22%);
++  }
++}

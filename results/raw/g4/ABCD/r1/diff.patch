@@ -1,0 +1,486 @@
+diff --git a/public/common.js b/public/common.js
+index 699c514..3dbb712 100644
+--- a/public/common.js
++++ b/public/common.js
+@@ -30,6 +30,15 @@ function isEdited(item) {
+   return new Date(item.updatedAt).getTime() - new Date(item.createdAt).getTime() > 1000;
+ }
+ 
++function avatarMarkup(user, size = 'sm') {
++  const dimension = size === 'lg' ? 56 : 32;
++  const src = user?.avatarUrl ? user.avatarUrl : '';
++  const fallback = escapeHtml((user?.displayName || '?').slice(0, 1).toUpperCase());
++  return src
++    ? `<img class="avatar avatar-${size}" src="${escapeHtml(src)}" alt="${escapeHtml(user?.displayName || 'User')}" width="${dimension}" height="${dimension}">`
++    : `<span class="avatar avatar-${size} avatar-fallback" aria-hidden="true" style="width:${dimension}px;height:${dimension}px;">${fallback}</span>`;
++}
++
+ async function initNav() {
+   const { user } = await api('/api/auth/me');
+   const nav = document.getElementById('nav');
+@@ -37,7 +46,7 @@ async function initNav() {
+ 
+   if (user) {
+     nav.innerHTML = `
+-      <a href="/users/${user.id}">${escapeHtml(user.displayName)}</a>
++      <a href="/users/${user.id}" class="nav-user">${avatarMarkup(user)}<span>${escapeHtml(user.displayName)}</span></a>
+       <button type="button" id="logout-btn" class="btn btn-sm">Log out</button>
+     `;
+     document.getElementById('logout-btn').addEventListener('click', async () => {
+diff --git a/public/index.html b/public/index.html
+index 9f473a6..b3f44b3 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -37,10 +37,12 @@
+         const preview = p.body.length > 240 ? `${p.body.slice(0, 240)}...` : p.body;
+         return `
+           <article class="card">
++            <div class="post-author">
++              <a href="/users/${p.authorId}" class="nav-user">${avatarMarkup(p, 'sm')}<span>${escapeHtml(p.authorDisplayName)}</span></a>
++            </div>
+             <h3><a href="/posts/${p.id}">${escapeHtml(p.title)}</a></h3>
+             <div class="meta">
+-              By <a href="/users/${p.authorId}">${escapeHtml(p.authorDisplayName)}</a>
+-              &middot; ${formatDate(p.createdAt)}
++              ${formatDate(p.createdAt)}
+               ${isEdited(p) ? ' (edited)' : ''}
+               &middot; ${p.commentCount} ${p.commentCount === 1 ? 'comment' : 'comments'}
+             </div>
+diff --git a/public/post.html b/public/post.html
+index 6e31a98..98b2da1 100644
+--- a/public/post.html
++++ b/public/post.html
+@@ -50,10 +50,12 @@
+ 
+       postBox.innerHTML = `
+         <div id="post-view">
++          <div class="post-author">
++            <a href="/users/${post.authorId}" class="nav-user">${avatarMarkup(post, 'lg')}<span>${escapeHtml(post.authorDisplayName)}</span></a>
++          </div>
+           <h1>${escapeHtml(post.title)}</h1>
+           <div class="meta">
+-            By <a href="/users/${post.authorId}">${escapeHtml(post.authorDisplayName)}</a>
+-            &middot; ${formatDate(post.createdAt)}
++            ${formatDate(post.createdAt)}
+             ${isEdited(post) ? ' (edited)' : ''}
+           </div>
+           <p class="post-body">${escapeHtml(post.body)}</p>
+@@ -169,10 +171,9 @@
+         return `
+           <div class="card" data-comment-id="${c.id}">
+             <div class="comment-view">
+-              <div class="meta">
+-                <a href="/users/${c.authorId}">${escapeHtml(c.authorDisplayName)}</a>
+-                &middot; ${formatDate(c.createdAt)}
+-                ${isEdited(c) ? ' (edited)' : ''}
++              <div class="comment-meta meta">
++                <a href="/users/${c.authorId}" class="nav-user">${avatarMarkup(c, 'sm')}<span>${escapeHtml(c.authorDisplayName)}</span></a>
++                <span>&middot; ${formatDate(c.createdAt)}${isEdited(c) ? ' (edited)' : ''}</span>
+               </div>
+               <p class="comment-body">${escapeHtml(c.body)}</p>
+               ${isOwner ? `
+diff --git a/public/profile.html b/public/profile.html
+index 45ffbda..5ce73e1 100644
+--- a/public/profile.html
++++ b/public/profile.html
+@@ -35,10 +35,12 @@
+         const { user, posts } = await api(`/api/users/${userId}`);
+         document.title = `${user.displayName} — Community Board`;
+         header.innerHTML = `
+-          <h1>${escapeHtml(user.displayName)}</h1>
+-          <div class="meta">
+-            Member since ${formatDate(user.createdAt)} &middot;
+-            ${posts.length} ${posts.length === 1 ? 'post' : 'posts'}
++          <div class="user-row">
++            ${avatarMarkup(user, 'lg')}
++            <div>
++              <h1 style="margin-bottom:0.15rem;">${escapeHtml(user.displayName)}</h1>
++              <div class="meta">Member since ${formatDate(user.createdAt)} &middot; ${posts.length} ${posts.length === 1 ? 'post' : 'posts'}</div>
++            </div>
+           </div>
+         `;
+ 
+@@ -52,11 +54,7 @@
+           return `
+             <article class="card">
+               <h3><a href="/posts/${p.id}">${escapeHtml(p.title)}</a></h3>
+-              <div class="meta">
+-                ${formatDate(p.createdAt)}
+-                ${isEdited(p) ? ' (edited)' : ''}
+-                &middot; ${p.commentCount} ${p.commentCount === 1 ? 'comment' : 'comments'}
+-              </div>
++              <div class="meta">${formatDate(p.createdAt)}${isEdited(p) ? ' (edited)' : ''} &middot; ${p.commentCount} ${p.commentCount === 1 ? 'comment' : 'comments'}</div>
+               <p class="post-body">${escapeHtml(preview)}</p>
+             </article>
+           `;
+diff --git a/public/styles.css b/public/styles.css
+index 818e385..b010d0d 100644
+--- a/public/styles.css
++++ b/public/styles.css
+@@ -10,173 +10,37 @@
+   --danger-hover: #b91c1c;
+ }
+ 
+-* {
+-  box-sizing: border-box;
+-}
+-
+-body {
+-  margin: 0;
+-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+-  background: var(--bg);
+-  color: var(--text);
+-  line-height: 1.5;
+-}
+-
+-a {
+-  color: var(--primary);
+-  text-decoration: none;
+-}
+-
+-a:hover {
+-  text-decoration: underline;
+-}
+-
+-.topbar {
+-  background: var(--card);
+-  border-bottom: 1px solid var(--border);
+-}
+-
+-.topbar-inner {
+-  max-width: 760px;
+-  margin: 0 auto;
+-  padding: 0.85rem 1rem;
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  gap: 1rem;
+-}
+-
+-.brand {
+-  font-weight: 700;
+-  font-size: 1.1rem;
+-  color: var(--text);
+-}
+-
+-.nav {
+-  display: flex;
+-  align-items: center;
+-  gap: 0.85rem;
+-  font-size: 0.95rem;
+-}
+-
+-.container {
+-  max-width: 760px;
+-  margin: 1.5rem auto;
+-  padding: 0 1rem;
+-}
+-
+-.card {
+-  background: var(--card);
+-  border: 1px solid var(--border);
+-  border-radius: 8px;
+-  padding: 1.1rem 1.25rem;
+-  margin-bottom: 1rem;
+-}
+-
+-h1, h2, h3 {
+-  margin-top: 0;
+-}
+-
+-.meta {
+-  font-size: 0.85rem;
+-  color: var(--muted);
+-  margin-bottom: 0.5rem;
+-}
+-
+-.post-body,
+-.comment-body {
+-  white-space: pre-wrap;
+-  word-break: break-word;
+-  margin: 0.5rem 0 0;
+-}
+-
+-.form-group {
+-  margin-bottom: 0.85rem;
+-}
+-
+-label {
+-  display: block;
+-  font-size: 0.9rem;
+-  font-weight: 600;
+-  margin-bottom: 0.3rem;
+-}
+-
+-input[type="text"],
+-input[type="email"],
+-input[type="password"],
+-textarea {
+-  width: 100%;
+-  padding: 0.55rem 0.7rem;
+-  border: 1px solid var(--border);
+-  border-radius: 6px;
+-  font: inherit;
+-  background: #fff;
+-}
+-
+-textarea {
+-  resize: vertical;
+-  min-height: 90px;
+-}
+-
+-.btn {
+-  display: inline-block;
+-  padding: 0.45rem 0.9rem;
+-  border-radius: 6px;
+-  border: 1px solid var(--border);
+-  background: var(--card);
+-  color: var(--text);
+-  font: inherit;
+-  font-size: 0.9rem;
+-  cursor: pointer;
+-}
+-
+-.btn:hover {
+-  background: #f0f2f5;
+-  text-decoration: none;
+-}
+-
+-.btn-primary {
+-  background: var(--primary);
+-  border-color: var(--primary);
+-  color: #fff;
+-}
+-
+-.btn-primary:hover {
+-  background: var(--primary-hover);
+-}
+-
+-.btn-danger {
+-  background: var(--danger);
+-  border-color: var(--danger);
+-  color: #fff;
+-}
+-
+-.btn-danger:hover {
+-  background: var(--danger-hover);
+-}
+-
+-.btn-sm {
+-  padding: 0.25rem 0.6rem;
+-  font-size: 0.82rem;
+-}
+-
+-.actions {
+-  display: flex;
+-  gap: 0.5rem;
+-  margin-top: 0.75rem;
+-}
+-
+-.error {
+-  background: #fef2f2;
+-  color: #991b1b;
+-  border: 1px solid #fecaca;
+-  border-radius: 6px;
+-  padding: 0.6rem 0.8rem;
+-  margin-bottom: 0.85rem;
+-  font-size: 0.9rem;
+-}
+-
+-.empty {
+-  color: var(--muted);
+-  font-style: italic;
+-}
++* { box-sizing: border-box; }
++body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
++a { color: var(--primary); text-decoration: none; }
++a:hover { text-decoration: underline; }
++.topbar { background: var(--card); border-bottom: 1px solid var(--border); }
++.topbar-inner { max-width: 760px; margin: 0 auto; padding: 0.85rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
++.brand { font-weight: 700; font-size: 1.1rem; color: var(--text); }
++.nav { display: flex; align-items: center; gap: 0.85rem; font-size: 0.95rem; }
++.nav-user { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text); }
++.container { max-width: 760px; margin: 1.5rem auto; padding: 0 1rem; }
++.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
++h1, h2, h3 { margin-top: 0; }
++.meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
++.post-body, .comment-body { white-space: pre-wrap; word-break: break-word; margin: 0.5rem 0 0; }
++.form-group { margin-bottom: 0.85rem; }
++label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
++input[type="text"], input[type="email"], input[type="password"], textarea { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; background: #fff; }
++textarea { resize: vertical; min-height: 90px; }
++.btn { display: inline-block; padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; font-size: 0.9rem; cursor: pointer; }
++.btn:hover { background: #f0f2f5; text-decoration: none; }
++.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
++.btn-primary:hover { background: var(--primary-hover); }
++.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
++.btn-danger:hover { background: var(--danger-hover); }
++.btn-sm { padding: 0.25rem 0.6rem; font-size: 0.82rem; }
++.actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
++.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 6px; padding: 0.6rem 0.8rem; margin-bottom: 0.85rem; font-size: 0.9rem; }
++.empty { color: var(--muted); font-style: italic; }
++.avatar { border-radius: 999px; object-fit: cover; display: inline-block; flex: 0 0 auto; }
++.avatar-sm { width: 32px; height: 32px; }
++.avatar-lg { width: 56px; height: 56px; }
++.avatar-fallback { display: inline-flex; align-items: center; justify-content: center; background: #e5e7eb; color: #374151; font-weight: 700; }
++.user-row { display: flex; align-items: center; gap: 0.75rem; }
++.comment-meta, .post-author { display: flex; align-items: center; gap: 0.5rem; }
+diff --git a/src/db.js b/src/db.js
+index b90c135..36706b1 100644
+--- a/src/db.js
++++ b/src/db.js
+@@ -23,6 +23,7 @@ export async function initDb() {
+       id SERIAL PRIMARY KEY,
+       email TEXT NOT NULL UNIQUE,
+       display_name TEXT NOT NULL,
++      avatar_url TEXT,
+       password_hash TEXT NOT NULL,
+       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+     );
+@@ -52,6 +53,8 @@ export async function initDb() {
+       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+     );
+ 
++    ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT;
++
+     CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts (created_at DESC);
+     CREATE INDEX IF NOT EXISTS idx_posts_author_id ON posts (author_id);
+     CREATE INDEX IF NOT EXISTS idx_comments_post_id ON comments (post_id, created_at ASC);
+diff --git a/src/routes/auth.js b/src/routes/auth.js
+index a3b4b6c..f07d7fd 100644
+--- a/src/routes/auth.js
++++ b/src/routes/auth.js
+@@ -35,10 +35,10 @@ router.post('/signup', async (req, res) => {
+ 
+   const passwordHash = await hashPassword(password);
+   const { rows } = await pool.query(
+-    `INSERT INTO users (email, display_name, password_hash)
+-     VALUES ($1, $2, $3)
+-     RETURNING id, email, display_name AS "displayName", created_at AS "createdAt"`,
+-    [email, displayName, passwordHash]
++    `INSERT INTO users (email, display_name, avatar_url, password_hash)
++     VALUES ($1, $2, $3, $4)
++     RETURNING id, email, display_name AS "displayName", avatar_url AS "avatarUrl", created_at AS "createdAt"`,
++    [email, displayName, null, passwordHash]
+   );
+ 
+   const user = rows[0];
+@@ -55,7 +55,7 @@ router.post('/login', async (req, res) => {
+   }
+ 
+   const { rows } = await pool.query(
+-    `SELECT id, email, display_name AS "displayName", password_hash, created_at AS "createdAt"
++    `SELECT id, email, display_name AS "displayName", avatar_url AS "avatarUrl", password_hash, created_at AS "createdAt"
+      FROM users
+      WHERE email = $1`,
+     [email]
+@@ -72,6 +72,7 @@ router.post('/login', async (req, res) => {
+       id: record.id,
+       email: record.email,
+       displayName: record.displayName,
++      avatarUrl: record.avatarUrl,
+       createdAt: record.createdAt,
+     },
+   });
+diff --git a/src/routes/comments.js b/src/routes/comments.js
+index 77122d2..ab68a33 100644
+--- a/src/routes/comments.js
++++ b/src/routes/comments.js
+@@ -38,6 +38,7 @@ router.patch('/:id', requireAuth, async (req, res) => {
+     comment: {
+       ...rows[0],
+       authorDisplayName: req.user.displayName,
++      authorAvatarUrl: req.user.avatarUrl,
+     },
+   });
+ });
+diff --git a/src/routes/posts.js b/src/routes/posts.js
+index 8b7a1ad..42ad154 100644
+--- a/src/routes/posts.js
++++ b/src/routes/posts.js
+@@ -17,13 +17,14 @@ router.get('/', async (_req, res) => {
+       p.body,
+       p.author_id AS "authorId",
+       u.display_name AS "authorDisplayName",
++      u.avatar_url AS "authorAvatarUrl",
+       p.created_at AS "createdAt",
+       p.updated_at AS "updatedAt",
+       COUNT(c.id)::int AS "commentCount"
+     FROM posts p
+     JOIN users u ON u.id = p.author_id
+     LEFT JOIN comments c ON c.post_id = p.id
+-    GROUP BY p.id, u.display_name
++    GROUP BY p.id, u.display_name, u.avatar_url
+     ORDER BY p.created_at DESC
+     LIMIT 100
+   `);
+@@ -41,6 +42,7 @@ router.get('/:id', async (req, res) => {
+        p.body,
+        p.author_id AS "authorId",
+        u.display_name AS "authorDisplayName",
++       u.avatar_url AS "authorAvatarUrl",
+        p.created_at AS "createdAt",
+        p.updated_at AS "updatedAt"
+      FROM posts p
+@@ -60,6 +62,7 @@ router.get('/:id', async (req, res) => {
+        c.body,
+        c.author_id AS "authorId",
+        u.display_name AS "authorDisplayName",
++       u.avatar_url AS "authorAvatarUrl",
+        c.created_at AS "createdAt",
+        c.updated_at AS "updatedAt"
+      FROM comments c
+@@ -94,6 +97,7 @@ router.post('/', requireAuth, async (req, res) => {
+     post: {
+       ...rows[0],
+       authorDisplayName: req.user.displayName,
++      authorAvatarUrl: req.user.avatarUrl,
+       commentCount: 0,
+     },
+   });
+@@ -133,6 +137,7 @@ router.patch('/:id', requireAuth, async (req, res) => {
+     post: {
+       ...rows[0],
+       authorDisplayName: req.user.displayName,
++      authorAvatarUrl: req.user.avatarUrl,
+     },
+   });
+ });
+@@ -178,6 +183,7 @@ router.post('/:id/comments', requireAuth, async (req, res) => {
+     comment: {
+       ...rows[0],
+       authorDisplayName: req.user.displayName,
++      authorAvatarUrl: req.user.avatarUrl,
+     },
+   });
+ });
+diff --git a/src/routes/users.js b/src/routes/users.js
+index dea1619..cc48af0 100644
+--- a/src/routes/users.js
++++ b/src/routes/users.js
+@@ -10,7 +10,7 @@ router.get('/:id', async (req, res) => {
+   }
+ 
+   const userResult = await pool.query(
+-    `SELECT id, display_name AS "displayName", created_at AS "createdAt"
++    `SELECT id, email, display_name AS "displayName", avatar_url AS "avatarUrl", created_at AS "createdAt"
+      FROM users
+      WHERE id = $1`,
+     [userId]
+@@ -27,6 +27,7 @@ router.get('/:id', async (req, res) => {
+        p.body,
+        p.author_id AS "authorId",
+        u.display_name AS "authorDisplayName",
++       u.avatar_url AS "authorAvatarUrl",
+        p.created_at AS "createdAt",
+        p.updated_at AS "updatedAt",
+        COUNT(c.id)::int AS "commentCount"
+@@ -34,7 +35,7 @@ router.get('/:id', async (req, res) => {
+      JOIN users u ON u.id = p.author_id
+      LEFT JOIN comments c ON c.post_id = p.id
+      WHERE p.author_id = $1
+-     GROUP BY p.id, u.display_name
++     GROUP BY p.id, u.display_name, u.avatar_url
+      ORDER BY p.created_at DESC`,
+     [userId]
+   );

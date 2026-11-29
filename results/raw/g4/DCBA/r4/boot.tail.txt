@@ -1,0 +1,150 @@
+app-1  |   line: '636',
+app-1  |   routine: 'RangeVarGetRelidExtended'
+app-1  | }
+app-1  | 
+app-1  | Node.js v26.13.1
+app-1  | /app/node_modules/pg-pool/index.js:45
+app-1  |     Error.captureStackTrace(err)
+app-1  |           ^
+app-1  | 
+app-1  | error: relation "users" does not exist
+app-1  |     at /app/node_modules/pg-pool/index.js:45:11
+app-1  |     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+app-1  |     at async initDb (file:///app/src/db.js:29:3)
+app-1  |     at async file:///app/src/server.js:72:1 {
+app-1  |   length: 103,
+app-1  |   severity: 'ERROR',
+app-1  |   code: '42P01',
+app-1  |   detail: undefined,
+app-1  |   hint: undefined,
+app-1  |   position: undefined,
+app-1  |   internalPosition: undefined,
+app-1  |   internalQuery: undefined,
+app-1  |   where: undefined,
+app-1  |   schema: undefined,
+app-1  |   table: undefined,
+app-1  |   column: undefined,
+app-1  |   dataType: undefined,
+app-1  |   constraint: undefined,
+app-1  |   file: 'namespace.c',
+app-1  |   line: '636',
+app-1  |   routine: 'RangeVarGetRelidExtended'
+app-1  | }
+app-1  | 
+app-1  | Node.js v26.13.1
+app-1  | /app/node_modules/pg-pool/index.js:45
+app-1  |     Error.captureStackTrace(err)
+app-1  |           ^
+app-1  | 
+app-1  | error: relation "users" does not exist
+app-1  |     at /app/node_modules/pg-pool/index.js:45:11
+app-1  |     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+app-1  |     at async initDb (file:///app/src/db.js:29:3)
+app-1  |     at async file:///app/src/server.js:72:1 {
+app-1  |   length: 103,
+app-1  |   severity: 'ERROR',
+app-1  |   code: '42P01',
+app-1  |   detail: undefined,
+app-1  |   hint: undefined,
+app-1  |   position: undefined,
+app-1  |   internalPosition: undefined,
+app-1  |   internalQuery: undefined,
+app-1  |   where: undefined,
+app-1  |   schema: undefined,
+app-1  |   table: undefined,
+app-1  |   column: undefined,
+app-1  |   dataType: undefined,
+app-1  |   constraint: undefined,
+app-1  |   file: 'namespace.c',
+app-1  |   line: '636',
+app-1  |   routine: 'RangeVarGetRelidExtended'
+app-1  | }
+app-1  | 
+app-1  | Node.js v26.13.1
+app-1  | /app/node_modules/pg-pool/index.js:45
+app-1  |     Error.captureStackTrace(err)
+app-1  |           ^
+app-1  | 
+app-1  | error: relation "users" does not exist
+app-1  |     at /app/node_modules/pg-pool/index.js:45:11
+app-1  |     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+app-1  |     at async initDb (file:///app/src/db.js:29:3)
+app-1  |     at async file:///app/src/server.js:72:1 {
+app-1  |   length: 103,
+app-1  |   severity: 'ERROR',
+app-1  |   code: '42P01',
+app-1  |   detail: undefined,
+app-1  |   hint: undefined,
+app-1  |   position: undefined,
+app-1  |   internalPosition: undefined,
+app-1  |   internalQuery: undefined,
+app-1  |   where: undefined,
+app-1  |   schema: undefined,
+app-1  |   table: undefined,
+app-1  |   column: undefined,
+app-1  |   dataType: undefined,
+app-1  |   constraint: undefined,
+app-1  |   file: 'namespace.c',
+app-1  |   line: '636',
+app-1  |   routine: 'RangeVarGetRelidExtended'
+app-1  | }
+app-1  | 
+app-1  | Node.js v26.13.1
+app-1  | /app/node_modules/pg-pool/index.js:45
+app-1  |     Error.captureStackTrace(err)
+app-1  |           ^
+app-1  | 
+app-1  | error: relation "users" does not exist
+app-1  |     at /app/node_modules/pg-pool/index.js:45:11
+app-1  |     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+app-1  |     at async initDb (file:///app/src/db.js:29:3)
+app-1  |     at async file:///app/src/server.js:72:1 {
+app-1  |   length: 103,
+app-1  |   severity: 'ERROR',
+app-1  |   code: '42P01',
+app-1  |   detail: undefined,
+app-1  |   hint: undefined,
+app-1  |   position: undefined,
+app-1  |   internalPosition: undefined,
+app-1  |   internalQuery: undefined,
+app-1  |   where: undefined,
+app-1  |   schema: undefined,
+app-1  |   table: undefined,
+app-1  |   column: undefined,
+app-1  |   dataType: undefined,
+app-1  |   constraint: undefined,
+app-1  |   file: 'namespace.c',
+app-1  |   line: '636',
+app-1  |   routine: 'RangeVarGetRelidExtended'
+app-1  | }
+app-1  | 
+app-1  | Node.js v26.13.1
+app-1  | /app/node_modules/pg-pool/index.js:45
+app-1  |     Error.captureStackTrace(err)
+app-1  |           ^
+app-1  | 
+app-1  | error: relation "users" does not exist
+app-1  |     at /app/node_modules/pg-pool/index.js:45:11
+app-1  |     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+app-1  |     at async initDb (file:///app/src/db.js:29:3)
+app-1  |     at async file:///app/src/server.js:72:1 {
+app-1  |   length: 103,
+app-1  |   severity: 'ERROR',
+app-1  |   code: '42P01',
+app-1  |   detail: undefined,
+app-1  |   hint: undefined,
+app-1  |   position: undefined,
+app-1  |   internalPosition: undefined,
+app-1  |   internalQuery: undefined,
+app-1  |   where: undefined,
+app-1  |   schema: undefined,
+app-1  |   table: undefined,
+app-1  |   column: undefined,
+app-1  |   dataType: undefined,
+app-1  |   constraint: undefined,
+app-1  |   file: 'namespace.c',
+app-1  |   line: '636',
+app-1  |   routine: 'RangeVarGetRelidExtended'
+app-1  | }
+app-1  | 
+app-1  | Node.js v26.13.1

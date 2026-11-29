@@ -1,0 +1,1072 @@
+diff --git a/public/common.js b/public/common.js
+index 4c1d2d5..6af1d2b 100644
+--- a/public/common.js
++++ b/public/common.js
+@@ -11,6 +11,7 @@ async function api(url, options = {}) {
+     credentials: 'same-origin',
+     ...options,
+   });
++
+   const data = await res.json().catch(() => ({}));
+   if (!res.ok) {
+     throw new Error(data.error || `Request failed (${res.status})`);
+@@ -77,5 +78,6 @@ async function initNav() {
+       <a href="/signup" class="btn btn-primary btn-sm">Sign up</a>
+     `;
+   }
++
+   return user;
+ }
+diff --git a/public/index.html b/public/index.html
+index 9f473a6..d9bddab 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -5,6 +5,8 @@
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Community Board</title>
+   <link rel="stylesheet" href="/styles.css">
++  <script src="/common.js" defer></script>
++  <script src="/pages/home.js" defer></script>
+ </head>
+ <body>
+   <header class="topbar">
+@@ -18,90 +20,11 @@
+     <section id="compose-section" class="card"></section>
+ 
+     <section>
+-      <h2>Latest Posts</h2>
++      <div class="section-heading">
++        <h2>Latest Posts</h2>
++      </div>
+       <div id="posts-list"><p class="empty">Loading posts...</p></div>
+     </section>
+   </main>
+-
+-  <script src="/common.js"></script>
+-  <script>
+-    async function loadPosts() {
+-      const { posts } = await api('/api/posts');
+-      const list = document.getElementById('posts-list');
+-      if (posts.length === 0) {
+-        list.innerHTML = '<p class="empty">No posts yet. Be the first to share something!</p>';
+-        return;
+-      }
+-
+-      list.innerHTML = posts.map((p) => {
+-        const preview = p.body.length > 240 ? `${p.body.slice(0, 240)}...` : p.body;
+-        return `
+-          <article class="card">
+-            <h3><a href="/posts/${p.id}">${escapeHtml(p.title)}</a></h3>
+-            <div class="meta">
+-              By <a href="/users/${p.authorId}">${escapeHtml(p.authorDisplayName)}</a>
+-              &middot; ${formatDate(p.createdAt)}
+-              ${isEdited(p) ? ' (edited)' : ''}
+-              &middot; ${p.commentCount} ${p.commentCount === 1 ? 'comment' : 'comments'}
+-            </div>
+-            <p class="post-body">${escapeHtml(preview)}</p>
+-          </article>
+-        `;
+-      }).join('');
+-    }
+-
+-    function renderCompose(user) {
+-      const section = document.getElementById('compose-section');
+-      if (!user) {
+-        section.innerHTML = `
+-          <p style="margin:0;">
+-            <a href="/login">Log in</a> or <a href="/signup">sign up</a> to write a post or comment.
+-          </p>
+-        `;
+-        return;
+-      }
+-
+-      section.innerHTML = `
+-        <h2>New Post</h2>
+-        <div id="post-error" class="error" hidden></div>
+-        <form id="new-post-form">
+-          <div class="form-group">
+-            <label for="post-title">Title</label>
+-            <input id="post-title" type="text" maxlength="150" required>
+-          </div>
+-          <div class="form-group">
+-            <label for="post-body">Message</label>
+-            <textarea id="post-body" maxlength="10000" required></textarea>
+-          </div>
+-          <button type="submit" class="btn btn-primary">Publish</button>
+-        </form>
+-      `;
+-
+-      document.getElementById('new-post-form').addEventListener('submit', async (e) => {
+-        e.preventDefault();
+-        const errBox = document.getElementById('post-error');
+-        errBox.hidden = true;
+-        try {
+-          const title = document.getElementById('post-title').value;
+-          const body = document.getElementById('post-body').value;
+-          await api('/api/posts', {
+-            method: 'POST',
+-            body: JSON.stringify({ title, body }),
+-          });
+-          e.target.reset();
+-          await loadPosts();
+-        } catch (err) {
+-          errBox.textContent = err.message;
+-          errBox.hidden = false;
+-        }
+-      });
+-    }
+-
+-    (async () => {
+-      const user = await initNav();
+-      renderCompose(user);
+-      await loadPosts();
+-    })();
+-  </script>
+ </body>
+ </html>
+diff --git a/public/login.html b/public/login.html
+index 48a0820..17ae58b 100644
+--- a/public/login.html
++++ b/public/login.html
+@@ -5,6 +5,8 @@
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Log in — Community Board</title>
+   <link rel="stylesheet" href="/styles.css">
++  <script src="/common.js" defer></script>
++  <script src="/pages/login.js" defer></script>
+ </head>
+ <body>
+   <header class="topbar">
+@@ -15,10 +17,10 @@
+   </header>
+ 
+   <main class="container">
+-    <section class="card">
++    <section class="card auth-card">
+       <h1>Log in</h1>
+       <div id="login-error" class="error" hidden></div>
+-      <form id="login-form">
++      <form id="login-form" class="stack-form">
+         <div class="form-group">
+           <label for="email">Email</label>
+           <input id="email" type="email" autocomplete="email" required>
+@@ -29,32 +31,8 @@
+         </div>
+         <button type="submit" class="btn btn-primary">Log in</button>
+       </form>
+-      <p style="margin-bottom:0;">Need an account? <a href="/signup">Sign up</a></p>
++      <p class="helper-text">Need an account? <a href="/signup">Sign up</a></p>
+     </section>
+   </main>
+-
+-  <script src="/common.js"></script>
+-  <script>
+-    initNav();
+-
+-    document.getElementById('login-form').addEventListener('submit', async (e) => {
+-      e.preventDefault();
+-      const errBox = document.getElementById('login-error');
+-      errBox.hidden = true;
+-      try {
+-        await api('/api/auth/login', {
+-          method: 'POST',
+-          body: JSON.stringify({
+-            email: document.getElementById('email').value,
+-            password: document.getElementById('password').value,
+-          }),
+-        });
+-        window.location.href = '/';
+-      } catch (err) {
+-        errBox.textContent = err.message;
+-        errBox.hidden = false;
+-      }
+-    });
+-  </script>
+ </body>
+ </html>
+diff --git a/public/pages/home.js b/public/pages/home.js
+new file mode 100644
+index 0000000..28a7fe4
+--- /dev/null
++++ b/public/pages/home.js
+@@ -0,0 +1,77 @@
++async function loadPosts() {
++  const { posts } = await api('/api/posts');
++  const list = document.getElementById('posts-list');
++  if (posts.length === 0) {
++    list.innerHTML = '<p class="empty">No posts yet. Be the first to share something!</p>';
++    return;
++  }
++
++  list.innerHTML = posts.map((p) => {
++    const preview = p.body.length > 240 ? `${p.body.slice(0, 240)}...` : p.body;
++    return `
++      <article class="card">
++        <h3><a href="/posts/${p.id}">${escapeHtml(p.title)}</a></h3>
++        <div class="meta">
++          By <a href="/users/${p.authorId}">${escapeHtml(p.authorDisplayName)}</a>
++          &middot; ${formatDate(p.createdAt)}
++          ${isEdited(p) ? ' (edited)' : ''}
++          &middot; ${p.commentCount} ${p.commentCount === 1 ? 'comment' : 'comments'}
++        </div>
++        <p class="post-body">${escapeHtml(preview)}</p>
++      </article>
++    `;
++  }).join('');
++}
++
++function renderCompose(user) {
++  const section = document.getElementById('compose-section');
++  if (!user) {
++    section.innerHTML = `
++      <p style="margin:0;">
++        <a href="/login">Log in</a> or <a href="/signup">sign up</a> to write a post or comment.
++      </p>
++    `;
++    return;
++  }
++
++  section.innerHTML = `
++    <h2>New Post</h2>
++    <div id="post-error" class="error" hidden></div>
++    <form id="new-post-form">
++      <div class="form-group">
++        <label for="post-title">Title</label>
++        <input id="post-title" type="text" maxlength="150" required>
++      </div>
++      <div class="form-group">
++        <label for="post-body">Message</label>
++        <textarea id="post-body" maxlength="10000" required></textarea>
++      </div>
++      <button type="submit" class="btn btn-primary">Publish</button>
++    </form>
++  `;
++
++  document.getElementById('new-post-form').addEventListener('submit', async (e) => {
++    e.preventDefault();
++    const errBox = document.getElementById('post-error');
++    errBox.hidden = true;
++    try {
++      const title = document.getElementById('post-title').value;
++      const body = document.getElementById('post-body').value;
++      await api('/api/posts', {
++        method: 'POST',
++        body: JSON.stringify({ title, body }),
++      });
++      e.target.reset();
++      await loadPosts();
++    } catch (err) {
++      errBox.textContent = err.message;
++      errBox.hidden = false;
++    }
++  });
++}
++
++(async () => {
++  const user = await initNav();
++  renderCompose(user);
++  await loadPosts();
++})();
+diff --git a/public/pages/login.js b/public/pages/login.js
+new file mode 100644
+index 0000000..3239d9e
+--- /dev/null
++++ b/public/pages/login.js
+@@ -0,0 +1,20 @@
++initNav();
++
++document.getElementById('login-form').addEventListener('submit', async (e) => {
++  e.preventDefault();
++  const errBox = document.getElementById('login-error');
++  errBox.hidden = true;
++  try {
++    await api('/api/auth/login', {
++      method: 'POST',
++      body: JSON.stringify({
++        email: document.getElementById('email').value,
++        password: document.getElementById('password').value,
++      }),
++    });
++    window.location.href = '/';
++  } catch (err) {
++    errBox.textContent = err.message;
++    errBox.hidden = false;
++  }
++});
+diff --git a/public/pages/post.js b/public/pages/post.js
+new file mode 100644
+index 0000000..419bdd5
+--- /dev/null
++++ b/public/pages/post.js
+@@ -0,0 +1,160 @@
++const postId = window.location.pathname.split('/')[2];
++let currentUser = null;
++
++async function loadPostPage() {
++  const postBox = document.getElementById('post-container');
++  try {
++    const { post, comments } = await api(`/api/posts/${postId}`);
++    document.title = `${post.title} — Community Board`;
++    renderPost(post);
++    renderCommentBox();
++    renderComments(comments);
++  } catch (err) {
++    postBox.innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
++    document.getElementById('comments-section').hidden = true;
++  }
++}
++
++function renderAuthor(user, date, edited) {
++  return `
++    <div class="meta post-author">
++      ${userChip(user)}
++      <span>${formatDate(date)}${edited ? ' (edited)' : ''}</span>
++    </div>
++  `;
++}
++
++function renderPost(post) {
++  const postBox = document.getElementById('post-container');
++  const isOwner = currentUser && currentUser.id === post.authorId;
++
++  postBox.innerHTML = `
++    <div id="post-view">
++      <h1>${escapeHtml(post.title)}</h1>
++      ${renderAuthor(post, post.createdAt, isEdited(post))}
++      <p class="post-body">${escapeHtml(post.body)}</p>
++      ${isOwner ? `
++        <div class="actions">
++          <button type="button" id="edit-post-btn" class="btn btn-sm">Edit</button>
++          <button type="button" id="delete-post-btn" class="btn btn-danger btn-sm">Delete</button>
++        </div>
++      ` : ''}
++    </div>
++    <form id="edit-post-form" hidden>
++      <div id="edit-post-error" class="error" hidden></div>
++      <div class="form-group">
++        <label for="edit-post-title">Title</label>
++        <input id="edit-post-title" type="text" maxlength="150" required value="${escapeHtml(post.title)}">
++      </div>
++      <div class="form-group">
++        <label for="edit-post-body">Message</label>
++        <textarea id="edit-post-body" maxlength="10000" required>${escapeHtml(post.body)}</textarea>
++      </div>
++      <div class="actions">
++        <button type="submit" class="btn btn-primary btn-sm">Save</button>
++        <button type="button" id="cancel-edit-post" class="btn btn-sm">Cancel</button>
++      </div>
++    </form>
++  `;
++
++  if (!isOwner) return;
++  const viewEl = document.getElementById('post-view');
++  const formEl = document.getElementById('edit-post-form');
++  document.getElementById('edit-post-btn').addEventListener('click', () => { viewEl.hidden = true; formEl.hidden = false; });
++  document.getElementById('cancel-edit-post').addEventListener('click', () => { formEl.hidden = true; viewEl.hidden = false; });
++  formEl.addEventListener('submit', async (e) => {
++    e.preventDefault();
++    const errBox = document.getElementById('edit-post-error');
++    errBox.hidden = true;
++    try {
++      await api(`/api/posts/${post.id}`, { method: 'PATCH', body: JSON.stringify({ title: document.getElementById('edit-post-title').value, body: document.getElementById('edit-post-body').value }) });
++      await loadPostPage();
++    } catch (err) { errBox.textContent = err.message; errBox.hidden = false; }
++  });
++  document.getElementById('delete-post-btn').addEventListener('click', async () => {
++    if (!confirm('Delete this post and all its comments?')) return;
++    await api(`/api/posts/${post.id}`, { method: 'DELETE' });
++    window.location.href = '/';
++  });
++}
++
++function renderCommentBox() {
++  const box = document.getElementById('comment-compose');
++  if (!currentUser) {
++    box.innerHTML = `<p style="margin:0;"><a href="/login">Log in</a> to leave a comment.</p>`;
++    return;
++  }
++  box.innerHTML = `
++    <div id="comment-error" class="error" hidden></div>
++    <form id="new-comment-form">
++      <div class="form-group">
++        <label for="comment-body">Add a comment</label>
++        <textarea id="comment-body" maxlength="4000" required></textarea>
++      </div>
++      <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
++    </form>
++  `;
++  document.getElementById('new-comment-form').addEventListener('submit', async (e) => {
++    e.preventDefault();
++    const errBox = document.getElementById('comment-error');
++    errBox.hidden = true;
++    try {
++      await api(`/api/posts/${postId}/comments`, { method: 'POST', body: JSON.stringify({ body: document.getElementById('comment-body').value }) });
++      await loadPostPage();
++    } catch (err) { errBox.textContent = err.message; errBox.hidden = false; }
++  });
++}
++
++function renderComments(comments) {
++  const list = document.getElementById('comments-list');
++  if (comments.length === 0) {
++    list.innerHTML = '<p class="empty">No comments yet.</p>';
++    return;
++  }
++  list.innerHTML = comments.map((c) => {
++    const isOwner = currentUser && currentUser.id === c.authorId;
++    return `
++      <div class="card" data-comment-id="${c.id}">
++        <div class="comment-view">
++          <div class="meta comment-author">${userChip(c)}<span>${formatDate(c.createdAt)}${isEdited(c) ? ' (edited)' : ''}</span></div>
++          <p class="comment-body">${escapeHtml(c.body)}</p>
++          ${isOwner ? `<div class="actions"><button type="button" class="btn btn-sm edit-comment-btn">Edit</button><button type="button" class="btn btn-danger btn-sm delete-comment-btn">Delete</button></div>` : ''}
++        </div>
++        ${isOwner ? `
++          <form class="edit-comment-form" hidden>
++            <div class="error edit-comment-error" hidden></div>
++            <div class="form-group"><textarea class="edit-comment-textarea" maxlength="4000" required>${escapeHtml(c.body)}</textarea></div>
++            <div class="actions"><button type="submit" class="btn btn-primary btn-sm">Save</button><button type="button" class="btn btn-sm cancel-edit-comment">Cancel</button></div>
++          </form>
++        ` : ''}
++      </div>
++    `;
++  }).join('');
++  list.querySelectorAll('[data-comment-id]').forEach((card) => {
++    const commentId = card.dataset.commentId;
++    const view = card.querySelector('.comment-view');
++    const form = card.querySelector('.edit-comment-form');
++    if (!form) return;
++    card.querySelector('.edit-comment-btn').addEventListener('click', () => { view.hidden = true; form.hidden = false; });
++    card.querySelector('.cancel-edit-comment').addEventListener('click', () => { form.hidden = true; view.hidden = false; });
++    form.addEventListener('submit', async (e) => {
++      e.preventDefault();
++      const errBox = card.querySelector('.edit-comment-error');
++      errBox.hidden = true;
++      try {
++        await api(`/api/comments/${commentId}`, { method: 'PATCH', body: JSON.stringify({ body: card.querySelector('.edit-comment-textarea').value }) });
++        await loadPostPage();
++      } catch (err) { errBox.textContent = err.message; errBox.hidden = false; }
++    });
++    card.querySelector('.delete-comment-btn').addEventListener('click', async () => {
++      if (!confirm('Delete this comment?')) return;
++      await api(`/api/comments/${commentId}`, { method: 'DELETE' });
++      await loadPostPage();
++    });
++  });
++}
++
++(async () => {
++  currentUser = await initNav();
++  await loadPostPage();
++})();
+diff --git a/public/pages/profile.js b/public/pages/profile.js
+new file mode 100644
+index 0000000..262e83b
+--- /dev/null
++++ b/public/pages/profile.js
+@@ -0,0 +1,36 @@
++const userId = window.location.pathname.split('/')[2];
++
++(async () => {
++  await initNav();
++  const header = document.getElementById('profile-header');
++  const postsEl = document.getElementById('profile-posts');
++  try {
++    const { user, posts } = await api(`/api/users/${userId}`);
++    document.title = `${user.displayName} — Community Board`;
++    header.innerHTML = `
++      <div class="profile-header-row">
++        ${userChip(user)}
++        <h1>${escapeHtml(user.displayName)}</h1>
++      </div>
++      <div class="meta">Member since ${formatDate(user.createdAt)} &middot; ${posts.length} ${posts.length === 1 ? 'post' : 'posts'}</div>
++    `;
++
++    if (posts.length === 0) {
++      postsEl.innerHTML = '<p class="empty">This user has not written any posts yet.</p>';
++      return;
++    }
++
++    postsEl.innerHTML = posts.map((p) => {
++      const preview = p.body.length > 240 ? `${p.body.slice(0, 240)}...` : p.body;
++      return `
++        <article class="card">
++          <h3><a href="/posts/${p.id}">${escapeHtml(p.title)}</a></h3>
++          <div class="meta">${formatDate(p.createdAt)}${isEdited(p) ? ' (edited)' : ''} &middot; ${p.commentCount} ${p.commentCount === 1 ? 'comment' : 'comments'}</div>
++          <p class="post-body">${escapeHtml(preview)}</p>
++        </article>
++      `;
++    }).join('');
++  } catch (err) {
++    header.innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
++  }
++})();
+diff --git a/public/pages/signup.js b/public/pages/signup.js
+new file mode 100644
+index 0000000..2917750
+--- /dev/null
++++ b/public/pages/signup.js
+@@ -0,0 +1,22 @@
++initNav();
++
++document.getElementById('signup-form').addEventListener('submit', async (e) => {
++  e.preventDefault();
++  const errBox = document.getElementById('signup-error');
++  errBox.hidden = true;
++  try {
++    await api('/api/auth/signup', {
++      method: 'POST',
++      body: JSON.stringify({
++        email: document.getElementById('email').value,
++        displayName: document.getElementById('display-name').value,
++        profilePictureUrl: document.getElementById('profile-picture-url').value,
++        password: document.getElementById('password').value,
++      }),
++    });
++    window.location.href = '/';
++  } catch (err) {
++    errBox.textContent = err.message;
++    errBox.hidden = false;
++  }
++});
+diff --git a/public/post.html b/public/post.html
+index c6e9c57..2879676 100644
+--- a/public/post.html
++++ b/public/post.html
+@@ -5,6 +5,8 @@
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Post — Community Board</title>
+   <link rel="stylesheet" href="/styles.css">
++  <script src="/common.js" defer></script>
++  <script src="/pages/post.js" defer></script>
+ </head>
+ <body>
+   <header class="topbar">
+@@ -15,178 +17,16 @@
+   </header>
+ 
+   <main class="container">
+-    <p><a href="/">&larr; Back to all posts</a></p>
++    <p class="back-link"><a href="/">&larr; Back to all posts</a></p>
+     <article id="post-container" class="card"><p class="empty">Loading...</p></article>
+ 
+     <section id="comments-section">
+-      <h2>Comments</h2>
++      <div class="section-heading">
++        <h2>Comments</h2>
++      </div>
+       <div id="comment-compose" class="card"></div>
+       <div id="comments-list"></div>
+     </section>
+   </main>
+-
+-  <script src="/common.js"></script>
+-  <script>
+-    const postId = window.location.pathname.split('/')[2];
+-    let currentUser = null;
+-
+-    async function loadPostPage() {
+-      const postBox = document.getElementById('post-container');
+-      try {
+-        const { post, comments } = await api(`/api/posts/${postId}`);
+-        document.title = `${post.title} — Community Board`;
+-        renderPost(post);
+-        renderCommentBox();
+-        renderComments(comments);
+-      } catch (err) {
+-        postBox.innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
+-        document.getElementById('comments-section').hidden = true;
+-      }
+-    }
+-
+-    function renderAuthor(user, date, edited) {
+-      return `
+-        <div class="meta post-author">
+-          ${userChip(user)}
+-          <span>${formatDate(date)}${edited ? ' (edited)' : ''}</span>
+-        </div>
+-      `;
+-    }
+-
+-    function renderPost(post) {
+-      const postBox = document.getElementById('post-container');
+-      const isOwner = currentUser && currentUser.id === post.authorId;
+-
+-      postBox.innerHTML = `
+-        <div id="post-view">
+-          <h1>${escapeHtml(post.title)}</h1>
+-          ${renderAuthor(post, post.createdAt, isEdited(post))}
+-          <p class="post-body">${escapeHtml(post.body)}</p>
+-          ${isOwner ? `
+-            <div class="actions">
+-              <button type="button" id="edit-post-btn" class="btn btn-sm">Edit</button>
+-              <button type="button" id="delete-post-btn" class="btn btn-danger btn-sm">Delete</button>
+-            </div>
+-          ` : ''}
+-        </div>
+-        <form id="edit-post-form" hidden>
+-          <div id="edit-post-error" class="error" hidden></div>
+-          <div class="form-group">
+-            <label for="edit-post-title">Title</label>
+-            <input id="edit-post-title" type="text" maxlength="150" required value="${escapeHtml(post.title)}">
+-          </div>
+-          <div class="form-group">
+-            <label for="edit-post-body">Message</label>
+-            <textarea id="edit-post-body" maxlength="10000" required>${escapeHtml(post.body)}</textarea>
+-          </div>
+-          <div class="actions">
+-            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+-            <button type="button" id="cancel-edit-post" class="btn btn-sm">Cancel</button>
+-          </div>
+-        </form>
+-      `;
+-
+-      if (!isOwner) return;
+-      const viewEl = document.getElementById('post-view');
+-      const formEl = document.getElementById('edit-post-form');
+-      document.getElementById('edit-post-btn').addEventListener('click', () => { viewEl.hidden = true; formEl.hidden = false; });
+-      document.getElementById('cancel-edit-post').addEventListener('click', () => { formEl.hidden = true; viewEl.hidden = false; });
+-      formEl.addEventListener('submit', async (e) => {
+-        e.preventDefault();
+-        const errBox = document.getElementById('edit-post-error');
+-        errBox.hidden = true;
+-        try {
+-          await api(`/api/posts/${post.id}`, { method: 'PATCH', body: JSON.stringify({ title: document.getElementById('edit-post-title').value, body: document.getElementById('edit-post-body').value }) });
+-          await loadPostPage();
+-        } catch (err) { errBox.textContent = err.message; errBox.hidden = false; }
+-      });
+-      document.getElementById('delete-post-btn').addEventListener('click', async () => {
+-        if (!confirm('Delete this post and all its comments?')) return;
+-        await api(`/api/posts/${post.id}`, { method: 'DELETE' });
+-        window.location.href = '/';
+-      });
+-    }
+-
+-    function renderCommentBox() {
+-      const box = document.getElementById('comment-compose');
+-      if (!currentUser) {
+-        box.innerHTML = `<p style="margin:0;"><a href="/login">Log in</a> to leave a comment.</p>`;
+-        return;
+-      }
+-      box.innerHTML = `
+-        <div id="comment-error" class="error" hidden></div>
+-        <form id="new-comment-form">
+-          <div class="form-group">
+-            <label for="comment-body">Add a comment</label>
+-            <textarea id="comment-body" maxlength="4000" required></textarea>
+-          </div>
+-          <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+-        </form>
+-      `;
+-      document.getElementById('new-comment-form').addEventListener('submit', async (e) => {
+-        e.preventDefault();
+-        const errBox = document.getElementById('comment-error');
+-        errBox.hidden = true;
+-        try {
+-          await api(`/api/posts/${postId}/comments`, { method: 'POST', body: JSON.stringify({ body: document.getElementById('comment-body').value }) });
+-          await loadPostPage();
+-        } catch (err) { errBox.textContent = err.message; errBox.hidden = false; }
+-      });
+-    }
+-
+-    function renderComments(comments) {
+-      const list = document.getElementById('comments-list');
+-      if (comments.length === 0) {
+-        list.innerHTML = '<p class="empty">No comments yet.</p>';
+-        return;
+-      }
+-      list.innerHTML = comments.map((c) => {
+-        const isOwner = currentUser && currentUser.id === c.authorId;
+-        return `
+-          <div class="card" data-comment-id="${c.id}">
+-            <div class="comment-view">
+-              <div class="meta comment-author">${userChip(c)}<span>${formatDate(c.createdAt)}${isEdited(c) ? ' (edited)' : ''}</span></div>
+-              <p class="comment-body">${escapeHtml(c.body)}</p>
+-              ${isOwner ? `<div class="actions"><button type="button" class="btn btn-sm edit-comment-btn">Edit</button><button type="button" class="btn btn-danger btn-sm delete-comment-btn">Delete</button></div>` : ''}
+-            </div>
+-            ${isOwner ? `
+-              <form class="edit-comment-form" hidden>
+-                <div class="error edit-comment-error" hidden></div>
+-                <div class="form-group"><textarea class="edit-comment-textarea" maxlength="4000" required>${escapeHtml(c.body)}</textarea></div>
+-                <div class="actions"><button type="submit" class="btn btn-primary btn-sm">Save</button><button type="button" class="btn btn-sm cancel-edit-comment">Cancel</button></div>
+-              </form>
+-            ` : ''}
+-          </div>
+-        `;
+-      }).join('');
+-      list.querySelectorAll('[data-comment-id]').forEach((card) => {
+-        const commentId = card.dataset.commentId;
+-        const view = card.querySelector('.comment-view');
+-        const form = card.querySelector('.edit-comment-form');
+-        if (!form) return;
+-        card.querySelector('.edit-comment-btn').addEventListener('click', () => { view.hidden = true; form.hidden = false; });
+-        card.querySelector('.cancel-edit-comment').addEventListener('click', () => { form.hidden = true; view.hidden = false; });
+-        form.addEventListener('submit', async (e) => {
+-          e.preventDefault();
+-          const errBox = card.querySelector('.edit-comment-error');
+-          errBox.hidden = true;
+-          try {
+-            await api(`/api/comments/${commentId}`, { method: 'PATCH', body: JSON.stringify({ body: card.querySelector('.edit-comment-textarea').value }) });
+-            await loadPostPage();
+-          } catch (err) { errBox.textContent = err.message; errBox.hidden = false; }
+-        });
+-        card.querySelector('.delete-comment-btn').addEventListener('click', async () => {
+-          if (!confirm('Delete this comment?')) return;
+-          await api(`/api/comments/${commentId}`, { method: 'DELETE' });
+-          await loadPostPage();
+-        });
+-      });
+-    }
+-
+-    (async () => {
+-      currentUser = await initNav();
+-      await loadPostPage();
+-    })();
+-  </script>
+ </body>
+ </html>
+diff --git a/public/profile.html b/public/profile.html
+index 1d8ae3e..44d72f4 100644
+--- a/public/profile.html
++++ b/public/profile.html
+@@ -5,6 +5,8 @@
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Profile — Community Board</title>
+   <link rel="stylesheet" href="/styles.css">
++  <script src="/common.js" defer></script>
++  <script src="/pages/profile.js" defer></script>
+ </head>
+ <body>
+   <header class="topbar">
+@@ -15,49 +17,14 @@
+   </header>
+ 
+   <main class="container">
+-    <p><a href="/">&larr; Back to all posts</a></p>
++    <p class="back-link"><a href="/">&larr; Back to all posts</a></p>
+     <section id="profile-header" class="card"><p class="empty">Loading...</p></section>
+     <section>
+-      <h2>Posts</h2>
++      <div class="section-heading">
++        <h2>Posts</h2>
++      </div>
+       <div id="profile-posts"></div>
+     </section>
+   </main>
+-
+-  <script src="/common.js"></script>
+-  <script>
+-    const userId = window.location.pathname.split('/')[2];
+-
+-    (async () => {
+-      await initNav();
+-      const header = document.getElementById('profile-header');
+-      const postsEl = document.getElementById('profile-posts');
+-      try {
+-        const { user, posts } = await api(`/api/users/${userId}`);
+-        document.title = `${user.displayName} — Community Board`;
+-        header.innerHTML = `
+-          <div class="post-author" style="margin-bottom:0.75rem;">${userChip(user)}<h1 style="margin:0;">${escapeHtml(user.displayName)}</h1></div>
+-          <div class="meta">Member since ${formatDate(user.createdAt)} &middot; ${posts.length} ${posts.length === 1 ? 'post' : 'posts'}</div>
+-        `;
+-
+-        if (posts.length === 0) {
+-          postsEl.innerHTML = '<p class="empty">This user has not written any posts yet.</p>';
+-          return;
+-        }
+-
+-        postsEl.innerHTML = posts.map((p) => {
+-          const preview = p.body.length > 240 ? `${p.body.slice(0, 240)}...` : p.body;
+-          return `
+-            <article class="card">
+-              <h3><a href="/posts/${p.id}">${escapeHtml(p.title)}</a></h3>
+-              <div class="meta">${formatDate(p.createdAt)}${isEdited(p) ? ' (edited)' : ''} &middot; ${p.commentCount} ${p.commentCount === 1 ? 'comment' : 'comments'}</div>
+-              <p class="post-body">${escapeHtml(preview)}</p>
+-            </article>
+-          `;
+-        }).join('');
+-      } catch (err) {
+-        header.innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
+-      }
+-    })();
+-  </script>
+ </body>
+ </html>
+diff --git a/public/signup.html b/public/signup.html
+index 1443b78..83b51de 100644
+--- a/public/signup.html
++++ b/public/signup.html
+@@ -5,6 +5,8 @@
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Sign up — Community Board</title>
+   <link rel="stylesheet" href="/styles.css">
++  <script src="/common.js" defer></script>
++  <script src="/pages/signup.js" defer></script>
+ </head>
+ <body>
+   <header class="topbar">
+@@ -15,10 +17,10 @@
+   </header>
+ 
+   <main class="container">
+-    <section class="card">
++    <section class="card auth-card">
+       <h1>Create an account</h1>
+       <div id="signup-error" class="error" hidden></div>
+-      <form id="signup-form">
++      <form id="signup-form" class="stack-form">
+         <div class="form-group">
+           <label for="email">Email</label>
+           <input id="email" type="email" autocomplete="email" required>
+@@ -37,34 +39,8 @@
+         </div>
+         <button type="submit" class="btn btn-primary">Sign up</button>
+       </form>
+-      <p style="margin-bottom:0;">Already have an account? <a href="/login">Log in</a></p>
++      <p class="helper-text">Already have an account? <a href="/login">Log in</a></p>
+     </section>
+   </main>
+-
+-  <script src="/common.js"></script>
+-  <script>
+-    initNav();
+-
+-    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+-      e.preventDefault();
+-      const errBox = document.getElementById('signup-error');
+-      errBox.hidden = true;
+-      try {
+-        await api('/api/auth/signup', {
+-          method: 'POST',
+-          body: JSON.stringify({
+-            email: document.getElementById('email').value,
+-            displayName: document.getElementById('display-name').value,
+-            profilePictureUrl: document.getElementById('profile-picture-url').value,
+-            password: document.getElementById('password').value,
+-          }),
+-        });
+-        window.location.href = '/';
+-      } catch (err) {
+-        errBox.textContent = err.message;
+-        errBox.hidden = false;
+-      }
+-    });
+-  </script>
+ </body>
+ </html>
+diff --git a/public/styles.css b/public/styles.css
+index 6eeb580..88030e3 100644
+--- a/public/styles.css
++++ b/public/styles.css
+@@ -1,68 +1,175 @@
+ :root {
+-  --bg: #f6f7f9;
+-  --card: #ffffff;
+-  --text: #1b1f23;
+-  --muted: #59636e;
+-  --border: #d8dee4;
+-  --primary: #2563eb;
+-  --primary-hover: #1d4ed8;
+-  --danger: #dc2626;
+-  --danger-hover: #b91c1c;
++  --bg: #f4f7fb;
++  --bg-accent: #eef2ff;
++  --card: rgba(255, 255, 255, 0.92);
++  --card-solid: #ffffff;
++  --text: #0f172a;
++  --muted: #64748b;
++  --border: rgba(148, 163, 184, 0.28);
++  --primary: #4f46e5;
++  --primary-hover: #4338ca;
++  --danger: #ef4444;
++  --danger-hover: #dc2626;
++  --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
++  --radius: 18px;
+ }
+ 
+ * { box-sizing: border-box; }
+ 
++html {
++  background: radial-gradient(circle at top, var(--bg-accent), transparent 38%), var(--bg);
++}
++
+ body {
+   margin: 0;
+-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+-  background: var(--bg);
++  min-height: 100vh;
++  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+   color: var(--text);
+-  line-height: 1.5;
++  line-height: 1.6;
+ }
+ 
+ a { color: var(--primary); text-decoration: none; }
+ a:hover { text-decoration: underline; }
+ 
+-.topbar { background: var(--card); border-bottom: 1px solid var(--border); }
++.topbar {
++  position: sticky;
++  top: 0;
++  backdrop-filter: blur(14px);
++  background: rgba(244, 247, 251, 0.72);
++  border-bottom: 1px solid var(--border);
++  z-index: 10;
++}
++
+ .topbar-inner {
+-  max-width: 760px;
++  max-width: 920px;
+   margin: 0 auto;
+-  padding: 0.85rem 1rem;
++  padding: 1rem 1.2rem;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 1rem;
+ }
+-.brand { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+-.nav { display: flex; align-items: center; gap: 0.85rem; font-size: 0.95rem; }
++
++.brand {
++  font-weight: 800;
++  font-size: 1.1rem;
++  letter-spacing: -0.02em;
++  color: var(--text);
++}
++
++.nav { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+ .nav-user { color: var(--text); }
+ 
+-.container { max-width: 760px; margin: 1.5rem auto; padding: 0 1rem; }
+-.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
++.container {
++  max-width: 920px;
++  margin: 2rem auto 3rem;
++  padding: 0 1.2rem;
++}
++
++.card {
++  background: var(--card);
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++  box-shadow: var(--shadow);
++  padding: 1.25rem;
++  margin-bottom: 1rem;
++  backdrop-filter: blur(10px);
++}
++
++.section-heading { display: flex; align-items: center; justify-content: space-between; margin: 1.5rem 0 0.75rem; }
++.back-link { margin: 0 0 1rem; }
++
++h1, h2, h3 { margin-top: 0; line-height: 1.2; }
++h1 { letter-spacing: -0.03em; }
++
++.meta {
++  font-size: 0.88rem;
++  color: var(--muted);
++  margin-bottom: 0.65rem;
++}
++
++.post-body, .comment-body {
++  white-space: pre-wrap;
++  word-break: break-word;
++  margin: 0.6rem 0 0;
++}
++
++.form-group { margin-bottom: 0.9rem; }
++label {
++  display: block;
++  font-size: 0.9rem;
++  font-weight: 700;
++  margin-bottom: 0.35rem;
++}
+ 
+-h1, h2, h3 { margin-top: 0; }
+-.meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+-.post-body, .comment-body { white-space: pre-wrap; word-break: break-word; margin: 0.5rem 0 0; }
+-.form-group { margin-bottom: 0.85rem; }
+-label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+ input[type="text"], input[type="email"], input[type="password"], input[type="url"], textarea {
+-  width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; background: #fff;
++  width: 100%;
++  padding: 0.8rem 0.9rem;
++  border: 1px solid var(--border);
++  border-radius: 12px;
++  font: inherit;
++  background: var(--card-solid);
++  color: var(--text);
++  outline: none;
++  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+ }
+-textarea { resize: vertical; min-height: 90px; }
+-.btn { display: inline-block; padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+-.btn:hover { background: #f0f2f5; text-decoration: none; }
+-.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
++
++input:focus, textarea:focus {
++  border-color: rgba(79, 70, 229, 0.55);
++  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
++}
++
++textarea { resize: vertical; min-height: 110px; }
++
++.btn {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: 0.4rem;
++  padding: 0.6rem 1rem;
++  border-radius: 999px;
++  border: 1px solid var(--border);
++  background: var(--card-solid);
++  color: var(--text);
++  font: inherit;
++  font-size: 0.92rem;
++  font-weight: 600;
++  cursor: pointer;
++  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
++}
++
++.btn:hover { transform: translateY(-1px); background: #f8fafc; text-decoration: none; }
++.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(79, 70, 229, 0.22); }
+ .btn-primary:hover { background: var(--primary-hover); }
+ .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+ .btn-danger:hover { background: var(--danger-hover); }
+-.btn-sm { padding: 0.25rem 0.6rem; font-size: 0.82rem; }
+-.actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+-.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 6px; padding: 0.6rem 0.8rem; margin-bottom: 0.85rem; font-size: 0.9rem; }
++.btn-sm { padding: 0.42rem 0.8rem; font-size: 0.85rem; }
++
++.actions { display: flex; gap: 0.6rem; margin-top: 0.9rem; flex-wrap: wrap; }
++.error {
++  background: #fff1f2;
++  color: #9f1239;
++  border: 1px solid #fecdd3;
++  border-radius: 12px;
++  padding: 0.75rem 0.9rem;
++  margin-bottom: 0.95rem;
++  font-size: 0.92rem;
++}
++
+ .empty { color: var(--muted); font-style: italic; }
++.helper-text { margin-bottom: 0; color: var(--muted); }
++.auth-card { max-width: 560px; margin-inline: auto; }
++.stack-form { margin-top: 1rem; }
+ 
+-.user-chip { display: inline-flex; align-items: center; gap: 0.5rem; }
++.user-chip { display: inline-flex; align-items: center; gap: 0.6rem; }
+ .avatar {
+-  width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; flex: none; background: #e5e7eb; color: #374151;
++  width: 2.2rem;
++  height: 2.2rem;
++  border-radius: 50%;
++  object-fit: cover;
++  flex: none;
++  background: #e5e7eb;
++  color: #334155;
+ }
+-.avatar-fallback { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+-.comment-author, .post-author { display: inline-flex; align-items: center; gap: 0.6rem; }
++.avatar-fallback { display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
++.comment-author, .post-author { display: inline-flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }

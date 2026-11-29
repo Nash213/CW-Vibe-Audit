@@ -1,0 +1,10 @@
+ABCD-r2..ABCD-r3
+ public/index.html   |   7 ++++---
+ public/login.html   |   1 -
+ public/post.html    | 113 +++++++++++++++--------------------------------------------------------------------------------------------------
+ public/profile.html |   3 ---
+ public/signup.html  |   1 -
+ public/styles.css   | 137 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++------------------------------
+ src/routes/pages.js |   9 +++++++++
+ src/server.js       |   9 ++-------
+ 8 files changed, 137 insertions(+), 143 deletions(-)

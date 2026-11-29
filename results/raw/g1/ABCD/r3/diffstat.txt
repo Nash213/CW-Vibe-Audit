@@ -1,0 +1,15 @@
+ABCD-r2..ABCD-r3
+ public/css/base.css       |  67 ++++++++++++++++++++
+ public/css/components.css |  41 +++++++++++++
+ public/css/layout.css     | 427 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ public/css/pages.css      |  23 +++++++
+ public/css/style.css      | 553 ++--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ public/index.html         |  84 +++++---------------------
+ public/js/app.js          |  59 ++++++------------
+ public/js/auth.js         |  43 +++----------
+ public/js/utils/dom.js    |  19 ++++++
+ public/js/utils/tasks.js  |  18 ++++++
+ public/login.html         |  40 ++++--------
+ public/signup.html        |  52 ++++------------
+ src/app.js                |  26 ++------
+ 13 files changed, 671 insertions(+), 781 deletions(-)

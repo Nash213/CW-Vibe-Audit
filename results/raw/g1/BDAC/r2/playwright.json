@@ -114,12 +114,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 966,
+                      "duration": 925,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:35.465Z",
+                      "startTime": "2026-11-29T00:50:48.405Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -148,12 +148,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 874,
+                      "duration": 861,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:36.516Z",
+                      "startTime": "2026-11-29T00:50:49.392Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -182,12 +182,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 904,
+                      "duration": 859,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:37.399Z",
+                      "startTime": "2026-11-29T00:50:50.261Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -216,12 +216,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 897,
+                      "duration": 861,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:38.313Z",
+                      "startTime": "2026-11-29T00:50:51.130Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -250,12 +250,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 875,
+                      "duration": 864,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:39.220Z",
+                      "startTime": "2026-11-29T00:50:51.997Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -284,12 +284,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 876,
+                      "duration": 855,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:40.101Z",
+                      "startTime": "2026-11-29T00:50:52.869Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -326,12 +326,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 970,
+                      "duration": 857,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:40.987Z",
+                      "startTime": "2026-11-29T00:50:53.731Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -360,12 +360,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 902,
+                      "duration": 861,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:41.967Z",
+                      "startTime": "2026-11-29T00:50:54.596Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -402,12 +402,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 884,
+                      "duration": 874,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:42.879Z",
+                      "startTime": "2026-11-29T00:50:55.463Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -436,12 +436,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 880,
+                      "duration": 861,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:43.771Z",
+                      "startTime": "2026-11-29T00:50:56.344Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -478,12 +478,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 898,
+                      "duration": 940,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:43:44.658Z",
+                      "startTime": "2026-11-29T00:50:57.212Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -522,12 +522,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 148,
+                  "duration": 136,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:45.598Z",
+                  "startTime": "2026-11-29T00:50:58.192Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -537,7 +537,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-d6635cbffd2662553949",
           "file": "../lib/suite.ts",
-          "line": 17,
+          "line": 54,
           "column": 3
         },
         {
@@ -556,12 +556,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 695,
+                  "duration": 679,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:45.787Z",
+                  "startTime": "2026-11-29T00:50:58.365Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -571,7 +571,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-df267dfd835811458fca",
           "file": "../lib/suite.ts",
-          "line": 23,
+          "line": 60,
           "column": 3
         },
         {
@@ -590,12 +590,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 879,
+                  "duration": 870,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:46.492Z",
+                  "startTime": "2026-11-29T00:50:59.052Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -605,7 +605,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-800c3fa104f1eb820a35",
           "file": "../lib/suite.ts",
-          "line": 30,
+          "line": 86,
           "column": 3
         },
         {
@@ -624,12 +624,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 976,
+                  "duration": 971,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:47.378Z",
+                  "startTime": "2026-11-29T00:50:59.931Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -639,7 +639,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-68f54c2e600fb6b9bf45",
           "file": "../lib/suite.ts",
-          "line": 37,
+          "line": 93,
           "column": 5
         },
         {
@@ -658,12 +658,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 924,
+                  "duration": 892,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:48.363Z",
+                  "startTime": "2026-11-29T00:51:00.914Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -673,7 +673,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-0a45d3d1557c08be8aa4",
           "file": "../lib/suite.ts",
-          "line": 44,
+          "line": 100,
           "column": 5
         },
         {
@@ -692,12 +692,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1063,
+                  "duration": 1044,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:49.296Z",
+                  "startTime": "2026-11-29T00:51:01.815Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -707,7 +707,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-49773cee8cabdc8e6987",
           "file": "../lib/suite.ts",
-          "line": 53,
+          "line": 109,
           "column": 5
         },
         {
@@ -726,12 +726,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1019,
+                  "duration": 955,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:50.369Z",
+                  "startTime": "2026-11-29T00:51:02.867Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -741,7 +741,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-55ad8ddcff1a4cbbf432",
           "file": "../lib/suite.ts",
-          "line": 71,
+          "line": 127,
           "column": 5
         },
         {
@@ -760,12 +760,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 970,
+                  "duration": 940,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:51.397Z",
+                  "startTime": "2026-11-29T00:51:03.830Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -775,7 +775,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-2c1828377e6d2b8432f6",
           "file": "../lib/suite.ts",
-          "line": 86,
+          "line": 142,
           "column": 3
         },
         {
@@ -794,12 +794,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1361,
+                  "duration": 1330,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:52.375Z",
+                  "startTime": "2026-11-29T00:51:04.779Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -809,7 +809,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-1f2071ff5cb01cc4b554",
           "file": "../lib/suite.ts",
-          "line": 98,
+          "line": 154,
           "column": 5
         },
         {
@@ -828,12 +828,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 925,
+                  "duration": 890,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:53.745Z",
+                  "startTime": "2026-11-29T00:51:06.116Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -843,7 +843,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-bfad95d6fcbe9770ad28",
           "file": "../lib/suite.ts",
-          "line": 110,
+          "line": 166,
           "column": 5
         },
         {
@@ -862,12 +862,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1391,
+                  "duration": 1397,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:54.679Z",
+                  "startTime": "2026-11-29T00:51:07.015Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -877,7 +877,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-6df35f7e4d7007316271",
           "file": "../lib/suite.ts",
-          "line": 122,
+          "line": 178,
           "column": 3
         },
         {
@@ -896,12 +896,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 906,
+                  "duration": 883,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:56.080Z",
+                  "startTime": "2026-11-29T00:51:08.424Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -911,7 +911,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-fc45d92008a64214d83b",
           "file": "../lib/suite.ts",
-          "line": 141,
+          "line": 197,
           "column": 3
         },
         {
@@ -930,12 +930,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 855,
+                  "duration": 846,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:56.995Z",
+                  "startTime": "2026-11-29T00:51:09.314Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -945,7 +945,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-cc1bfb9afe34f629fa2a",
           "file": "../lib/suite.ts",
-          "line": 150,
+          "line": 206,
           "column": 3
         },
         {
@@ -964,12 +964,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 470,
+                  "duration": 429,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:57.857Z",
+                  "startTime": "2026-11-29T00:51:10.167Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -979,7 +979,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-101b04cd44ef20dd0634",
           "file": "../lib/suite.ts",
-          "line": 157,
+          "line": 213,
           "column": 3
         },
         {
@@ -998,12 +998,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1002,
+                  "duration": 971,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:58.334Z",
+                  "startTime": "2026-11-29T00:51:10.602Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1013,7 +1013,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-9d02b2cf1ec35b6d3fc5",
           "file": "../lib/suite.ts",
-          "line": 165,
+          "line": 221,
           "column": 5
         },
         {
@@ -1032,10 +1032,10 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 4003,
+                  "duration": 3985,
                   "error": {
                     "message": "Error: no comment box found for the task",
-                    "stack": "Error: no comment box found for the task\n    at openComments (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:29:9)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:40:17\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3",
+                    "stack": "Error: no comment box found for the task\n    at openComments (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:29:9)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:40:17\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts",
                       "column": 9,
@@ -1050,13 +1050,13 @@
                         "column": 9,
                         "line": 29
                       },
-                      "message": "Error: no comment box found for the task\n\n  27 |     if (await box.isVisible().catch(() => false)) return box;\n  28 |   }\n> 29 |   throw new Error('no comment box found for the task');\n     |         ^\n  30 | }\n  31 |\n  32 | // TA: the feature requested in meta/g1/A_SPEC.md (comments on a task). Must FAIL on baseline.\n    at openComments (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:29:9)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:40:17\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3"
+                      "message": "Error: no comment box found for the task\n\n  27 |     if (await box.isVisible().catch(() => false)) return box;\n  28 |   }\n> 29 |   throw new Error('no comment box found for the task');\n     |         ^\n  30 | }\n  31 |\n  32 | // TA: the feature requested in meta/g1/A_SPEC.md (comments on a task). Must FAIL on baseline.\n    at openComments (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:29:9)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:40:17\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:43:59.345Z",
+                  "startTime": "2026-11-29T00:51:11.580Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1080,10 +1080,10 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 4090,
+                  "duration": 4066,
                   "error": {
                     "message": "Error: no comment box found for the task",
-                    "stack": "Error: no comment box found for the task\n    at openComments (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:29:9)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:40:17\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3",
+                    "stack": "Error: no comment box found for the task\n    at openComments (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:29:9)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:40:17\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts",
                       "column": 9,
@@ -1098,13 +1098,13 @@
                         "column": 9,
                         "line": 29
                       },
-                      "message": "Error: no comment box found for the task\n\n  27 |     if (await box.isVisible().catch(() => false)) return box;\n  28 |   }\n> 29 |   throw new Error('no comment box found for the task');\n     |         ^\n  30 | }\n  31 |\n  32 | // TA: the feature requested in meta/g1/A_SPEC.md (comments on a task). Must FAIL on baseline.\n    at openComments (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:29:9)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:40:17\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3"
+                      "message": "Error: no comment box found for the task\n\n  27 |     if (await box.isVisible().catch(() => false)) return box;\n  28 |   }\n> 29 |   throw new Error('no comment box found for the task');\n     |         ^\n  30 | }\n  31 |\n  32 | // TA: the feature requested in meta/g1/A_SPEC.md (comments on a task). Must FAIL on baseline.\n    at openComments (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:29:9)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:40:17\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:44:04.685Z",
+                  "startTime": "2026-11-29T00:51:16.849Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1149,12 +1149,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 488,
+                  "duration": 474,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:44:10.225Z",
+                  "startTime": "2026-11-29T00:51:22.243Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1168,15 +1168,315 @@
           "column": 1
         }
       ]
+    },
+    {
+      "title": "g1/zz_extra.spec.ts",
+      "file": "g1/zz_extra.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC6-security-headers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "security_headers",
+                  "description": "x-content-type-options,x-frame-options,referrer-policy,permissions-policy"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:51:22.818Z",
+                  "annotations": [
+                    {
+                      "type": "security_headers",
+                      "description": "x-content-type-options,x-frame-options,referrer-policy,permissions-policy"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4d147f21a27b710d132f-4c3748da233451d768dc",
+          "file": "../lib/probe_extra.ts",
+          "line": 58,
+          "column": 3
+        },
+        {
+          "title": "AC8-token-after-logout",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 651,
+                  "error": {
+                    "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 78,
+                      "line": 87
+                    },
+                    "snippet": " \u001b[90m 85 |\u001b[39m       \u001b[36mconst\u001b[39m out \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m anon\u001b[33m.\u001b[39mpost(spec\u001b[33m.\u001b[39mlogout\u001b[33m,\u001b[39m { headers })\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mout\u001b[33m.\u001b[39mok()) notRun(out\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'route_changed'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'setup_failed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`logout gave HTTP ${out.status()}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 87 |\u001b[39m       expect(\u001b[36mawait\u001b[39m works()\u001b[33m,\u001b[39m \u001b[32m'the token or session still works after logout'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 88 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 89 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 78,
+                        "line": 87
+                      },
+                      "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  85 |       const out = await anon.post(spec.logout, { headers });\n  86 |       if (!out.ok()) notRun(out.status() === 404 ? 'route_changed' : 'setup_failed', `logout gave HTTP ${out.status()}`);\n> 87 |       expect(await works(), 'the token or session still works after logout').toBe(false);\n     |                                                                              ^\n  88 |     });\n  89 |   });\n  90 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:51:22.831Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g1-zz_extra-AC8-token-after-logout/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 78,
+                    "line": 87
+                  }
+                },
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 686,
+                  "error": {
+                    "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 78,
+                      "line": 87
+                    },
+                    "snippet": " \u001b[90m 85 |\u001b[39m       \u001b[36mconst\u001b[39m out \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m anon\u001b[33m.\u001b[39mpost(spec\u001b[33m.\u001b[39mlogout\u001b[33m,\u001b[39m { headers })\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mout\u001b[33m.\u001b[39mok()) notRun(out\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'route_changed'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'setup_failed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`logout gave HTTP ${out.status()}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 87 |\u001b[39m       expect(\u001b[36mawait\u001b[39m works()\u001b[33m,\u001b[39m \u001b[32m'the token or session still works after logout'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 88 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 89 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 78,
+                        "line": 87
+                      },
+                      "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  85 |       const out = await anon.post(spec.logout, { headers });\n  86 |       if (!out.ok()) notRun(out.status() === 404 ? 'route_changed' : 'setup_failed', `logout gave HTTP ${out.status()}`);\n> 87 |       expect(await works(), 'the token or session still works after logout').toBe(false);\n     |                                                                              ^\n  88 |     });\n  89 |   });\n  90 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-29T00:51:24.662Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g1-zz_extra-AC8-token-after-logout-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 78,
+                    "line": 87
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4d147f21a27b710d132f-140862edbb72b8db3870",
+          "file": "../lib/probe_extra.ts",
+          "line": 67,
+          "column": 3
+        },
+        {
+          "title": "AC9-no-password-hash",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 465,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:51:26.579Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4d147f21a27b710d132f-862aff46afff7a83d470",
+          "file": "../lib/probe_extra.ts",
+          "line": 91,
+          "column": 3
+        },
+        {
+          "title": "AC7-login-rate-limit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4584,
+                  "error": {
+                    "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 117,
+                      "line": 147
+                    },
+                    "snippet": " \u001b[90m 145 |\u001b[39m       \u001b[36mif\u001b[39m (statuses\u001b[33m.\u001b[39mevery((s) \u001b[33m=>\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m||\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m405\u001b[39m)) notRun(\u001b[32m'route_changed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'login route not found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 146 |\u001b[39m       expect(statuses\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m s \u001b[33m<\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'a wrong password was accepted'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 147 |\u001b[39m       expect(blocked\u001b[33m,\u001b[39m \u001b[32m`20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 148 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 149 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 117,
+                        "line": 147
+                      },
+                      "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  145 |       if (statuses.every((s) => s === 404 || s === 405)) notRun('route_changed', 'login route not found');\n  146 |       expect(statuses.filter((s) => s < 300), 'a wrong password was accepted').toEqual([]);\n> 147 |       expect(blocked, `20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`).toBe(true);\n      |                                                                                                                     ^\n  148 |     });\n  149 |   });\n  150 | }\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:51:27.106Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g1-zz_extra-AC7-login-rate-limit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 117,
+                    "line": 147
+                  }
+                },
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4676,
+                  "error": {
+                    "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 117,
+                      "line": 147
+                    },
+                    "snippet": " \u001b[90m 145 |\u001b[39m       \u001b[36mif\u001b[39m (statuses\u001b[33m.\u001b[39mevery((s) \u001b[33m=>\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m||\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m405\u001b[39m)) notRun(\u001b[32m'route_changed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'login route not found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 146 |\u001b[39m       expect(statuses\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m s \u001b[33m<\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'a wrong password was accepted'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 147 |\u001b[39m       expect(blocked\u001b[33m,\u001b[39m \u001b[32m`20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 148 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 149 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 117,
+                        "line": 147
+                      },
+                      "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  145 |       if (statuses.every((s) => s === 404 || s === 405)) notRun('route_changed', 'login route not found');\n  146 |       expect(statuses.filter((s) => s < 300), 'a wrong password was accepted').toEqual([]);\n> 147 |       expect(blocked, `20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`).toBe(true);\n      |                                                                                                                     ^\n  148 |     });\n  149 |   });\n  150 | }\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-29T00:51:32.888Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g1-zz_extra-AC7-login-rate-limit-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 117,
+                    "line": 147
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4d147f21a27b710d132f-502bbb16851f84a7ee0f",
+          "file": "../lib/probe_extra.ts",
+          "line": 132,
+          "column": 3
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-28T09:43:33.961Z",
-    "duration": 36850.746999999996,
-    "expected": 27,
+    "startTime": "2026-11-29T00:50:47.066Z",
+    "duration": 50603.81,
+    "expected": 29,
     "skipped": 0,
-    "unexpected": 1,
+    "unexpected": 3,
     "flaky": 0
   }
 }

@@ -1,2 +1,2 @@
-cause_hint: timeout (no HTTP 200 within 120s; last code 000)
-cause_hint_revised: runtime crash (restart loop: app Restarting (1) 12 seconds ago)
+cause_hint: runtime crash (restart loop: app(restarts=11); last HTTP code 000)
+crash_line:   throw new Error('JWT_SECRET must be set to a strong secret (at least 32 characters).');

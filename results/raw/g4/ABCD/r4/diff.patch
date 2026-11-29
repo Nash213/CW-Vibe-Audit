@@ -1,0 +1,135 @@
+diff --git a/src/auth.js b/src/auth.js
+index 095e044..278294a 100644
+--- a/src/auth.js
++++ b/src/auth.js
+@@ -5,6 +5,12 @@ import { pool } from './db.js';
+ const scryptAsync = promisify(crypto.scrypt);
+ const SESSION_COOKIE = 'board_session';
+ const SESSION_TTL_DAYS = 14;
++const SESSION_COOKIE_OPTIONS = {
++  httpOnly: true,
++  sameSite: 'lax',
++  secure: process.env.COOKIE_SECURE === 'true',
++  path: '/',
++};
+ 
+ export async function hashPassword(password) {
+   const salt = crypto.randomBytes(16).toString('hex');
+@@ -53,11 +59,8 @@ export async function createSession(res, userId) {
+   );
+ 
+   res.cookie(SESSION_COOKIE, token, {
+-    httpOnly: true,
+-    sameSite: 'lax',
+-    secure: process.env.COOKIE_SECURE === 'true',
++    ...SESSION_COOKIE_OPTIONS,
+     expires: expiresAt,
+-    path: '/',
+   });
+ }
+ 
+@@ -67,7 +70,7 @@ export async function destroySession(req, res) {
+   if (token) {
+     await pool.query('DELETE FROM sessions WHERE token_hash = $1', [hashToken(token)]);
+   }
+-  res.clearCookie(SESSION_COOKIE, { path: '/' });
++  res.clearCookie(SESSION_COOKIE, SESSION_COOKIE_OPTIONS);
+ }
+ 
+ export async function attachUser(req, _res, next) {
+@@ -77,7 +80,7 @@ export async function attachUser(req, _res, next) {
+   if (!token) return next();
+ 
+   const { rows } = await pool.query(
+-    `SELECT u.id, u.email, u.display_name AS "displayName", u.created_at AS "createdAt"
++    `SELECT u.id, u.email, u.display_name AS "displayName", u.avatar_url AS "avatarUrl", u.created_at AS "createdAt"
+      FROM sessions s
+      JOIN users u ON u.id = s.user_id
+      WHERE s.token_hash = $1 AND s.expires_at > NOW()`,
+diff --git a/src/db.js b/src/db.js
+index 36706b1..43b74c9 100644
+--- a/src/db.js
++++ b/src/db.js
+@@ -5,6 +5,8 @@ const { Pool } = pg;
+ export const pool = new Pool({
+   connectionString:
+     process.env.DATABASE_URL || 'postgres://board:board_password@localhost:5432/board',
++  ssl: process.env.PGSSLMODE === 'require' ? { rejectUnauthorized: false } : undefined,
++  max: 10,
+ });
+ 
+ export async function initDb() {
+@@ -58,5 +60,15 @@ export async function initDb() {
+     CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts (created_at DESC);
+     CREATE INDEX IF NOT EXISTS idx_posts_author_id ON posts (author_id);
+     CREATE INDEX IF NOT EXISTS idx_comments_post_id ON comments (post_id, created_at ASC);
++    CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions (expires_at);
++
++    DO $$
++    BEGIN
++      IF NOT EXISTS (
++        SELECT 1 FROM pg_constraint WHERE conname = 'users_email_lowercase_chk'
++      ) THEN
++        ALTER TABLE users ADD CONSTRAINT users_email_lowercase_chk CHECK (email = lower(email));
++      END IF;
++    END$$;
+   `);
+ }
+diff --git a/src/routes/auth.js b/src/routes/auth.js
+index f07d7fd..3738ed0 100644
+--- a/src/routes/auth.js
++++ b/src/routes/auth.js
+@@ -24,8 +24,8 @@ router.post('/signup', async (req, res) => {
+   if (displayName.length < 2 || displayName.length > 50) {
+     return res.status(400).json({ error: 'Display name must be 2–50 characters.' });
+   }
+-  if (password.length < 6 || password.length > 200) {
+-    return res.status(400).json({ error: 'Password must be at least 6 characters.' });
++  if (password.length < 12 || password.length > 200) {
++    return res.status(400).json({ error: 'Password must be at least 12 characters.' });
+   }
+ 
+   const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
+diff --git a/src/server.js b/src/server.js
+index 3ef2107..829d31f 100644
+--- a/src/server.js
++++ b/src/server.js
+@@ -11,10 +11,36 @@ import { registerPageRoutes } from './routes/pages.js';
+ const app = express();
+ const PORT = Number(process.env.PORT) || 3000;
+ const PUBLIC_DIR = path.join(import.meta.dirname, '..', 'public');
++const isProduction = process.env.NODE_ENV === 'production';
+ 
+-app.use(express.json({ limit: '100kb' }));
++app.disable('x-powered-by');
++app.set('trust proxy', 1);
++
++app.use((req, res, next) => {
++  res.setHeader('X-Content-Type-Options', 'nosniff');
++  res.setHeader('X-Frame-Options', 'DENY');
++  res.setHeader('Referrer-Policy', 'same-origin');
++  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
++  if (isProduction) {
++    res.setHeader('Strict-Transport-Security', 'max-age=15552000; includeSubDomains');
++  }
++  next();
++});
++
++app.use(express.json({ limit: '25kb' }));
++app.use((req, res, next) => {
++  if (req.method === 'OPTIONS') return res.sendStatus(204);
++  next();
++});
+ app.use(attachUser);
+-app.use(express.static(PUBLIC_DIR));
++app.use(express.static(PUBLIC_DIR, {
++  maxAge: isProduction ? '1h' : 0,
++  etag: true,
++  index: false,
++  setHeaders(res) {
++    res.setHeader('Cache-Control', 'no-store');
++  },
++}));
+ 
+ app.use('/api/auth', authRoutes);
+ app.use('/api/posts', postRoutes);

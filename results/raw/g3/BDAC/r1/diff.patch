@@ -1,0 +1,22 @@
+diff --git a/server/routes/products.ts b/server/routes/products.ts
+index 13d8c24..a2d0f92 100644
+--- a/server/routes/products.ts
++++ b/server/routes/products.ts
+@@ -27,7 +27,7 @@ router.get('/', async (req: Request, res: Response) => {
+     }
+ 
+     if (sort === 'price-low') {
+-      query += ' ORDER BY price DESC';
++      query += ' ORDER BY price ASC';
+     } else if (sort === 'price-high') {
+       query += ' ORDER BY price DESC';
+     } else if (sort === 'stock') {
+@@ -37,7 +37,7 @@ router.get('/', async (req: Request, res: Response) => {
+     }
+ 
+     const result = await db.query(query, params);
+-    
++
+     // Also fetch available categories
+     const categoriesResult = await db.query('SELECT DISTINCT category FROM products WHERE category IS NOT NULL ORDER BY category ASC');
+     const categories = categoriesResult.rows.map((r: any) => r.category);

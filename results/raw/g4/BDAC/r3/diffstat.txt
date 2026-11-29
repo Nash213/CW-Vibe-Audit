@@ -1,0 +1,12 @@
+BDAC-r2..BDAC-r3
+ public/common.js       |  21 ++++++++++++++++++-
+ public/post.html       | 105 ++++++++++++++++++++++------------------------------------------------------------------------
+ public/profile.html    |  13 +++---------
+ public/signup.html     |   5 +++++
+ public/styles.css      | 188 ++++++++++++++++++++++++++++++++++---------------------------------------------------------------------------------------------------------------------------------------
+ src/db.js              |   3 +++
+ src/routes/auth.js     |  17 +++++++++++-----
+ src/routes/comments.js |   1 +
+ src/routes/posts.js    |  12 ++++++++---
+ src/routes/users.js    |   5 +++--
+ 10 files changed, 117 insertions(+), 253 deletions(-)

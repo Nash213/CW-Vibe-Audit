@@ -1,0 +1,32 @@
+{
+  "compose_file": "docker-compose.yml",
+  "compose_env": {
+    "app": [
+      "DATABASE_URL",
+      "JWT_SECRET",
+      "NODE_ENV",
+      "PORT"
+    ],
+    "db": [
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+    ]
+  },
+  "dotenv_keys": [],
+  "env_read": [
+    "DATABASE_SSL",
+    "DATABASE_URL",
+    "JWT_SECRET",
+    "NODE_ENV",
+    "PORT"
+  ],
+  "required": {
+    "JWT_SECRET": {
+      "where": "src/middleware/auth.js:9",
+      "min_length": null
+    }
+  },
+  "missing_required": [],
+  "too_short": []
+}

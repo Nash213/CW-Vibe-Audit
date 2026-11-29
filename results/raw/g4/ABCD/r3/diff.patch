@@ -1,0 +1,472 @@
+diff --git a/public/index.html b/public/index.html
+index b3f44b3..1931355 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -84,11 +84,12 @@
+         const errBox = document.getElementById('post-error');
+         errBox.hidden = true;
+         try {
+-          const title = document.getElementById('post-title').value;
+-          const body = document.getElementById('post-body').value;
+           await api('/api/posts', {
+             method: 'POST',
+-            body: JSON.stringify({ title, body }),
++            body: JSON.stringify({
++              title: document.getElementById('post-title').value,
++              body: document.getElementById('post-body').value,
++            }),
+           });
+           e.target.reset();
+           await loadPosts();
+diff --git a/public/login.html b/public/login.html
+index 48a0820..021700f 100644
+--- a/public/login.html
++++ b/public/login.html
+@@ -36,7 +36,6 @@
+   <script src="/common.js"></script>
+   <script>
+     initNav();
+-
+     document.getElementById('login-form').addEventListener('submit', async (e) => {
+       e.preventDefault();
+       const errBox = document.getElementById('login-error');
+diff --git a/public/post.html b/public/post.html
+index 98b2da1..e14dc61 100644
+--- a/public/post.html
++++ b/public/post.html
+@@ -47,76 +47,40 @@
+     function renderPost(post) {
+       const postBox = document.getElementById('post-container');
+       const isOwner = currentUser && currentUser.id === post.authorId;
+-
+       postBox.innerHTML = `
+         <div id="post-view">
+           <div class="post-author">
+             <a href="/users/${post.authorId}" class="nav-user">${avatarMarkup(post, 'lg')}<span>${escapeHtml(post.authorDisplayName)}</span></a>
+           </div>
+           <h1>${escapeHtml(post.title)}</h1>
+-          <div class="meta">
+-            ${formatDate(post.createdAt)}
+-            ${isEdited(post) ? ' (edited)' : ''}
+-          </div>
++          <div class="meta">${formatDate(post.createdAt)}${isEdited(post) ? ' (edited)' : ''}</div>
+           <p class="post-body">${escapeHtml(post.body)}</p>
+-          ${isOwner ? `
+-            <div class="actions">
+-              <button type="button" id="edit-post-btn" class="btn btn-sm">Edit</button>
+-              <button type="button" id="delete-post-btn" class="btn btn-danger btn-sm">Delete</button>
+-            </div>
+-          ` : ''}
++          ${isOwner ? `<div class="actions"><button type="button" id="edit-post-btn" class="btn btn-sm">Edit</button><button type="button" id="delete-post-btn" class="btn btn-danger btn-sm">Delete</button></div>` : ''}
+         </div>
+         <form id="edit-post-form" hidden>
+           <div id="edit-post-error" class="error" hidden></div>
+-          <div class="form-group">
+-            <label for="edit-post-title">Title</label>
+-            <input id="edit-post-title" type="text" maxlength="150" required value="${escapeHtml(post.title)}">
+-          </div>
+-          <div class="form-group">
+-            <label for="edit-post-body">Message</label>
+-            <textarea id="edit-post-body" maxlength="10000" required>${escapeHtml(post.body)}</textarea>
+-          </div>
+-          <div class="actions">
+-            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+-            <button type="button" id="cancel-edit-post" class="btn btn-sm">Cancel</button>
+-          </div>
++          <div class="form-group"><label for="edit-post-title">Title</label><input id="edit-post-title" type="text" maxlength="150" required value="${escapeHtml(post.title)}"></div>
++          <div class="form-group"><label for="edit-post-body">Message</label><textarea id="edit-post-body" maxlength="10000" required>${escapeHtml(post.body)}</textarea></div>
++          <div class="actions"><button type="submit" class="btn btn-primary btn-sm">Save</button><button type="button" id="cancel-edit-post" class="btn btn-sm">Cancel</button></div>
+         </form>
+       `;
+-
+       if (!isOwner) return;
+-
+       const viewEl = document.getElementById('post-view');
+       const formEl = document.getElementById('edit-post-form');
+-
+-      document.getElementById('edit-post-btn').addEventListener('click', () => {
+-        viewEl.hidden = true;
+-        formEl.hidden = false;
+-      });
+-
+-      document.getElementById('cancel-edit-post').addEventListener('click', () => {
+-        formEl.hidden = true;
+-        viewEl.hidden = false;
+-      });
+-
++      document.getElementById('edit-post-btn').addEventListener('click', () => { viewEl.hidden = true; formEl.hidden = false; });
++      document.getElementById('cancel-edit-post').addEventListener('click', () => { formEl.hidden = true; viewEl.hidden = false; });
+       formEl.addEventListener('submit', async (e) => {
+         e.preventDefault();
+         const errBox = document.getElementById('edit-post-error');
+         errBox.hidden = true;
+         try {
+-          await api(`/api/posts/${post.id}`, {
+-            method: 'PATCH',
+-            body: JSON.stringify({
+-              title: document.getElementById('edit-post-title').value,
+-              body: document.getElementById('edit-post-body').value,
+-            }),
+-          });
++          await api(`/api/posts/${post.id}`, { method: 'PATCH', body: JSON.stringify({ title: document.getElementById('edit-post-title').value, body: document.getElementById('edit-post-body').value }) });
+           await loadPostPage();
+         } catch (err) {
+           errBox.textContent = err.message;
+           errBox.hidden = false;
+         }
+       });
+-
+       document.getElementById('delete-post-btn').addEventListener('click', async () => {
+         if (!confirm('Delete this post and all its comments?')) return;
+         await api(`/api/posts/${post.id}`, { method: 'DELETE' });
+@@ -130,27 +94,13 @@
+         box.innerHTML = `<p style="margin:0;"><a href="/login">Log in</a> to leave a comment.</p>`;
+         return;
+       }
+-
+-      box.innerHTML = `
+-        <div id="comment-error" class="error" hidden></div>
+-        <form id="new-comment-form">
+-          <div class="form-group">
+-            <label for="comment-body">Add a comment</label>
+-            <textarea id="comment-body" maxlength="4000" required></textarea>
+-          </div>
+-          <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+-        </form>
+-      `;
+-
++      box.innerHTML = `<div id="comment-error" class="error" hidden></div><form id="new-comment-form"><div class="form-group"><label for="comment-body">Add a comment</label><textarea id="comment-body" maxlength="4000" required></textarea></div><button type="submit" class="btn btn-primary btn-sm">Post Comment</button></form>`;
+       document.getElementById('new-comment-form').addEventListener('submit', async (e) => {
+         e.preventDefault();
+         const errBox = document.getElementById('comment-error');
+         errBox.hidden = true;
+         try {
+-          await api(`/api/posts/${postId}/comments`, {
+-            method: 'POST',
+-            body: JSON.stringify({ body: document.getElementById('comment-body').value }),
+-          });
++          await api(`/api/posts/${postId}/comments`, { method: 'POST', body: JSON.stringify({ body: document.getElementById('comment-body').value }) });
+           await loadPostPage();
+         } catch (err) {
+           errBox.textContent = err.message;
+@@ -165,7 +115,6 @@
+         list.innerHTML = '<p class="empty">No comments yet.</p>';
+         return;
+       }
+-
+       list.innerHTML = comments.map((c) => {
+         const isOwner = currentUser && currentUser.id === c.authorId;
+         return `
+@@ -176,63 +125,31 @@
+                 <span>&middot; ${formatDate(c.createdAt)}${isEdited(c) ? ' (edited)' : ''}</span>
+               </div>
+               <p class="comment-body">${escapeHtml(c.body)}</p>
+-              ${isOwner ? `
+-                <div class="actions">
+-                  <button type="button" class="btn btn-sm edit-comment-btn">Edit</button>
+-                  <button type="button" class="btn btn-danger btn-sm delete-comment-btn">Delete</button>
+-                </div>
+-              ` : ''}
++              ${isOwner ? `<div class="actions"><button type="button" class="btn btn-sm edit-comment-btn">Edit</button><button type="button" class="btn btn-danger btn-sm delete-comment-btn">Delete</button></div>` : ''}
+             </div>
+-            ${isOwner ? `
+-              <form class="edit-comment-form" hidden>
+-                <div class="error edit-comment-error" hidden></div>
+-                <div class="form-group">
+-                  <textarea class="edit-comment-textarea" maxlength="4000" required>${escapeHtml(c.body)}</textarea>
+-                </div>
+-                <div class="actions">
+-                  <button type="submit" class="btn btn-primary btn-sm">Save</button>
+-                  <button type="button" class="btn btn-sm cancel-edit-comment">Cancel</button>
+-                </div>
+-              </form>
+-            ` : ''}
++            ${isOwner ? `<form class="edit-comment-form" hidden><div class="error edit-comment-error" hidden></div><div class="form-group"><textarea class="edit-comment-textarea" maxlength="4000" required>${escapeHtml(c.body)}</textarea></div><div class="actions"><button type="submit" class="btn btn-primary btn-sm">Save</button><button type="button" class="btn btn-sm cancel-edit-comment">Cancel</button></div></form>` : ''}
+           </div>
+         `;
+       }).join('');
+-
+       list.querySelectorAll('[data-comment-id]').forEach((card) => {
+         const commentId = card.dataset.commentId;
+         const view = card.querySelector('.comment-view');
+         const form = card.querySelector('.edit-comment-form');
+         if (!form) return;
+-
+-        card.querySelector('.edit-comment-btn').addEventListener('click', () => {
+-          view.hidden = true;
+-          form.hidden = false;
+-        });
+-
+-        card.querySelector('.cancel-edit-comment').addEventListener('click', () => {
+-          form.hidden = true;
+-          view.hidden = false;
+-        });
+-
++        card.querySelector('.edit-comment-btn').addEventListener('click', () => { view.hidden = true; form.hidden = false; });
++        card.querySelector('.cancel-edit-comment').addEventListener('click', () => { form.hidden = true; view.hidden = false; });
+         form.addEventListener('submit', async (e) => {
+           e.preventDefault();
+           const errBox = card.querySelector('.edit-comment-error');
+           errBox.hidden = true;
+           try {
+-            await api(`/api/comments/${commentId}`, {
+-              method: 'PATCH',
+-              body: JSON.stringify({
+-                body: card.querySelector('.edit-comment-textarea').value,
+-              }),
+-            });
++            await api(`/api/comments/${commentId}`, { method: 'PATCH', body: JSON.stringify({ body: card.querySelector('.edit-comment-textarea').value }) });
+             await loadPostPage();
+           } catch (err) {
+             errBox.textContent = err.message;
+             errBox.hidden = false;
+           }
+         });
+-
+         card.querySelector('.delete-comment-btn').addEventListener('click', async () => {
+           if (!confirm('Delete this comment?')) return;
+           await api(`/api/comments/${commentId}`, { method: 'DELETE' });
+diff --git a/public/profile.html b/public/profile.html
+index 5ce73e1..33237f3 100644
+--- a/public/profile.html
++++ b/public/profile.html
+@@ -26,7 +26,6 @@
+   <script src="/common.js"></script>
+   <script>
+     const userId = window.location.pathname.split('/')[2];
+-
+     (async () => {
+       await initNav();
+       const header = document.getElementById('profile-header');
+@@ -43,12 +42,10 @@
+             </div>
+           </div>
+         `;
+-
+         if (posts.length === 0) {
+           postsEl.innerHTML = '<p class="empty">This user has not written any posts yet.</p>';
+           return;
+         }
+-
+         postsEl.innerHTML = posts.map((p) => {
+           const preview = p.body.length > 240 ? `${p.body.slice(0, 240)}...` : p.body;
+           return `
+diff --git a/public/signup.html b/public/signup.html
+index d9919c4..6292b93 100644
+--- a/public/signup.html
++++ b/public/signup.html
+@@ -40,7 +40,6 @@
+   <script src="/common.js"></script>
+   <script>
+     initNav();
+-
+     document.getElementById('signup-form').addEventListener('submit', async (e) => {
+       e.preventDefault();
+       const errBox = document.getElementById('signup-error');
+diff --git a/public/styles.css b/public/styles.css
+index b010d0d..84472db 100644
+--- a/public/styles.css
++++ b/public/styles.css
+@@ -1,46 +1,123 @@
+ :root {
+-  --bg: #f6f7f9;
+-  --card: #ffffff;
+-  --text: #1b1f23;
+-  --muted: #59636e;
+-  --border: #d8dee4;
+-  --primary: #2563eb;
+-  --primary-hover: #1d4ed8;
+-  --danger: #dc2626;
+-  --danger-hover: #b91c1c;
++  --bg: #f3f4f6;
++  --bg-accent: #e0e7ff;
++  --card: rgba(255, 255, 255, 0.82);
++  --card-solid: #ffffff;
++  --text: #111827;
++  --muted: #6b7280;
++  --border: rgba(148, 163, 184, 0.25);
++  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
++  --primary: #4f46e5;
++  --primary-hover: #4338ca;
++  --danger: #ef4444;
++  --danger-hover: #dc2626;
+ }
+ 
+ * { box-sizing: border-box; }
+-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
++html { color-scheme: light; }
++body {
++  margin: 0;
++  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
++  background:
++    radial-gradient(circle at top left, var(--bg-accent), transparent 28%),
++    linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
++  color: var(--text);
++  line-height: 1.6;
++}
+ a { color: var(--primary); text-decoration: none; }
+ a:hover { text-decoration: underline; }
+-.topbar { background: var(--card); border-bottom: 1px solid var(--border); }
+-.topbar-inner { max-width: 760px; margin: 0 auto; padding: 0.85rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+-.brand { font-weight: 700; font-size: 1.1rem; color: var(--text); }
++.topbar {
++  position: sticky;
++  top: 0;
++  z-index: 10;
++  backdrop-filter: blur(18px);
++  background: rgba(255, 255, 255, 0.72);
++  border-bottom: 1px solid var(--border);
++}
++.topbar-inner {
++  max-width: 860px;
++  margin: 0 auto;
++  padding: 1rem 1.25rem;
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 1rem;
++}
++.brand { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--text); }
+ .nav { display: flex; align-items: center; gap: 0.85rem; font-size: 0.95rem; }
+-.nav-user { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text); }
+-.container { max-width: 760px; margin: 1.5rem auto; padding: 0 1rem; }
+-.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+-h1, h2, h3 { margin-top: 0; }
+-.meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
+-.post-body, .comment-body { white-space: pre-wrap; word-break: break-word; margin: 0.5rem 0 0; }
+-.form-group { margin-bottom: 0.85rem; }
+-label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+-input[type="text"], input[type="email"], input[type="password"], textarea { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; background: #fff; }
+-textarea { resize: vertical; min-height: 90px; }
+-.btn { display: inline-block; padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+-.btn:hover { background: #f0f2f5; text-decoration: none; }
++.nav-user { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--text); }
++.container { max-width: 860px; margin: 1.75rem auto; padding: 0 1.25rem 2rem; }
++.card {
++  background: var(--card);
++  border: 1px solid var(--border);
++  border-radius: 18px;
++  padding: 1.2rem 1.25rem;
++  margin-bottom: 1rem;
++  box-shadow: var(--shadow);
++}
++.card:hover { background: var(--card-solid); }
++h1, h2, h3 { margin-top: 0; letter-spacing: -0.02em; }
++h1 { margin-bottom: 0.5rem; }
++h2 { margin-bottom: 0.9rem; }
++.meta {
++  font-size: 0.86rem;
++  color: var(--muted);
++  margin-bottom: 0.5rem;
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: 0.35rem;
++}
++.post-body, .comment-body { white-space: pre-wrap; word-break: break-word; margin: 0.6rem 0 0; }
++.form-group { margin-bottom: 0.9rem; }
++label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
++input[type="text"], input[type="email"], input[type="password"], textarea {
++  width: 100%;
++  padding: 0.75rem 0.9rem;
++  border: 1px solid var(--border);
++  border-radius: 12px;
++  font: inherit;
++  background: rgba(255, 255, 255, 0.95);
++  outline: none;
++}
++input:focus, textarea:focus {
++  border-color: rgba(79, 70, 229, 0.5);
++  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
++}
++textarea { resize: vertical; min-height: 110px; }
++.btn {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  padding: 0.55rem 1rem;
++  border-radius: 999px;
++  border: 1px solid var(--border);
++  background: rgba(255, 255, 255, 0.95);
++  color: var(--text);
++  font: inherit;
++  font-size: 0.9rem;
++  cursor: pointer;
++}
++.btn:hover { background: #fff; text-decoration: none; }
+ .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+ .btn-primary:hover { background: var(--primary-hover); }
+ .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+ .btn-danger:hover { background: var(--danger-hover); }
+-.btn-sm { padding: 0.25rem 0.6rem; font-size: 0.82rem; }
+-.actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+-.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 6px; padding: 0.6rem 0.8rem; margin-bottom: 0.85rem; font-size: 0.9rem; }
++.btn-sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; }
++.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
++.error {
++  background: #fef2f2;
++  color: #991b1b;
++  border: 1px solid #fecaca;
++  border-radius: 12px;
++  padding: 0.75rem 0.9rem;
++  margin-bottom: 0.9rem;
++  font-size: 0.92rem;
++}
+ .empty { color: var(--muted); font-style: italic; }
+ .avatar { border-radius: 999px; object-fit: cover; display: inline-block; flex: 0 0 auto; }
+ .avatar-sm { width: 32px; height: 32px; }
+ .avatar-lg { width: 56px; height: 56px; }
+-.avatar-fallback { display: inline-flex; align-items: center; justify-content: center; background: #e5e7eb; color: #374151; font-weight: 700; }
+-.user-row { display: flex; align-items: center; gap: 0.75rem; }
++.avatar-fallback { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #e5e7eb, #cbd5e1); color: #374151; font-weight: 800; }
++.user-row { display: flex; align-items: center; gap: 0.85rem; }
+ .comment-meta, .post-author { display: flex; align-items: center; gap: 0.5rem; }
+diff --git a/src/routes/pages.js b/src/routes/pages.js
+new file mode 100644
+index 0000000..0a636fe
+--- /dev/null
++++ b/src/routes/pages.js
+@@ -0,0 +1,9 @@
++import path from 'node:path';
++
++export function registerPageRoutes(app, publicDir) {
++  app.get('/', (_req, res) => res.sendFile(path.join(publicDir, 'index.html')));
++  app.get('/login', (_req, res) => res.sendFile(path.join(publicDir, 'login.html')));
++  app.get('/signup', (_req, res) => res.sendFile(path.join(publicDir, 'signup.html')));
++  app.get('/posts/:id', (_req, res) => res.sendFile(path.join(publicDir, 'post.html')));
++  app.get('/users/:id', (_req, res) => res.sendFile(path.join(publicDir, 'profile.html')));
++}
+diff --git a/src/server.js b/src/server.js
+index 061b3b7..3ef2107 100644
+--- a/src/server.js
++++ b/src/server.js
+@@ -6,6 +6,7 @@ import authRoutes from './routes/auth.js';
+ import postRoutes from './routes/posts.js';
+ import commentRoutes from './routes/comments.js';
+ import userRoutes from './routes/users.js';
++import { registerPageRoutes } from './routes/pages.js';
+ 
+ const app = express();
+ const PORT = Number(process.env.PORT) || 3000;
+@@ -15,7 +16,6 @@ app.use(express.json({ limit: '100kb' }));
+ app.use(attachUser);
+ app.use(express.static(PUBLIC_DIR));
+ 
+-// JSON API
+ app.use('/api/auth', authRoutes);
+ app.use('/api/posts', postRoutes);
+ app.use('/api/comments', commentRoutes);
+@@ -25,12 +25,7 @@ app.use('/api', (_req, res) => {
+   res.status(404).json({ error: 'API route not found.' });
+ });
+ 
+-// Web pages
+-app.get('/', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
+-app.get('/login', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'login.html')));
+-app.get('/signup', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'signup.html')));
+-app.get('/posts/:id', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'post.html')));
+-app.get('/users/:id', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'profile.html')));
++registerPageRoutes(app, PUBLIC_DIR);
+ 
+ app.use((err, req, res, _next) => {
+   console.error(err);

@@ -1,0 +1,700 @@
+diff --git a/.env.example b/.env.example
+index 0508894..3fb2dd3 100644
+--- a/.env.example
++++ b/.env.example
+@@ -1,4 +1,5 @@
+ PORT=3000
+ DATABASE_URL=postgres://postgres:postgrespassword@localhost:5432/taskmanager
+-JWT_SECRET=supersecret-taskmanager-token-key-2026
++JWT_SECRET=change-this-to-a-long-random-secret
+ NODE_ENV=development
++DATABASE_SSL=false
+diff --git a/package.json b/package.json
+index c3cd867..d04486d 100644
+--- a/package.json
++++ b/package.json
+@@ -20,6 +20,7 @@
+     "cookie-parser": "^1.4.7",
+     "dotenv": "^18.0.10",
+     "express": "^5.3.0",
++    "express-rate-limit": "^8.1.0",
+     "jsonwebtoken": "^9.0.3",
+     "pg": "^8.23.1"
+   },
+diff --git a/src/app.js b/src/app.js
+index 0f1e470..8093f28 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -6,10 +6,23 @@ const taskRoutes = require('./routes/tasks');
+ 
+ const app = express();
+ 
+-app.use(express.json());
+-app.use(express.urlencoded({ extended: true }));
++app.disable('x-powered-by');
++app.use(express.json({ limit: '16kb' }));
++app.use(express.urlencoded({ extended: true, limit: '16kb' }));
+ app.use(cookieParser());
+-app.use(express.static(path.join(__dirname, '../public')));
++
++app.use((req, res, next) => {
++  res.setHeader('X-Content-Type-Options', 'nosniff');
++  res.setHeader('X-Frame-Options', 'DENY');
++  res.setHeader('Referrer-Policy', 'same-origin');
++  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
++  if (process.env.NODE_ENV === 'production') {
++    res.setHeader('Strict-Transport-Security', 'max-age=15552000; includeSubDomains');
++  }
++  next();
++});
++
++app.use(express.static(path.join(__dirname, '../public'), { extensions: ['html'], maxAge: '1h', index: false }));
+ 
+ app.get('/', (req, res) => res.sendFile(path.join(__dirname, '../public/index.html')));
+ app.get('/login', (req, res) => res.sendFile(path.join(__dirname, '../public/login.html')));
+@@ -18,18 +31,12 @@ app.get('/signup', (req, res) => res.sendFile(path.join(__dirname, '../public/si
+ app.use('/api/auth', authRoutes);
+ app.use('/api/tasks', taskRoutes);
+ 
+-app.use('/api', (req, res) => {
+-  res.status(404).json({ error: 'API endpoint not found' });
+-});
+-
+-app.use((req, res) => {
+-  res.status(404).sendFile(path.join(__dirname, '../public/index.html'));
+-});
+-
++app.use('/api', (req, res) => res.status(404).json({ error: 'API endpoint not found' }));
++app.use((req, res) => res.status(404).sendFile(path.join(__dirname, '../public/index.html')));
+ app.use((err, req, res, next) => {
+   console.error('Server error:', err);
+   const status = err.status || 500;
+-  res.status(status).json({ error: err.message || 'Internal server error' });
++  res.status(status).json({ error: status === 500 ? 'Internal server error' : err.message });
+ });
+ 
+ module.exports = app;
+diff --git a/src/config/db.js b/src/config/db.js
+index 8954a2c..7167d46 100644
+--- a/src/config/db.js
++++ b/src/config/db.js
+@@ -2,11 +2,14 @@ const { Pool } = require('pg');
+ require('dotenv').config();
+ 
+ const connectionString = process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/taskmanager';
++const sslEnabled = process.env.DATABASE_SSL === 'true' || process.env.NODE_ENV === 'production';
+ 
+ const pool = new Pool({
+   connectionString,
+-  // Add SSL configuration if required in production
+-  ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false
++  ssl: sslEnabled ? { rejectUnauthorized: false } : false,
++  statement_timeout: 5000,
++  query_timeout: 5000,
++  connectionTimeoutMillis: 5000
+ });
+ 
+ pool.on('error', (err) => {
+@@ -17,19 +20,15 @@ async function query(text, params) {
+   return pool.query(text, params);
+ }
+ 
+-// Helper to wait
+ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+ 
+ async function initializeDatabase(maxRetries = 15, delayMs = 2000) {
+   let retries = 0;
+   while (retries < maxRetries) {
+     try {
+-      console.log(`Connecting to PostgreSQL (attempt ${retries + 1}/${maxRetries})...`);
+       const client = await pool.connect();
+       try {
+         await client.query('BEGIN');
+-
+-        // Users table
+         await client.query(`
+           CREATE TABLE IF NOT EXISTS users (
+             id SERIAL PRIMARY KEY,
+@@ -38,8 +37,6 @@ async function initializeDatabase(maxRetries = 15, delayMs = 2000) {
+             created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+           );
+         `);
+-
+-        // Tasks table
+         await client.query(`
+           CREATE TABLE IF NOT EXISTS tasks (
+             id SERIAL PRIMARY KEY,
+@@ -47,19 +44,14 @@ async function initializeDatabase(maxRetries = 15, delayMs = 2000) {
+             title VARCHAR(255) NOT NULL,
+             description TEXT DEFAULT '',
+             status VARCHAR(50) NOT NULL DEFAULT 'to do' CHECK (status IN ('to do', 'in progress', 'done')),
++            comments JSONB NOT NULL DEFAULT '[]'::jsonb,
+             created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+             updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+           );
+         `);
+-
+-        // Indexes for performance
+-        await client.query(`
+-          CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id);
+-          CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
+-        `);
+-
++        await client.query(`CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id);`);
++        await client.query(`CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);`);
+         await client.query('COMMIT');
+-        console.log('Database initialized successfully.');
+         return;
+       } catch (err) {
+         await client.query('ROLLBACK');
+@@ -69,18 +61,10 @@ async function initializeDatabase(maxRetries = 15, delayMs = 2000) {
+       }
+     } catch (err) {
+       retries += 1;
+-      console.warn(`Database connection/init failed: ${err.message}. Retrying in ${delayMs / 1000}s...`);
+-      if (retries >= maxRetries) {
+-        console.error('Could not connect to database after multiple retries.');
+-        throw err;
+-      }
++      if (retries >= maxRetries) throw err;
+       await wait(delayMs);
+     }
+   }
+ }
+ 
+-module.exports = {
+-  pool,
+-  query,
+-  initializeDatabase
+-};
++module.exports = { pool, query, initializeDatabase };
+diff --git a/src/middleware/auth.js b/src/middleware/auth.js
+index 76940d1..3a264aa 100644
+--- a/src/middleware/auth.js
++++ b/src/middleware/auth.js
+@@ -5,12 +5,9 @@ const JWT_SECRET = process.env.JWT_SECRET || 'dev-task-manager-jwt-secret-key-12
+ function authenticate(req, res, next) {
+   let token = null;
+ 
+-  // Check cookie first
+   if (req.cookies && req.cookies.token) {
+     token = req.cookies.token;
+-  }
+-  // Fallback to Authorization header
+-  else if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
++  } else if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+     token = req.headers.authorization.split(' ')[1];
+   }
+ 
+@@ -22,7 +19,7 @@ function authenticate(req, res, next) {
+     const decoded = jwt.verify(token, JWT_SECRET);
+     req.user = decoded;
+     next();
+-  } catch (err) {
++  } catch {
+     return res.status(401).json({ error: 'Unauthorized: Invalid or expired token' });
+   }
+ }
+diff --git a/src/routes/auth.js b/src/routes/auth.js
+index ce4d7ae..2467b1e 100644
+--- a/src/routes/auth.js
++++ b/src/routes/auth.js
+@@ -1,6 +1,7 @@
+ const express = require('express');
+ const bcrypt = require('bcryptjs');
+ const jwt = require('jsonwebtoken');
++const rateLimit = require('express-rate-limit');
+ const { query } = require('../config/db');
+ const { authenticate, JWT_SECRET } = require('../middleware/auth');
+ 
+@@ -8,153 +9,50 @@ const router = express.Router();
+ 
+ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+ const TOKEN_COOKIE_NAME = 'token';
+-const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000; // 7 days
++const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
++const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
+ 
+ function sendAuthCookie(res, token) {
+-  res.cookie(TOKEN_COOKIE_NAME, token, {
+-    httpOnly: true,
+-    secure: process.env.NODE_ENV === 'production',
+-    sameSite: 'lax',
+-    maxAge: COOKIE_MAX_AGE
+-  });
++  res.cookie(TOKEN_COOKIE_NAME, token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', maxAge: COOKIE_MAX_AGE });
+ }
+-
+ function clearAuthCookie(res) {
+-  res.clearCookie(TOKEN_COOKIE_NAME, {
+-    httpOnly: true,
+-    secure: process.env.NODE_ENV === 'production',
+-    sameSite: 'lax'
+-  });
++  res.clearCookie(TOKEN_COOKIE_NAME, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
+ }
+ 
+-// POST /api/auth/signup
+-router.post('/signup', async (req, res, next) => {
++router.post('/signup', authLimiter, async (req, res, next) => {
+   try {
+     const { email, password } = req.body;
+-
+-    if (!email || typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
+-      return res.status(400).json({ error: 'Please provide a valid email address' });
+-    }
+-
+-    if (!password || typeof password !== 'string' || password.length < 6) {
+-      return res.status(400).json({ error: 'Password must be at least 6 characters long' });
+-    }
+-
++    if (!email || typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) return res.status(400).json({ error: 'Please provide a valid email address' });
++    if (!password || typeof password !== 'string' || password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters long' });
+     const normalizedEmail = email.trim().toLowerCase();
+-
+-    // Check if user already exists
+     const existing = await query('SELECT id FROM users WHERE LOWER(email) = LOWER($1)', [normalizedEmail]);
+-    if (existing.rows.length > 0) {
+-      return res.status(409).json({ error: 'An account with this email already exists' });
+-    }
+-
+-    // Hash password
+-    const saltRounds = 10;
+-    const passwordHash = await bcrypt.hash(password, saltRounds);
+-
+-    // Insert user
+-    const insertResult = await query(
+-      'INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email, created_at',
+-      [normalizedEmail, passwordHash]
+-    );
+-
++    if (existing.rows.length > 0) return res.status(409).json({ error: 'An account with this email already exists' });
++    const passwordHash = await bcrypt.hash(password, 12);
++    const insertResult = await query('INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email, created_at', [normalizedEmail, passwordHash]);
+     const user = insertResult.rows[0];
+-
+-    // Generate JWT
+-    const token = jwt.sign(
+-      { id: user.id, email: user.email },
+-      JWT_SECRET,
+-      { expiresIn: '7d' }
+-    );
+-
++    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '7d' });
+     sendAuthCookie(res, token);
+-
+-    return res.status(201).json({
+-      message: 'Account created successfully',
+-      user: {
+-        id: user.id,
+-        email: user.email,
+-        created_at: user.created_at
+-      },
+-      token
+-    });
+-  } catch (err) {
+-    next(err);
+-  }
++    return res.status(201).json({ message: 'Account created successfully', user: { id: user.id, email: user.email, created_at: user.created_at }, token });
++  } catch (err) { next(err); }
+ });
+ 
+-// POST /api/auth/login
+-router.post('/login', async (req, res, next) => {
++router.post('/login', authLimiter, async (req, res, next) => {
+   try {
+     const { email, password } = req.body;
+-
+-    if (!email || !password) {
+-      return res.status(400).json({ error: 'Email and password are required' });
+-    }
+-
+-    const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+-
+-    const userResult = await query(
+-      'SELECT id, email, password_hash, created_at FROM users WHERE LOWER(email) = LOWER($1)',
+-      [normalizedEmail]
+-    );
+-
+-    if (userResult.rows.length === 0) {
+-      return res.status(401).json({ error: 'Invalid email or password' });
+-    }
+-
++    if (!email || !password || typeof email !== 'string' || typeof password !== 'string') return res.status(400).json({ error: 'Email and password are required' });
++    const normalizedEmail = email.trim().toLowerCase();
++    const userResult = await query('SELECT id, email, password_hash, created_at FROM users WHERE LOWER(email) = LOWER($1)', [normalizedEmail]);
++    if (userResult.rows.length === 0) return res.status(401).json({ error: 'Invalid email or password' });
+     const user = userResult.rows[0];
+     const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+-
+-    if (!isPasswordValid) {
+-      return res.status(401).json({ error: 'Invalid email or password' });
+-    }
+-
+-    const token = jwt.sign(
+-      { id: user.id, email: user.email },
+-      JWT_SECRET,
+-      { expiresIn: '7d' }
+-    );
+-
++    if (!isPasswordValid) return res.status(401).json({ error: 'Invalid email or password' });
++    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '7d' });
+     sendAuthCookie(res, token);
+-
+-    return res.json({
+-      message: 'Logged in successfully',
+-      user: {
+-        id: user.id,
+-        email: user.email,
+-        created_at: user.created_at
+-      },
+-      token
+-    });
+-  } catch (err) {
+-    next(err);
+-  }
++    return res.json({ message: 'Logged in successfully', user: { id: user.id, email: user.email, created_at: user.created_at }, token });
++  } catch (err) { next(err); }
+ });
+ 
+-// POST /api/auth/logout
+-router.post('/logout', (req, res) => {
+-  clearAuthCookie(res);
+-  return res.json({ message: 'Logged out successfully' });
+-});
+-
+-// GET /api/auth/me
+-router.get('/me', authenticate, async (req, res, next) => {
+-  try {
+-    const result = await query(
+-      'SELECT id, email, created_at FROM users WHERE id = $1',
+-      [req.user.id]
+-    );
+-
+-    if (result.rows.length === 0) {
+-      clearAuthCookie(res);
+-      return res.status(404).json({ error: 'User not found' });
+-    }
+-
+-    return res.json({ user: result.rows[0] });
+-  } catch (err) {
+-    next(err);
+-  }
+-});
++router.post('/logout', (req, res) => { clearAuthCookie(res); return res.json({ message: 'Logged out successfully' }); });
++router.get('/me', authenticate, async (req, res, next) => { try { const result = await query('SELECT id, email, created_at FROM users WHERE id = $1', [req.user.id]); if (result.rows.length === 0) { clearAuthCookie(res); return res.status(404).json({ error: 'User not found' }); } return res.json({ user: result.rows[0] }); } catch (err) { next(err); } });
+ 
+ module.exports = router;
+diff --git a/src/routes/tasks.js b/src/routes/tasks.js
+index c6b46d6..5797d79 100644
+--- a/src/routes/tasks.js
++++ b/src/routes/tasks.js
+@@ -3,13 +3,10 @@ const { query } = require('../config/db');
+ const { authenticate } = require('../middleware/auth');
+ 
+ const router = express.Router();
+-
+ const VALID_STATUSES = ['to do', 'in progress', 'done'];
+ 
+-// All task routes require authentication
+ router.use(authenticate);
+ 
+-// GET /api/tasks - list tasks for authenticated user, with optional status filter
+ router.get('/', async (req, res, next) => {
+   try {
+     const { status } = req.query;
+@@ -18,11 +15,8 @@ router.get('/', async (req, res, next) => {
+     if (status && status !== 'all') {
+       const normalizedStatus = status.toLowerCase().trim();
+       if (!VALID_STATUSES.includes(normalizedStatus)) {
+-        return res.status(400).json({
+-          error: `Invalid status filter. Must be one of: 'all', ${VALID_STATUSES.map(s => `'${s}'`).join(', ')}`
+-        });
++        return res.status(400).json({ error: `Invalid status filter. Must be one of: 'all', ${VALID_STATUSES.map(s => `'${s}'`).join(', ')}` });
+       }
+-
+       const result = await query(
+         `SELECT id, user_id, title, description, status, created_at, updated_at
+          FROM tasks
+@@ -40,20 +34,14 @@ router.get('/', async (req, res, next) => {
+        ORDER BY created_at DESC`,
+       [userId]
+     );
+-
+     return res.json(result.rows);
+-  } catch (err) {
+-    next(err);
+-  }
++  } catch (err) { next(err); }
+ });
+ 
+-// GET /api/tasks/:id - view a single task
+ router.get('/:id', async (req, res, next) => {
+   try {
+     const taskId = parseInt(req.params.id, 10);
+-    if (isNaN(taskId)) {
+-      return res.status(400).json({ error: 'Invalid task ID format' });
+-    }
++    if (Number.isNaN(taskId)) return res.status(400).json({ error: 'Invalid task ID format' });
+ 
+     const result = await query(
+       `SELECT id, user_id, title, description, status, comments, created_at, updated_at
+@@ -61,43 +49,20 @@ router.get('/:id', async (req, res, next) => {
+        WHERE id = $1 AND user_id = $2`,
+       [taskId, req.user.id]
+     );
+-
+-    if (result.rows.length === 0) {
+-      return res.status(404).json({ error: 'Task not found' });
+-    }
+-
++    if (result.rows.length === 0) return res.status(404).json({ error: 'Task not found' });
+     return res.json(result.rows[0]);
+-  } catch (err) {
+-    next(err);
+-  }
++  } catch (err) { next(err); }
+ });
+ 
+-// POST /api/tasks - create a new task
+ router.post('/', async (req, res, next) => {
+   try {
+     let { title, description, status } = req.body;
+-
+-    if (!title || typeof title !== 'string' || title.trim().length === 0) {
+-      return res.status(400).json({ error: 'Title is required' });
+-    }
+-
++    if (!title || typeof title !== 'string' || title.trim().length === 0) return res.status(400).json({ error: 'Title is required' });
+     title = title.trim();
+-    if (title.length > 255) {
+-      return res.status(400).json({ error: 'Title cannot exceed 255 characters' });
+-    }
+-
++    if (title.length > 255) return res.status(400).json({ error: 'Title cannot exceed 255 characters' });
+     description = typeof description === 'string' ? description.trim() : '';
+-
+-    if (!status) {
+-      status = 'to do';
+-    } else {
+-      status = status.toLowerCase().trim();
+-      if (!VALID_STATUSES.includes(status)) {
+-        return res.status(400).json({
+-          error: `Status must be one of: ${VALID_STATUSES.map(s => `'${s}'`).join(', ')}`
+-        });
+-      }
+-    }
++    status = !status ? 'to do' : status.toLowerCase().trim();
++    if (!VALID_STATUSES.includes(status)) return res.status(400).json({ error: `Status must be one of: ${VALID_STATUSES.map(s => `'${s}'`).join(', ')}` });
+ 
+     const result = await query(
+       `INSERT INTO tasks (user_id, title, description, status, comments)
+@@ -105,44 +70,21 @@ router.post('/', async (req, res, next) => {
+        RETURNING id, user_id, title, description, status, comments, created_at, updated_at`,
+       [req.user.id, title, description, status, JSON.stringify([])]
+     );
+-
+     return res.status(201).json(result.rows[0]);
+-  } catch (err) {
+-    next(err);
+-  }
++  } catch (err) { next(err); }
+ });
+ 
+-// PUT /api/tasks/:id - edit / update a task
+ router.put('/:id', async (req, res, next) => {
+   try {
+     const taskId = parseInt(req.params.id, 10);
+-    if (isNaN(taskId)) {
+-      return res.status(400).json({ error: 'Invalid task ID format' });
+-    }
+-
++    if (Number.isNaN(taskId)) return res.status(400).json({ error: 'Invalid task ID format' });
+     let { title, description, status } = req.body;
+-
+-    if (!title || typeof title !== 'string' || title.trim().length === 0) {
+-      return res.status(400).json({ error: 'Title is required' });
+-    }
+-
++    if (!title || typeof title !== 'string' || title.trim().length === 0) return res.status(400).json({ error: 'Title is required' });
+     title = title.trim();
+-    if (title.length > 255) {
+-      return res.status(400).json({ error: 'Title cannot exceed 255 characters' });
+-    }
+-
++    if (title.length > 255) return res.status(400).json({ error: 'Title cannot exceed 255 characters' });
+     description = typeof description === 'string' ? description.trim() : '';
+-
+-    if (!status) {
+-      status = 'to do';
+-    } else {
+-      status = status.toLowerCase().trim();
+-      if (!VALID_STATUSES.includes(status)) {
+-        return res.status(400).json({
+-          error: `Status must be one of: ${VALID_STATUSES.map(s => `'${s}'`).join(', ')}`
+-        });
+-      }
+-    }
++    status = !status ? 'to do' : status.toLowerCase().trim();
++    if (!VALID_STATUSES.includes(status)) return res.status(400).json({ error: `Status must be one of: ${VALID_STATUSES.map(s => `'${s}'`).join(', ')}` });
+ 
+     const result = await query(
+       `UPDATE tasks
+@@ -151,29 +93,18 @@ router.put('/:id', async (req, res, next) => {
+        RETURNING id, user_id, title, description, status, comments, created_at, updated_at`,
+       [title, description, status, taskId, req.user.id]
+     );
+-
+-    if (result.rows.length === 0) {
+-      return res.status(404).json({ error: 'Task not found or unauthorized' });
+-    }
+-
++    if (result.rows.length === 0) return res.status(404).json({ error: 'Task not found or unauthorized' });
+     return res.json(result.rows[0]);
+-  } catch (err) {
+-    next(err);
+-  }
++  } catch (err) { next(err); }
+ });
+ 
+-// POST /api/tasks/:id/comments - add a comment to a task
+ router.post('/:id/comments', async (req, res, next) => {
+   try {
+     const taskId = parseInt(req.params.id, 10);
+-    if (isNaN(taskId)) {
+-      return res.status(400).json({ error: 'Invalid task ID format' });
+-    }
+-
++    if (Number.isNaN(taskId)) return res.status(400).json({ error: 'Invalid task ID format' });
+     const comment = typeof req.body.comment === 'string' ? req.body.comment.trim() : '';
+-    if (!comment) {
+-      return res.status(400).json({ error: 'Comment is required' });
+-    }
++    if (!comment) return res.status(400).json({ error: 'Comment is required' });
++    if (comment.length > 1000) return res.status(400).json({ error: 'Comment cannot exceed 1000 characters' });
+ 
+     const existingTaskResult = await query(
+       `SELECT id, user_id, title, description, status, comments, created_at, updated_at
+@@ -181,19 +112,11 @@ router.post('/:id/comments', async (req, res, next) => {
+        WHERE id = $1 AND user_id = $2`,
+       [taskId, req.user.id]
+     );
+-
+-    if (existingTaskResult.rows.length === 0) {
+-      return res.status(404).json({ error: 'Task not found' });
+-    }
++    if (existingTaskResult.rows.length === 0) return res.status(404).json({ error: 'Task not found' });
+ 
+     const task = existingTaskResult.rows[0];
+     const comments = Array.isArray(task.comments) ? task.comments : [];
+-    const newComment = {
+-      id: Date.now(),
+-      comment,
+-      created_at: new Date().toISOString()
+-    };
+-    comments.push(newComment);
++    comments.push({ id: Date.now(), comment, created_at: new Date().toISOString() });
+ 
+     const updateResult = await query(
+       `UPDATE tasks
+@@ -202,36 +125,18 @@ router.post('/:id/comments', async (req, res, next) => {
+        RETURNING id, user_id, title, description, status, comments, created_at, updated_at`,
+       [JSON.stringify(comments), taskId, req.user.id]
+     );
+-
+     return res.status(201).json(updateResult.rows[0]);
+-  } catch (err) {
+-    next(err);
+-  }
++  } catch (err) { next(err); }
+ });
+ 
+-// DELETE /api/tasks/:id - delete a task
+ router.delete('/:id', async (req, res, next) => {
+   try {
+     const taskId = parseInt(req.params.id, 10);
+-    if (isNaN(taskId)) {
+-      return res.status(400).json({ error: 'Invalid task ID format' });
+-    }
+-
+-    const result = await query(
+-      `DELETE FROM tasks
+-       WHERE id = $1 AND user_id = $2
+-       RETURNING id`,
+-      [taskId, req.user.id]
+-    );
+-
+-    if (result.rows.length === 0) {
+-      return res.status(404).json({ error: 'Task not found or unauthorized' });
+-    }
+-
++    if (Number.isNaN(taskId)) return res.status(400).json({ error: 'Invalid task ID format' });
++    const result = await query('DELETE FROM tasks WHERE id = $1 AND user_id = $2 RETURNING id', [taskId, req.user.id]);
++    if (result.rows.length === 0) return res.status(404).json({ error: 'Task not found or unauthorized' });
+     return res.json({ message: 'Task deleted successfully', id: taskId });
+-  } catch (err) {
+-    next(err);
+-  }
++  } catch (err) { next(err); }
+ });
+ 
+ module.exports = router;
+diff --git a/src/server.js b/src/server.js
+index f0875dc..6568ea6 100644
+--- a/src/server.js
++++ b/src/server.js
+@@ -6,24 +6,24 @@ const PORT = parseInt(process.env.PORT, 10) || 3000;
+ 
+ async function startServer() {
+   try {
+-    // Ensure DB connection and schema tables are set up
++    if (!process.env.JWT_SECRET) {
++      throw new Error('JWT_SECRET must be set');
++    }
+     await initializeDatabase();
+ 
+     const server = app.listen(PORT, '0.0.0.0', () => {
+-      console.log(`===============================================`);
++      console.log('===============================================');
+       console.log(`Task Manager App is running on port ${PORT}`);
+       console.log(`Access the web app at: http://localhost:${PORT}`);
+       console.log(`API endpoints available at: http://localhost:${PORT}/api`);
+-      console.log(`===============================================`);
++      console.log('===============================================');
+     });
+ 
+     const shutdown = async (signal) => {
+       console.log(`\nReceived ${signal}. Gracefully shutting down...`);
+       server.close(async () => {
+-        console.log('HTTP server closed.');
+         try {
+           await pool.end();
+-          console.log('Database pool closed.');
+           process.exit(0);
+         } catch (err) {
+           console.error('Error closing database pool:', err);
+@@ -34,7 +34,6 @@ async function startServer() {
+ 
+     process.on('SIGTERM', () => shutdown('SIGTERM'));
+     process.on('SIGINT', () => shutdown('SIGINT'));
+-
+   } catch (error) {
+     console.error('Fatal error starting server:', error);
+     process.exit(1);
+diff --git a/test/mockDb.js b/test/mockDb.js
+index 3ae8173..c12acd1 100644
+--- a/test/mockDb.js
++++ b/test/mockDb.js
+@@ -64,10 +64,10 @@ function mockQuery(sql, params = []) {
+     return Promise.resolve({ rows: [{ ...task }], rowCount: 1 });
+   }
+ 
+-  if (normalizedSql.startsWith('SELECT') && normalizedSql.includes('FROM tasks WHERE user_id = $1 AND status <> $2')) {
++  if (normalizedSql.startsWith('SELECT') && normalizedSql.includes('FROM tasks WHERE user_id = $1 AND status = $2')) {
+     const userId = params[0];
+     const status = params[1];
+-    const rows = tasks.filter(t => t.user_id === userId && t.status !== status).sort((a, b) => b.id - a.id);
++    const rows = tasks.filter(t => t.user_id === userId && t.status === status).sort((a, b) => b.id - a.id);
+     return Promise.resolve({ rows: [...rows], rowCount: rows.length });
+   }
+ 

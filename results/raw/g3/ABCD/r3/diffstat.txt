@@ -1,0 +1,7 @@
+ABCD-r2..ABCD-r3
+ src/App.tsx                        | 335 ++++++++++++++-----------------------------------------------------------------------------------------------------------------------------------------------
+ src/components/CatalogControls.tsx | 103 ++++++++++++++++++++++++++++++++++++++++++++++++
+ src/components/Footer.tsx          |  21 ++++++++++
+ src/components/ProductsGrid.tsx    |  60 ++++++++++++++++++++++++++++
+ src/components/StorefrontHero.tsx  |  50 ++++++++++++++++++++++++
+ 5 files changed, 262 insertions(+), 307 deletions(-)

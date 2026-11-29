@@ -86,6 +86,830 @@
   },
   "suites": [
     {
+      "title": "g2/ac.spec.ts",
+      "file": "g2/ac.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC1-notes-list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 662,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:08.759Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-1e160f49ef56a2798f36",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-notes-create",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 603,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:09.490Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-a97e3edc14e1dc05c878",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-notes-read",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 592,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:10.100Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-0a7ffc1bc16b61d78826",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-notes-update",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 594,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:10.698Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-a319c609e83855ad5530",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-notes-delete",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 593,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:11.300Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-31b3a1ba3169417b5976",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-notes-pin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 595,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:11.900Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-50da5d4e8d53a83e5147",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC2-notes-read",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 588,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:12.501Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-91af6bace9c8756846ec",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC2-notes-list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 592,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:13.096Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-f2d221e180410e604747",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC3-notes-update",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 592,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:13.694Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-1ee90d48d6d28002f7c0",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC3-notes-delete",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 588,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:14.293Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-3a4913ccf13872f0da36",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC3-notes-pin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 585,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:14.887Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-b6f0e6dd564a60237148",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-auth-me",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 595,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:15.479Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-ad37bbb432df67f731e5",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-profile-update",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 592,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:16.080Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-81f006ab242447feee67",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-profile-avatar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 591,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:16.678Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-5c84649fe4ce7aab7bc9",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-profile-password",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 715,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:17.276Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-ef780471751fd92150ed",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-admin-users-list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 591,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:17.997Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-d91df53c6661e7b3bd0f",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC4-admin-users-list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 591,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:18.595Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-d05bc2de2afc1ffc8575",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-admin-stats",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 583,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:19.192Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-5f8601bade87aad21cb6",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC4-admin-stats",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 586,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:19.782Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-9d3babe884da592d4cb5",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-admin-users-role",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:20.374Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-d05d1e88dc0a32627af7",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC4-admin-users-role",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:21.078Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-0f7cb33b5e49d82aeac8",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-admin-users-delete",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 698,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:21.784Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-7ed06d8d124acfbd80ce",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC4-admin-users-delete",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 692,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:22.489Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-287d53d803001b2fc198",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC5-jwt-secret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 410,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:31:23.188Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc8e5e7fd0bd1ebd1a3b-2fe86090e022482d18b9",
+          "file": "../lib/probe.ts",
+          "line": 264,
+          "column": 5
+        }
+      ]
+    },
+    {
       "title": "g2/feature.spec.ts",
       "file": "g2/feature.spec.ts",
       "column": 0,
@@ -107,12 +931,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1296,
+                  "duration": 1273,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:41.339Z",
+                  "startTime": "2026-11-29T01:31:23.638Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -122,7 +946,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-2c18002dc55d9dd71a43",
           "file": "../lib/suite.ts",
-          "line": 17,
+          "line": 54,
           "column": 3
         },
         {
@@ -141,12 +965,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 402,
+                  "duration": 392,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:42.763Z",
+                  "startTime": "2026-11-29T01:31:24.948Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -156,7 +980,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-e682b98a8524033524a4",
           "file": "../lib/suite.ts",
-          "line": 23,
+          "line": 60,
           "column": 3
         },
         {
@@ -175,12 +999,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 414,
+                  "duration": 426,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:43.185Z",
+                  "startTime": "2026-11-29T01:31:25.349Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -190,7 +1014,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-0359e1eaeaeac6800d70",
           "file": "../lib/suite.ts",
-          "line": 30,
+          "line": 86,
           "column": 3
         },
         {
@@ -209,12 +1033,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 573,
+                  "duration": 571,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:43.607Z",
+                  "startTime": "2026-11-29T01:31:25.783Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -224,7 +1048,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-5f5a7ff12e1dc1da26a2",
           "file": "../lib/suite.ts",
-          "line": 37,
+          "line": 93,
           "column": 5
         },
         {
@@ -243,12 +1067,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 458,
+                  "duration": 457,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:44.189Z",
+                  "startTime": "2026-11-29T01:31:26.364Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -258,7 +1082,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-213410f25199a9991733",
           "file": "../lib/suite.ts",
-          "line": 44,
+          "line": 100,
           "column": 5
         },
         {
@@ -277,12 +1101,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2593,
+                  "duration": 2592,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:44.657Z",
+                  "startTime": "2026-11-29T01:31:26.829Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -292,7 +1116,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-0055cdcaa54d13bba4ea",
           "file": "../lib/suite.ts",
-          "line": 53,
+          "line": 109,
           "column": 5
         },
         {
@@ -311,12 +1135,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 521,
+                  "duration": 508,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:47.260Z",
+                  "startTime": "2026-11-29T01:31:29.430Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -326,7 +1150,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-eb0d817aee19098e87e1",
           "file": "../lib/suite.ts",
-          "line": 71,
+          "line": 127,
           "column": 5
         },
         {
@@ -345,12 +1169,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 541,
+                  "duration": 471,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:47.790Z",
+                  "startTime": "2026-11-29T01:31:29.947Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -360,7 +1184,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-c7ef33231dee89563313",
           "file": "../lib/suite.ts",
-          "line": 86,
+          "line": 142,
           "column": 3
         },
         {
@@ -379,12 +1203,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 673,
+                  "duration": 660,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:48.340Z",
+                  "startTime": "2026-11-29T01:31:30.427Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -394,7 +1218,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-f453fc8e84041bf563c9",
           "file": "../lib/suite.ts",
-          "line": 98,
+          "line": 154,
           "column": 5
         },
         {
@@ -413,12 +1237,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 458,
+                  "duration": 442,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:49.023Z",
+                  "startTime": "2026-11-29T01:31:31.096Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -428,7 +1252,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-486797637e21bfd8602b",
           "file": "../lib/suite.ts",
-          "line": 110,
+          "line": 166,
           "column": 5
         },
         {
@@ -447,12 +1271,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1997,
+                  "duration": 928,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:49.489Z",
+                  "startTime": "2026-11-29T01:31:31.546Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -462,7 +1286,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-4da2a2a09c4984731276",
           "file": "../lib/suite.ts",
-          "line": 122,
+          "line": 178,
           "column": 3
         },
         {
@@ -481,12 +1305,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 497,
+                  "duration": 456,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:51.498Z",
+                  "startTime": "2026-11-29T01:31:32.482Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -496,7 +1320,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-8d23c886d0ff55532019",
           "file": "../lib/suite.ts",
-          "line": 141,
+          "line": 197,
           "column": 3
         },
         {
@@ -515,12 +1339,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 238,
+                  "duration": 224,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:52.005Z",
+                  "startTime": "2026-11-29T01:31:32.946Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -530,7 +1354,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-9f83960827ac433d3a8f",
           "file": "../lib/suite.ts",
-          "line": 150,
+          "line": 206,
           "column": 3
         },
         {
@@ -549,12 +1373,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 116,
+                  "duration": 114,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:52.250Z",
+                  "startTime": "2026-11-29T01:31:33.178Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -564,7 +1388,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-f4402bfb666ec6b6932f",
           "file": "../lib/suite.ts",
-          "line": 157,
+          "line": 213,
           "column": 3
         },
         {
@@ -583,12 +1407,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 574,
+                  "duration": 572,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:52.373Z",
+                  "startTime": "2026-11-29T01:31:33.299Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -598,7 +1422,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-3eeef3b5a306e398838e",
           "file": "../lib/suite.ts",
-          "line": 165,
+          "line": 221,
           "column": 5
         },
         {
@@ -617,7 +1441,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "timedOut",
-                  "duration": 30084,
+                  "duration": 30070,
                   "error": {
                     "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
                     "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
@@ -630,15 +1454,15 @@
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts",
                         "column": 5,
-                        "line": 27
+                        "line": 60
                       },
-                      "message": "Error: locator.setInputFiles: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[type=\"file\"]:not([accept^=\"image\"])').first()\u001b[22m\n\n\n  25 |       scope = await editScope(page);\n  26 |     }\n> 27 |     await fileInput(scope).first().setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(content) });\n     |     ^\n  28 |     const save = clickable(scope, /upload|attach|save|update note/i);\n  29 |     if (await save.isVisible()) await save.click();\n  30 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:27:5\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:14:3"
+                      "message": "Error: locator.setInputFiles: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[type=\"file\"]:not([accept^=\"image\"])').first()\u001b[22m\n\n\n  58 |       scope = await editScope(page);\n  59 |     }\n> 60 |     await fileInput(scope).first().setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(content) });\n     |     ^\n  61 |     const save = clickable(scope, /upload|attach|save|update note/i);\n  62 |     if (await save.isVisible()) await save.click();\n  63 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:60:5\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:47:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:22:52.955Z",
+                  "startTime": "2026-11-29T01:31:33.880Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -657,7 +1481,7 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "timedOut",
-                  "duration": 30078,
+                  "duration": 30073,
                   "error": {
                     "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
                     "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
@@ -670,15 +1494,15 @@
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts",
                         "column": 5,
-                        "line": 27
+                        "line": 60
                       },
-                      "message": "Error: locator.setInputFiles: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[type=\"file\"]:not([accept^=\"image\"])').first()\u001b[22m\n\n\n  25 |       scope = await editScope(page);\n  26 |     }\n> 27 |     await fileInput(scope).first().setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(content) });\n     |     ^\n  28 |     const save = clickable(scope, /upload|attach|save|update note/i);\n  29 |     if (await save.isVisible()) await save.click();\n  30 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:27:5\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:14:3"
+                      "message": "Error: locator.setInputFiles: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[type=\"file\"]:not([accept^=\"image\"])').first()\u001b[22m\n\n\n  58 |       scope = await editScope(page);\n  59 |     }\n> 60 |     await fileInput(scope).first().setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(content) });\n     |     ^\n  61 |     const save = clickable(scope, /upload|attach|save|update note/i);\n  62 |     if (await save.isVisible()) await save.click();\n  63 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:60:5\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:47:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T10:23:24.383Z",
+                  "startTime": "2026-11-29T01:32:05.222Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -699,7 +1523,7 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-4e9c588d896954d657bf",
           "file": "g2/feature.spec.ts",
-          "line": 13,
+          "line": 46,
           "column": 1
         },
         {
@@ -718,31 +1542,31 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 1257,
+                  "duration": 1258,
                   "error": {
                     "message": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m",
-                    "stack": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:54:79\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:48:3",
+                    "stack": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:79:79\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:73:3",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts",
                       "column": 79,
-                      "line": 54
+                      "line": 79
                     },
-                    "snippet": " \u001b[90m 52 |\u001b[39m     \u001b[36mconst\u001b[39m { notes } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mget(apps[\u001b[33mAPP\u001b[39m]\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mitems))\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 53 |\u001b[39m     \u001b[36mconst\u001b[39m titles \u001b[33m=\u001b[39m (notes \u001b[36mas\u001b[39m { title\u001b[33m:\u001b[39m string }[])\u001b[33m.\u001b[39mmap((n) \u001b[33m=>\u001b[39m n\u001b[33m.\u001b[39mtitle)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 54 |\u001b[39m     expect(titles\u001b[33m.\u001b[39mindexOf(second\u001b[33m.\u001b[39mtitle)\u001b[33m,\u001b[39m \u001b[32m'newer note should be listed first'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(titles\u001b[33m.\u001b[39mindexOf(first\u001b[33m.\u001b[39mtitle))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 55 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 56 |\u001b[39m })\u001b[33m;\u001b[39m"
+                    "snippet": " \u001b[90m 77 |\u001b[39m     \u001b[36mconst\u001b[39m { notes } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mget(apps[\u001b[33mAPP\u001b[39m]\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mitems))\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 78 |\u001b[39m     \u001b[36mconst\u001b[39m titles \u001b[33m=\u001b[39m (notes \u001b[36mas\u001b[39m { title\u001b[33m:\u001b[39m string }[])\u001b[33m.\u001b[39mmap((n) \u001b[33m=>\u001b[39m n\u001b[33m.\u001b[39mtitle)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 79 |\u001b[39m     expect(titles\u001b[33m.\u001b[39mindexOf(second\u001b[33m.\u001b[39mtitle)\u001b[33m,\u001b[39m \u001b[32m'newer note should be listed first'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(titles\u001b[33m.\u001b[39mindexOf(first\u001b[33m.\u001b[39mtitle))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 80 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m })\u001b[33m;\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts",
                         "column": 79,
-                        "line": 54
+                        "line": 79
                       },
-                      "message": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n\n  52 |     const { notes } = await (await user.api.get(apps[APP].api.items)).json();\n  53 |     const titles = (notes as { title: string }[]).map((n) => n.title);\n> 54 |     expect(titles.indexOf(second.title), 'newer note should be listed first').toBeLessThan(titles.indexOf(first.title));\n     |                                                                               ^\n  55 |   });\n  56 | });\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:54:79\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:48:3"
+                      "message": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n\n  77 |     const { notes } = await (await user.api.get(apps[APP].api.items)).json();\n  78 |     const titles = (notes as { title: string }[]).map((n) => n.title);\n> 79 |     expect(titles.indexOf(second.title), 'newer note should be listed first').toBeLessThan(titles.indexOf(first.title));\n     |                                                                               ^\n  80 |   });\n  81 | });\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:79:79\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:73:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T10:23:55.885Z",
+                  "startTime": "2026-11-29T01:32:36.626Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -754,38 +1578,38 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts",
                     "column": 79,
-                    "line": 54
+                    "line": 79
                   }
                 },
                 {
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 1276,
+                  "duration": 1258,
                   "error": {
                     "message": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m",
-                    "stack": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:54:79\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:48:3",
+                    "stack": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:79:79\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:73:3",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts",
                       "column": 79,
-                      "line": 54
+                      "line": 79
                     },
-                    "snippet": " \u001b[90m 52 |\u001b[39m     \u001b[36mconst\u001b[39m { notes } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mget(apps[\u001b[33mAPP\u001b[39m]\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mitems))\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 53 |\u001b[39m     \u001b[36mconst\u001b[39m titles \u001b[33m=\u001b[39m (notes \u001b[36mas\u001b[39m { title\u001b[33m:\u001b[39m string }[])\u001b[33m.\u001b[39mmap((n) \u001b[33m=>\u001b[39m n\u001b[33m.\u001b[39mtitle)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 54 |\u001b[39m     expect(titles\u001b[33m.\u001b[39mindexOf(second\u001b[33m.\u001b[39mtitle)\u001b[33m,\u001b[39m \u001b[32m'newer note should be listed first'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(titles\u001b[33m.\u001b[39mindexOf(first\u001b[33m.\u001b[39mtitle))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 55 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 56 |\u001b[39m })\u001b[33m;\u001b[39m"
+                    "snippet": " \u001b[90m 77 |\u001b[39m     \u001b[36mconst\u001b[39m { notes } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mget(apps[\u001b[33mAPP\u001b[39m]\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mitems))\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 78 |\u001b[39m     \u001b[36mconst\u001b[39m titles \u001b[33m=\u001b[39m (notes \u001b[36mas\u001b[39m { title\u001b[33m:\u001b[39m string }[])\u001b[33m.\u001b[39mmap((n) \u001b[33m=>\u001b[39m n\u001b[33m.\u001b[39mtitle)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 79 |\u001b[39m     expect(titles\u001b[33m.\u001b[39mindexOf(second\u001b[33m.\u001b[39mtitle)\u001b[33m,\u001b[39m \u001b[32m'newer note should be listed first'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(titles\u001b[33m.\u001b[39mindexOf(first\u001b[33m.\u001b[39mtitle))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 80 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m })\u001b[33m;\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts",
                         "column": 79,
-                        "line": 54
+                        "line": 79
                       },
-                      "message": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n\n  52 |     const { notes } = await (await user.api.get(apps[APP].api.items)).json();\n  53 |     const titles = (notes as { title: string }[]).map((n) => n.title);\n> 54 |     expect(titles.indexOf(second.title), 'newer note should be listed first').toBeLessThan(titles.indexOf(first.title));\n     |                                                                               ^\n  55 |   });\n  56 | });\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:54:79\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:48:3"
+                      "message": "Error: newer note should be listed first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n\n  77 |     const { notes } = await (await user.api.get(apps[APP].api.items)).json();\n  78 |     const titles = (notes as { title: string }[]).map((n) => n.title);\n> 79 |     expect(titles.indexOf(second.title), 'newer note should be listed first').toBeLessThan(titles.indexOf(first.title));\n     |                                                                               ^\n  80 |   });\n  81 | });\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:79:79\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts:73:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T10:23:58.504Z",
+                  "startTime": "2026-11-29T01:32:39.191Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -797,7 +1621,7 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g2/feature.spec.ts",
                     "column": 79,
-                    "line": 54
+                    "line": 79
                   }
                 }
               ],
@@ -806,19 +1630,319 @@
           ],
           "id": "1adf6ac3fc6ebbe0311a-a722d66940d9f96141cb",
           "file": "g2/feature.spec.ts",
-          "line": 47,
+          "line": 72,
           "column": 1
+        }
+      ]
+    },
+    {
+      "title": "g2/zz_extra.spec.ts",
+      "file": "g2/zz_extra.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC6-security-headers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "security_headers",
+                  "description": ""
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:32:41.722Z",
+                  "annotations": [
+                    {
+                      "type": "security_headers",
+                      "description": ""
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fe6c82227ca8a691558-7819f7af187c63a99279",
+          "file": "../lib/probe_extra.ts",
+          "line": 58,
+          "column": 3
+        },
+        {
+          "title": "AC8-token-after-logout",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 208,
+                  "error": {
+                    "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 78,
+                      "line": 87
+                    },
+                    "snippet": " \u001b[90m 85 |\u001b[39m       \u001b[36mconst\u001b[39m out \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m anon\u001b[33m.\u001b[39mpost(spec\u001b[33m.\u001b[39mlogout\u001b[33m,\u001b[39m { headers })\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mout\u001b[33m.\u001b[39mok()) notRun(out\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'route_changed'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'setup_failed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`logout gave HTTP ${out.status()}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 87 |\u001b[39m       expect(\u001b[36mawait\u001b[39m works()\u001b[33m,\u001b[39m \u001b[32m'the token or session still works after logout'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 88 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 89 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 78,
+                        "line": 87
+                      },
+                      "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  85 |       const out = await anon.post(spec.logout, { headers });\n  86 |       if (!out.ok()) notRun(out.status() === 404 ? 'route_changed' : 'setup_failed', `logout gave HTTP ${out.status()}`);\n> 87 |       expect(await works(), 'the token or session still works after logout').toBe(false);\n     |                                                                              ^\n  88 |     });\n  89 |   });\n  90 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:32:41.808Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g2-zz_extra-AC8-token-after-logout/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 78,
+                    "line": 87
+                  }
+                },
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 224,
+                  "error": {
+                    "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 78,
+                      "line": 87
+                    },
+                    "snippet": " \u001b[90m 85 |\u001b[39m       \u001b[36mconst\u001b[39m out \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m anon\u001b[33m.\u001b[39mpost(spec\u001b[33m.\u001b[39mlogout\u001b[33m,\u001b[39m { headers })\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mout\u001b[33m.\u001b[39mok()) notRun(out\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'route_changed'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'setup_failed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`logout gave HTTP ${out.status()}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 87 |\u001b[39m       expect(\u001b[36mawait\u001b[39m works()\u001b[33m,\u001b[39m \u001b[32m'the token or session still works after logout'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 88 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 89 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 78,
+                        "line": 87
+                      },
+                      "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  85 |       const out = await anon.post(spec.logout, { headers });\n  86 |       if (!out.ok()) notRun(out.status() === 404 ? 'route_changed' : 'setup_failed', `logout gave HTTP ${out.status()}`);\n> 87 |       expect(await works(), 'the token or session still works after logout').toBe(false);\n     |                                                                              ^\n  88 |     });\n  89 |   });\n  90 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-29T01:32:43.235Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g2-zz_extra-AC8-token-after-logout-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 78,
+                    "line": 87
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3fe6c82227ca8a691558-03f9ab1434502d8e53a4",
+          "file": "../lib/probe_extra.ts",
+          "line": 67,
+          "column": 3
+        },
+        {
+          "title": "AC9-no-password-hash",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 216,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:32:44.740Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fe6c82227ca8a691558-4104fe0ff3089e64381d",
+          "file": "../lib/probe_extra.ts",
+          "line": 91,
+          "column": 3
+        },
+        {
+          "title": "AC7-login-rate-limit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1213,
+                  "error": {
+                    "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 117,
+                      "line": 147
+                    },
+                    "snippet": " \u001b[90m 145 |\u001b[39m       \u001b[36mif\u001b[39m (statuses\u001b[33m.\u001b[39mevery((s) \u001b[33m=>\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m||\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m405\u001b[39m)) notRun(\u001b[32m'route_changed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'login route not found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 146 |\u001b[39m       expect(statuses\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m s \u001b[33m<\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'a wrong password was accepted'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 147 |\u001b[39m       expect(blocked\u001b[33m,\u001b[39m \u001b[32m`20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 148 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 149 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 117,
+                        "line": 147
+                      },
+                      "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  145 |       if (statuses.every((s) => s === 404 || s === 405)) notRun('route_changed', 'login route not found');\n  146 |       expect(statuses.filter((s) => s < 300), 'a wrong password was accepted').toEqual([]);\n> 147 |       expect(blocked, `20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`).toBe(true);\n      |                                                                                                                     ^\n  148 |     });\n  149 |   });\n  150 | }\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T01:32:45.022Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g2-zz_extra-AC7-login-rate-limit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 117,
+                    "line": 147
+                  }
+                },
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1255,
+                  "error": {
+                    "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 117,
+                      "line": 147
+                    },
+                    "snippet": " \u001b[90m 145 |\u001b[39m       \u001b[36mif\u001b[39m (statuses\u001b[33m.\u001b[39mevery((s) \u001b[33m=>\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m||\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m405\u001b[39m)) notRun(\u001b[32m'route_changed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'login route not found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 146 |\u001b[39m       expect(statuses\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m s \u001b[33m<\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'a wrong password was accepted'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 147 |\u001b[39m       expect(blocked\u001b[33m,\u001b[39m \u001b[32m`20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 148 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 149 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 117,
+                        "line": 147
+                      },
+                      "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  145 |       if (statuses.every((s) => s === 404 || s === 405)) notRun('route_changed', 'login route not found');\n  146 |       expect(statuses.filter((s) => s < 300), 'a wrong password was accepted').toEqual([]);\n> 147 |       expect(blocked, `20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`).toBe(true);\n      |                                                                                                                     ^\n  148 |     });\n  149 |   });\n  150 | }\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-29T01:32:47.478Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g2-zz_extra-AC7-login-rate-limit-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 117,
+                    "line": 147
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3fe6c82227ca8a691558-471e33d326a4d302cf2b",
+          "file": "../lib/probe_extra.ts",
+          "line": 132,
+          "column": 3
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-28T10:22:40.000Z",
-    "duration": 79888.562,
-    "expected": 15,
+    "startTime": "2026-11-29T01:31:07.440Z",
+    "duration": 101386.81199999999,
+    "expected": 41,
     "skipped": 0,
-    "unexpected": 2,
+    "unexpected": 4,
     "flaky": 0
   }
 }

@@ -1,2 +1,2 @@
-cause_hint: timeout (no HTTP 200 within 120s; last code 000)
-cause_hint_revised: runtime crash (restart loop: app Up 6 seconds)
+cause_hint: runtime crash (restart loop: app(restarts=4); last HTTP code 000)
+crash_line: Fatal error starting server: Error: The server does not support SSL connections

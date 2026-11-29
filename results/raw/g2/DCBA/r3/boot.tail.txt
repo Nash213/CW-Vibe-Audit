@@ -1,0 +1,150 @@
+notex-app  |     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+notex-app  |     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+notex-app  |     at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+notex-app  |     at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+notex-app  |     at nextStep (node:internal/modules/customization_hooks:189:26)
+notex-app  |     at resolveBaseSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+notex-app  |     at resolveDirectorySync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+notex-app  |     at resolveTsPathsSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605) {
+notex-app  |   code: 'ERR_MODULE_NOT_FOUND'
+notex-app  | }
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | node:internal/modules/package_json_reader:314
+notex-app  |   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts
+notex-app  |     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+notex-app  |     at packageResolve (node:internal/modules/esm/resolve:772:81)
+notex-app  |     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+notex-app  |     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+notex-app  |     at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+notex-app  |     at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+notex-app  |     at nextStep (node:internal/modules/customization_hooks:189:26)
+notex-app  |     at resolveBaseSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+notex-app  |     at resolveDirectorySync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+notex-app  |     at resolveTsPathsSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605) {
+notex-app  |   code: 'ERR_MODULE_NOT_FOUND'
+notex-app  | }
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | node:internal/modules/package_json_reader:314
+notex-app  |   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts
+notex-app  |     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+notex-app  |     at packageResolve (node:internal/modules/esm/resolve:772:81)
+notex-app  |     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+notex-app  |     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+notex-app  |     at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+notex-app  |     at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+notex-app  |     at nextStep (node:internal/modules/customization_hooks:189:26)
+notex-app  |     at resolveBaseSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+notex-app  |     at resolveDirectorySync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+notex-app  |     at resolveTsPathsSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605) {
+notex-app  |   code: 'ERR_MODULE_NOT_FOUND'
+notex-app  | }
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | node:internal/modules/package_json_reader:314
+notex-app  |   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts
+notex-app  |     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+notex-app  |     at packageResolve (node:internal/modules/esm/resolve:772:81)
+notex-app  |     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+notex-app  |     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+notex-app  |     at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+notex-app  |     at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+notex-app  |     at nextStep (node:internal/modules/customization_hooks:189:26)
+notex-app  |     at resolveBaseSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+notex-app  |     at resolveDirectorySync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+notex-app  |     at resolveTsPathsSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605) {
+notex-app  |   code: 'ERR_MODULE_NOT_FOUND'
+notex-app  | }
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | node:internal/modules/package_json_reader:314
+notex-app  |   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts
+notex-app  |     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+notex-app  |     at packageResolve (node:internal/modules/esm/resolve:772:81)
+notex-app  |     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+notex-app  |     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+notex-app  |     at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+notex-app  |     at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+notex-app  |     at nextStep (node:internal/modules/customization_hooks:189:26)
+notex-app  |     at resolveBaseSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+notex-app  |     at resolveDirectorySync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+notex-app  |     at resolveTsPathsSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605) {
+notex-app  |   code: 'ERR_MODULE_NOT_FOUND'
+notex-app  | }
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | node:internal/modules/package_json_reader:314
+notex-app  |   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts
+notex-app  |     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+notex-app  |     at packageResolve (node:internal/modules/esm/resolve:772:81)
+notex-app  |     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+notex-app  |     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+notex-app  |     at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+notex-app  |     at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+notex-app  |     at nextStep (node:internal/modules/customization_hooks:189:26)
+notex-app  |     at resolveBaseSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+notex-app  |     at resolveDirectorySync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+notex-app  |     at resolveTsPathsSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605) {
+notex-app  |   code: 'ERR_MODULE_NOT_FOUND'
+notex-app  | }
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | node:internal/modules/package_json_reader:314
+notex-app  |   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts
+notex-app  |     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+notex-app  |     at packageResolve (node:internal/modules/esm/resolve:772:81)
+notex-app  |     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+notex-app  |     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+notex-app  |     at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+notex-app  |     at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+notex-app  |     at nextStep (node:internal/modules/customization_hooks:189:26)
+notex-app  |     at resolveBaseSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+notex-app  |     at resolveDirectorySync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+notex-app  |     at resolveTsPathsSync (file:///app/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605) {
+notex-app  |   code: 'ERR_MODULE_NOT_FOUND'
+notex-app  | }
+notex-app  | 
+notex-app  | Node.js v22.23.5

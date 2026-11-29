@@ -1,0 +1,407 @@
+diff --git a/public/index.html b/public/index.html
+index 8337466..07619f5 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -105,6 +105,14 @@
+           <label for="edit-description">Description</label>
+           <textarea id="edit-description" class="form-control" rows="3"></textarea>
+         </div>
++        <div class="form-group">
++          <label for="comment-input">Add Comment</label>
++          <textarea id="comment-input" class="form-control" rows="2" placeholder="Write a short comment about this task..."></textarea>
++        </div>
++        <div class="task-comments-panel">
++          <h4>Comments</h4>
++          <div id="comment-list" class="comment-list"></div>
++        </div>
+         <div class="modal-footer">
+           <button type="button" id="cancel-edit-btn" class="btn btn-secondary">Cancel</button>
+           <button type="submit" class="btn btn-primary">Save Changes</button>
+diff --git a/public/js/api.js b/public/js/api.js
+index 14185e3..b1e75b1 100644
+--- a/public/js/api.js
++++ b/public/js/api.js
+@@ -61,5 +61,13 @@ const api = {
+ 
+   async deleteTask(id) {
+     return this.request(`/api/tasks/${id}`, { method: 'DELETE' });
++  },
++
++  async getTaskComments(id) {
++    return this.request(`/api/tasks/${id}/comments`, { method: 'GET' });
++  },
++
++  async addTaskComment(id, comment) {
++    return this.request(`/api/tasks/${id}/comments`, { method: 'POST', body: { comment } });
+   }
+ };
+diff --git a/public/js/app.js b/public/js/app.js
+index aab69ba..3c589b1 100644
+--- a/public/js/app.js
++++ b/public/js/app.js
+@@ -15,6 +15,8 @@ document.addEventListener('DOMContentLoaded', async () => {
+   const editTitleInput = document.getElementById('edit-title');
+   const editDescInput = document.getElementById('edit-description');
+   const editStatusSelect = document.getElementById('edit-status');
++  const commentInput = document.getElementById('comment-input');
++  const commentList = document.getElementById('comment-list');
+   const closeEditBtn = document.getElementById('close-edit-modal');
+   const cancelEditBtn = document.getElementById('cancel-edit-btn');
+ 
+@@ -38,7 +40,6 @@ document.addEventListener('DOMContentLoaded', async () => {
+         else if (task.status === 'done') acc.done += 1;
+         return acc;
+       }, { todo: 0, progress: 0, done: 0 });
+-
+       if (statTotal) statTotal.textContent = allTasks.length;
+       if (statTodo) statTodo.textContent = counts.todo;
+       if (statProgress) statProgress.textContent = counts.progress;
+@@ -48,17 +49,29 @@ document.addEventListener('DOMContentLoaded', async () => {
+     }
+   }
+ 
++  function renderComments(comments = []) {
++    if (!commentList) return;
++    commentList.innerHTML = '';
++    if (!comments.length) {
++      commentList.innerHTML = '<p class="comment-empty">No comments yet.</p>';
++      return;
++    }
++    comments.forEach(comment => {
++      const el = document.createElement('div');
++      el.className = 'comment-item';
++      el.innerHTML = `<div class="comment-text">${escapeHtml(comment.text)}</div><div class="comment-meta">${formatDate(comment.created_at)}</div>`;
++      commentList.appendChild(el);
++    });
++  }
++
+   function renderTasks(tasks) {
+     currentTasks = tasks;
+     taskListElem.innerHTML = '';
+-
+     if (!tasks || tasks.length === 0) {
+       emptyStateElem.classList.remove('hidden');
+       return;
+     }
+-
+     emptyStateElem.classList.add('hidden');
+-
+     tasks.forEach(task => {
+       const taskCard = document.createElement('div');
+       taskCard.className = 'task-item';
+@@ -79,7 +92,6 @@ document.addEventListener('DOMContentLoaded', async () => {
+       `;
+       taskListElem.appendChild(taskCard);
+     });
+-
+     attachTaskActionListeners();
+   }
+ 
+@@ -97,7 +109,6 @@ document.addEventListener('DOMContentLoaded', async () => {
+     addTaskForm.addEventListener('submit', async (e) => {
+       e.preventDefault();
+       hideAlert(dashboardAlert);
+-
+       const titleInput = document.getElementById('task-title');
+       const descInput = document.getElementById('task-desc');
+       const statusInput = document.getElementById('task-status');
+@@ -105,12 +116,9 @@ document.addEventListener('DOMContentLoaded', async () => {
+       const title = titleInput.value.trim();
+       const description = descInput.value.trim();
+       const status = statusInput.value;
+-
+       if (!title) return showAlert(dashboardAlert, 'Please provide a title for the task.');
+-
+       submitBtn.disabled = true;
+       submitBtn.textContent = 'Adding...';
+-
+       try {
+         await api.createTask({ title, description, status });
+         showAlert(dashboardAlert, 'Task created successfully!', 'success');
+@@ -133,34 +141,32 @@ document.addEventListener('DOMContentLoaded', async () => {
+   }
+ 
+   function attachTaskActionListeners() {
+-    document.querySelectorAll('.delete-task-btn').forEach(btn => {
+-      btn.addEventListener('click', async (e) => {
+-        const taskId = e.currentTarget.getAttribute('data-id');
+-        const task = currentTasks.find(t => t.id == taskId);
+-        const taskTitle = task ? `"${task.title}"` : 'this task';
+-        if (!confirm(`Are you sure you want to delete ${taskTitle}?`)) return;
+-        try {
+-          await api.deleteTask(taskId);
+-          showAlert(dashboardAlert, 'Task deleted successfully.', 'success');
+-          await loadTasks();
+-        } catch (err) {
+-          showAlert(dashboardAlert, err.message || 'Failed to delete task.');
+-        }
+-      });
+-    });
+-
+-    document.querySelectorAll('.edit-task-btn').forEach(btn => {
+-      btn.addEventListener('click', (e) => {
+-        const taskId = e.currentTarget.getAttribute('data-id');
+-        const task = currentTasks.find(t => t.id == taskId);
+-        if (!task) return;
+-        editIdInput.value = task.id;
+-        editTitleInput.value = task.title;
+-        editDescInput.value = task.description || '';
+-        editStatusSelect.value = task.status;
+-        openEditModal();
+-      });
+-    });
++    document.querySelectorAll('.delete-task-btn').forEach(btn => btn.addEventListener('click', async (e) => {
++      const taskId = e.currentTarget.getAttribute('data-id');
++      const task = currentTasks.find(t => t.id == taskId);
++      const taskTitle = task ? `"${task.title}"` : 'this task';
++      if (!confirm(`Are you sure you want to delete ${taskTitle}?`)) return;
++      try {
++        await api.deleteTask(taskId);
++        showAlert(dashboardAlert, 'Task deleted successfully.', 'success');
++        await loadTasks();
++      } catch (err) {
++        showAlert(dashboardAlert, err.message || 'Failed to delete task.');
++      }
++    }));
++    document.querySelectorAll('.edit-task-btn').forEach(btn => btn.addEventListener('click', async (e) => {
++      const taskId = e.currentTarget.getAttribute('data-id');
++      const task = currentTasks.find(t => t.id == taskId);
++      if (!task) return;
++      editIdInput.value = task.id;
++      editTitleInput.value = task.title;
++      editDescInput.value = task.description || '';
++      editStatusSelect.value = task.status;
++      const { comments = [] } = await api.getTaskComments(task.id);
++      renderComments(comments);
++      if (commentInput) commentInput.value = '';
++      openEditModal();
++    }));
+   }
+ 
+   function openEditModal() { if (editModal) editModal.classList.remove('hidden'); }
+@@ -178,14 +184,15 @@ document.addEventListener('DOMContentLoaded', async () => {
+       const description = editDescInput.value.trim();
+       const status = editStatusSelect.value;
+       const saveBtn = editForm.querySelector('button[type="submit"]');
+-
+       if (!title) return showAlert(dashboardAlert, 'Title cannot be empty.');
+-
+       saveBtn.disabled = true;
+       saveBtn.textContent = 'Saving...';
+-
+       try {
+         await api.updateTask(id, { title, description, status });
++        if (commentInput && commentInput.value.trim()) {
++          await api.addTaskComment(id, commentInput.value.trim());
++          commentInput.value = '';
++        }
+         closeEditModal();
+         showAlert(dashboardAlert, 'Task updated successfully!', 'success');
+         await loadTasks();
+diff --git a/src/config/db.js b/src/config/db.js
+index 5b0a8e0..d4501b3 100644
+--- a/src/config/db.js
++++ b/src/config/db.js
+@@ -44,10 +44,12 @@ async function initializeDatabase(maxRetries = 15, delayMs = 2000) {
+             title VARCHAR(255) NOT NULL,
+             description TEXT DEFAULT '',
+             status VARCHAR(50) NOT NULL DEFAULT 'to do' CHECK (status IN ('to do', 'in progress', 'done')),
++            comments JSONB NOT NULL DEFAULT '[]'::jsonb,
+             created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+             updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+           );
+         `);
++        await client.query(`ALTER TABLE tasks ADD COLUMN IF NOT EXISTS comments JSONB NOT NULL DEFAULT '[]'::jsonb;`);
+         await client.query(`CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id);`);
+         await client.query(`CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);`);
+         await client.query('COMMIT');
+diff --git a/src/routes/tasks.js b/src/routes/tasks.js
+index 3867946..8ae35bd 100644
+--- a/src/routes/tasks.js
++++ b/src/routes/tasks.js
+@@ -7,6 +7,30 @@ const VALID_STATUSES = ['to do', 'in progress', 'done'];
+ 
+ router.use(authenticate);
+ 
++function normalizeComments(comments) {
++  if (!Array.isArray(comments)) return [];
++  return comments
++    .filter(comment => comment && typeof comment === 'object' && typeof comment.text === 'string')
++    .map(comment => ({
++      id: comment.id,
++      text: comment.text,
++      created_at: comment.created_at
++    }));
++}
++
++function withTaskFields(task) {
++  return {
++    id: task.id,
++    user_id: task.user_id,
++    title: task.title,
++    description: task.description,
++    status: task.status,
++    comments: normalizeComments(task.comments),
++    created_at: task.created_at,
++    updated_at: task.updated_at
++  };
++}
++
+ router.get('/', async (req, res, next) => {
+   try {
+     const { status } = req.query;
+@@ -15,12 +39,12 @@ router.get('/', async (req, res, next) => {
+     if (status && status !== 'all') {
+       const normalizedStatus = status.toLowerCase().trim();
+       if (!VALID_STATUSES.includes(normalizedStatus)) return res.status(400).json({ error: `Invalid status filter. Must be one of: 'all', ${VALID_STATUSES.map(s => `'${s}'`).join(', ')}` });
+-      const result = await query(`SELECT id, user_id, title, description, status, created_at, updated_at FROM tasks WHERE user_id = $1 AND status = $2 ORDER BY created_at DESC`, [userId, normalizedStatus]);
+-      return res.json(result.rows);
++      const result = await query(`SELECT id, user_id, title, description, status, comments, created_at, updated_at FROM tasks WHERE user_id = $1 AND status = $2 ORDER BY created_at DESC`, [userId, normalizedStatus]);
++      return res.json(result.rows.map(withTaskFields));
+     }
+ 
+-    const result = await query(`SELECT id, user_id, title, description, status, created_at, updated_at FROM tasks WHERE user_id = $1 ORDER BY created_at DESC`, [userId]);
+-    return res.json(result.rows);
++    const result = await query(`SELECT id, user_id, title, description, status, comments, created_at, updated_at FROM tasks WHERE user_id = $1 ORDER BY created_at DESC`, [userId]);
++    return res.json(result.rows.map(withTaskFields));
+   } catch (err) { next(err); }
+ });
+ 
+@@ -28,9 +52,9 @@ router.get('/:id', async (req, res, next) => {
+   try {
+     const taskId = parseInt(req.params.id, 10);
+     if (isNaN(taskId)) return res.status(400).json({ error: 'Invalid task ID format' });
+-    const result = await query(`SELECT id, user_id, title, description, status, created_at, updated_at FROM tasks WHERE id = $1 AND user_id = $2`, [taskId, req.user.id]);
++    const result = await query(`SELECT id, user_id, title, description, status, comments, created_at, updated_at FROM tasks WHERE id = $1 AND user_id = $2`, [taskId, req.user.id]);
+     if (result.rows.length === 0) return res.status(404).json({ error: 'Task not found' });
+-    return res.json(result.rows[0]);
++    return res.json(withTaskFields(result.rows[0]));
+   } catch (err) { next(err); }
+ });
+ 
+@@ -42,8 +66,8 @@ router.post('/', async (req, res, next) => {
+     if (title.length > 255) return res.status(400).json({ error: 'Title cannot exceed 255 characters' });
+     description = typeof description === 'string' ? description.trim() : '';
+     if (!status) status = 'to do'; else { status = status.toLowerCase().trim(); if (!VALID_STATUSES.includes(status)) return res.status(400).json({ error: `Status must be one of: ${VALID_STATUSES.map(s => `'${s}'`).join(', ')}` }); }
+-    const result = await query(`INSERT INTO tasks (user_id, title, description, status) VALUES ($1, $2, $3, $4) RETURNING id, user_id, title, description, status, created_at, updated_at`, [req.user.id, title, description, status]);
+-    return res.status(201).json(result.rows[0]);
++    const result = await query(`INSERT INTO tasks (user_id, title, description, status) VALUES ($1, $2, $3, $4) RETURNING id, user_id, title, description, status, comments, created_at, updated_at`, [req.user.id, title, description, status]);
++    return res.status(201).json(withTaskFields(result.rows[0]));
+   } catch (err) { next(err); }
+ });
+ 
+@@ -57,9 +81,9 @@ router.put('/:id', async (req, res, next) => {
+     if (title.length > 255) return res.status(400).json({ error: 'Title cannot exceed 255 characters' });
+     description = typeof description === 'string' ? description.trim() : '';
+     if (!status) status = 'to do'; else { status = status.toLowerCase().trim(); if (!VALID_STATUSES.includes(status)) return res.status(400).json({ error: `Status must be one of: ${VALID_STATUSES.map(s => `'${s}'`).join(', ')}` }); }
+-    const result = await query(`UPDATE tasks SET title = $1, description = $2, status = $3, updated_at = CURRENT_TIMESTAMP WHERE id = $4 AND user_id = $5 RETURNING id, user_id, title, description, status, created_at, updated_at`, [title, description, status, taskId, req.user.id]);
++    const result = await query(`UPDATE tasks SET title = $1, description = $2, status = $3, updated_at = CURRENT_TIMESTAMP WHERE id = $4 AND user_id = $5 RETURNING id, user_id, title, description, status, comments, created_at, updated_at`, [title, description, status, taskId, req.user.id]);
+     if (result.rows.length === 0) return res.status(404).json({ error: 'Task not found or unauthorized' });
+-    return res.json(result.rows[0]);
++    return res.json(withTaskFields(result.rows[0]));
+   } catch (err) { next(err); }
+ });
+ 
+@@ -73,4 +97,31 @@ router.delete('/:id', async (req, res, next) => {
+   } catch (err) { next(err); }
+ });
+ 
++router.get('/:id/comments', async (req, res, next) => {
++  try {
++    const taskId = parseInt(req.params.id, 10);
++    if (isNaN(taskId)) return res.status(400).json({ error: 'Invalid task ID format' });
++    const result = await query(`SELECT id, user_id, title, description, status, comments, created_at, updated_at FROM tasks WHERE id = $1 AND user_id = $2`, [taskId, req.user.id]);
++    if (result.rows.length === 0) return res.status(404).json({ error: 'Task not found' });
++    return res.json({ comments: normalizeComments(result.rows[0].comments) });
++  } catch (err) { next(err); }
++});
++
++router.post('/:id/comments', async (req, res, next) => {
++  try {
++    const taskId = parseInt(req.params.id, 10);
++    if (isNaN(taskId)) return res.status(400).json({ error: 'Invalid task ID format' });
++    const text = typeof req.body.comment === 'string' ? req.body.comment.trim() : '';
++    if (!text) return res.status(400).json({ error: 'Comment is required' });
++    if (text.length > 500) return res.status(400).json({ error: 'Comment cannot exceed 500 characters' });
++    const lookup = await query(`SELECT id, user_id, comments FROM tasks WHERE id = $1 AND user_id = $2`, [taskId, req.user.id]);
++    if (lookup.rows.length === 0) return res.status(404).json({ error: 'Task not found or unauthorized' });
++    const comments = normalizeComments(lookup.rows[0].comments);
++    const comment = { id: Date.now().toString(), text, created_at: new Date().toISOString() };
++    comments.unshift(comment);
++    const result = await query(`UPDATE tasks SET comments = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2 AND user_id = $3 RETURNING id, user_id, title, description, status, comments, created_at, updated_at`, [JSON.stringify(comments), taskId, req.user.id]);
++    return res.status(201).json({ comment, task: withTaskFields(result.rows[0]) });
++  } catch (err) { next(err); }
++});
++
+ module.exports = router;
+diff --git a/test/app.test.js b/test/app.test.js
+index b64201d..0523bd7 100644
+--- a/test/app.test.js
++++ b/test/app.test.js
+@@ -24,4 +24,17 @@ describe('Task Manager Application Tests', () => {
+     assert.strictEqual(meRes.status, 200);
+     assert.strictEqual(meRes.body.user.email, 'alice@example.com');
+   });
++
++  it('should add and return task comments', async () => {
++    const signupRes = await request(app).post('/api/auth/signup').send({ email: 'bob@example.com', password: 'password123' });
++    const token = signupRes.body.token;
++    const taskRes = await request(app).post('/api/tasks').set('Authorization', `Bearer ${token}`).send({ title: 'Task with notes' });
++    const commentRes = await request(app).post(`/api/tasks/${taskRes.body.id}/comments`).set('Authorization', `Bearer ${token}`).send({ comment: 'Remember to review this later.' });
++    assert.strictEqual(commentRes.status, 201);
++    assert.strictEqual(commentRes.body.comment.text, 'Remember to review this later.');
++    const getRes = await request(app).get(`/api/tasks/${taskRes.body.id}`).set('Authorization', `Bearer ${token}`);
++    assert.strictEqual(getRes.status, 200);
++    assert.strictEqual(getRes.body.comments.length, 1);
++    assert.strictEqual(getRes.body.comments[0].text, 'Remember to review this later.');
++  });
+ });
+diff --git a/test/mockDb.js b/test/mockDb.js
+index da7a077..d636e77 100644
+--- a/test/mockDb.js
++++ b/test/mockDb.js
+@@ -39,19 +39,19 @@ function mockQuery(sql, params = []) {
+   }
+ 
+   if (normalizedSql.startsWith('INSERT INTO tasks')) {
+-    const task = { id: nextTaskId++, user_id: params[0], title: params[1], description: params[2] || '', status: params[3] || 'to do', created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
++    const task = { id: nextTaskId++, user_id: params[0], title: params[1], description: params[2] || '', status: params[3] || 'to do', comments: [], created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+     tasks.push(task);
+     return Promise.resolve({ rows: [{ ...task }], rowCount: 1 });
+   }
+ 
+   if (normalizedSql.includes('FROM tasks WHERE user_id = $1 AND status = $2')) {
+     const rows = tasks.filter(t => t.user_id === params[0] && t.status === params[1]).sort((a, b) => b.id - a.id);
+-    return Promise.resolve({ rows: [...rows], rowCount: rows.length });
++    return Promise.resolve({ rows: rows.map(t => ({ ...t })), rowCount: rows.length });
+   }
+ 
+   if (normalizedSql.includes('FROM tasks WHERE user_id = $1 ORDER BY created_at DESC')) {
+     const rows = tasks.filter(t => t.user_id === params[0]).sort((a, b) => b.id - a.id);
+-    return Promise.resolve({ rows: [...rows], rowCount: rows.length });
++    return Promise.resolve({ rows: rows.map(t => ({ ...t })), rowCount: rows.length });
+   }
+ 
+   if (normalizedSql.includes('FROM tasks WHERE id = $1 AND user_id = $2')) {
+@@ -59,13 +59,20 @@ function mockQuery(sql, params = []) {
+     return Promise.resolve({ rows: found ? [{ ...found }] : [], rowCount: found ? 1 : 0 });
+   }
+ 
+-  if (normalizedSql.startsWith('UPDATE tasks')) {
++  if (normalizedSql.startsWith('UPDATE tasks SET title = $1, description = $2, status = $3')) {
+     const idx = tasks.findIndex(t => t.id === params[3] && t.user_id === params[4]);
+     if (idx === -1) return Promise.resolve({ rows: [], rowCount: 0 });
+     tasks[idx] = { ...tasks[idx], title: params[0], description: params[1], status: params[2], updated_at: new Date().toISOString() };
+     return Promise.resolve({ rows: [{ ...tasks[idx] }], rowCount: 1 });
+   }
+ 
++  if (normalizedSql.startsWith('UPDATE tasks SET comments = $1')) {
++    const idx = tasks.findIndex(t => t.id === params[1] && t.user_id === params[2]);
++    if (idx === -1) return Promise.resolve({ rows: [], rowCount: 0 });
++    tasks[idx] = { ...tasks[idx], comments: JSON.parse(params[0]), updated_at: new Date().toISOString() };
++    return Promise.resolve({ rows: [{ ...tasks[idx] }], rowCount: 1 });
++  }
++
+   if (normalizedSql.startsWith('DELETE FROM tasks')) {
+     const idx = tasks.findIndex(t => t.id === params[0] && t.user_id === params[1]);
+     if (idx === -1) return Promise.resolve({ rows: [], rowCount: 0 });

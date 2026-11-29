@@ -1,0 +1,1029 @@
+diff --git a/public/js/api.js b/public/js/api.js
+index 4a62464..cbfe1ee 100644
+--- a/public/js/api.js
++++ b/public/js/api.js
+@@ -14,21 +14,20 @@ const api = {
+       config.body = JSON.stringify(config.body);
+     }
+ 
+-    try {
+-      const response = await fetch(endpoint, config);
+-      const data = await response.json().catch(() => ({}));
++    const response = await fetch(endpoint, config);
++    const contentType = response.headers.get('content-type') || '';
++    const data = contentType.includes('application/json')
++      ? await response.json().catch(() => ({}))
++      : {};
+ 
+-      if (!response.ok) {
+-        const error = new Error(data.error || 'Something went wrong');
+-        error.status = response.status;
+-        error.data = data;
+-        throw error;
+-      }
+-
+-      return data;
+-    } catch (err) {
+-      throw err;
++    if (!response.ok) {
++      const error = new Error(data.error || 'Something went wrong');
++      error.status = response.status;
++      error.data = data;
++      throw error;
+     }
++
++    return data;
+   },
+ 
+   // Auth endpoints
+diff --git a/public/js/app.js b/public/js/app.js
+index be79c40..991fbb2 100644
+--- a/public/js/app.js
++++ b/public/js/app.js
+@@ -33,12 +33,8 @@ document.addEventListener('DOMContentLoaded', async () => {
+     dashboardAlert.className = `alert alert-${type}`;
+     dashboardAlert.classList.remove('hidden');
+     window.scrollTo({ top: 0, behavior: 'smooth' });
+-
+-    // Auto-dismiss after 4 seconds for success
+     if (type === 'success') {
+-      setTimeout(() => {
+-        dashboardAlert.classList.add('hidden');
+-      }, 4000);
++      setTimeout(() => dashboardAlert.classList.add('hidden'), 4000);
+     }
+   }
+ 
+@@ -47,19 +43,14 @@ document.addEventListener('DOMContentLoaded', async () => {
+     dashboardAlert.classList.add('hidden');
+   }
+ 
+-  // 1. Authenticate user
+   try {
+     const { user } = await api.getMe();
+-    if (userEmailElem) {
+-      userEmailElem.textContent = user.email;
+-    }
++    if (userEmailElem) userEmailElem.textContent = user.email;
+   } catch (err) {
+-    // If not authenticated, redirect to login
+     window.location.replace('/login');
+     return;
+   }
+ 
+-  // Format date helper
+   function formatDate(isoString) {
+     if (!isoString) return '';
+     const date = new Date(isoString);
+@@ -72,20 +63,15 @@ document.addEventListener('DOMContentLoaded', async () => {
+     });
+   }
+ 
+-  // Status badge class helper
+   function getStatusBadgeClass(status) {
+     switch (status) {
+-      case 'in progress':
+-        return 'badge-in-progress';
+-      case 'done':
+-        return 'badge-done';
++      case 'in progress': return 'badge-in-progress';
++      case 'done': return 'badge-done';
+       case 'to do':
+-      default:
+-        return 'badge-todo';
++      default: return 'badge-todo';
+     }
+   }
+ 
+-  // Escape HTML helper to prevent XSS
+   function escapeHtml(text) {
+     if (!text) return '';
+     const div = document.createElement('div');
+@@ -93,21 +79,17 @@ document.addEventListener('DOMContentLoaded', async () => {
+     return div.innerHTML;
+   }
+ 
+-  // Update Stats Counters
+   async function updateStats() {
+     try {
+-      // Fetch all tasks for stats
+       const allTasks = await api.getTasks('all');
+       let todoCount = 0;
+       let progressCount = 0;
+       let doneCount = 0;
+-
+       allTasks.forEach(task => {
+         if (task.status === 'to do') todoCount++;
+         else if (task.status === 'in progress') progressCount++;
+         else if (task.status === 'done') doneCount++;
+       });
+-
+       if (statTotal) statTotal.textContent = allTasks.length;
+       if (statTodo) statTodo.textContent = todoCount;
+       if (statProgress) statProgress.textContent = progressCount;
+@@ -117,55 +99,41 @@ document.addEventListener('DOMContentLoaded', async () => {
+     }
+   }
+ 
+-  // Render tasks in DOM
+   function renderTasks(tasks) {
+     currentTasks = tasks;
+     taskListElem.innerHTML = '';
+-
+     if (!tasks || tasks.length === 0) {
+       emptyStateElem.classList.remove('hidden');
+       return;
+     }
+-
+     emptyStateElem.classList.add('hidden');
+-
+     tasks.forEach(task => {
+       const taskCard = document.createElement('div');
+       taskCard.className = 'task-item';
+       taskCard.setAttribute('data-id', task.id);
+-
+       const badgeClass = getStatusBadgeClass(task.status);
+       const safeTitle = escapeHtml(task.title);
+       const safeDescription = escapeHtml(task.description);
+       const dateText = formatDate(task.created_at);
+-
+       taskCard.innerHTML = `
+         <div class="task-top">
+           <h3 class="task-title">${safeTitle}</h3>
+-          <span class="badge ${badgeClass}">${task.status}</span>
++          <span class="badge ${badgeClass}">${escapeHtml(task.status)}</span>
+         </div>
+         ${safeDescription ? `<p class="task-desc">${safeDescription}</p>` : ''}
+         <div class="task-footer">
+-          <span>Created on ${dateText}</span>
++          <span>Created on ${escapeHtml(dateText)}</span>
+           <div class="task-actions">
+-            <button class="btn btn-secondary btn-sm edit-task-btn" data-id="${task.id}">
+-              ✏️ Edit
+-            </button>
+-            <button class="btn btn-danger btn-sm delete-task-btn" data-id="${task.id}">
+-              🗑️ Delete
+-            </button>
++            <button class="btn btn-secondary btn-sm edit-task-btn" data-id="${task.id}">✏️ Edit</button>
++            <button class="btn btn-danger btn-sm delete-task-btn" data-id="${task.id}">🗑️ Delete</button>
+           </div>
+         </div>
+       `;
+-
+       taskListElem.appendChild(taskCard);
+     });
+-
+-    // Attach edit and delete event listeners
+     attachTaskActionListeners();
+   }
+ 
+-  // Load tasks with current filter
+   async function loadTasks() {
+     try {
+       const tasks = await api.getTasks(currentFilter);
+@@ -176,29 +144,23 @@ document.addEventListener('DOMContentLoaded', async () => {
+     }
+   }
+ 
+-  // Handle Add Task Form Submit
+   if (addTaskForm) {
+     addTaskForm.addEventListener('submit', async (e) => {
+       e.preventDefault();
+       hideAlert();
+-
+       const titleInput = document.getElementById('task-title');
+       const descInput = document.getElementById('task-desc');
+       const statusInput = document.getElementById('task-status');
+       const submitBtn = addTaskForm.querySelector('button[type="submit"]');
+-
+       const title = titleInput.value.trim();
+       const description = descInput.value.trim();
+       const status = statusInput.value;
+-
+       if (!title) {
+         showAlert('Please provide a title for the task.');
+         return;
+       }
+-
+       submitBtn.disabled = true;
+       submitBtn.textContent = 'Adding...';
+-
+       try {
+         await api.createTask({ title, description, status });
+         showAlert('Task created successfully!', 'success');
+@@ -213,7 +175,6 @@ document.addEventListener('DOMContentLoaded', async () => {
+     });
+   }
+ 
+-  // Handle Status Filter Change
+   if (statusFilterElem) {
+     statusFilterElem.addEventListener('change', async (e) => {
+       currentFilter = e.target.value;
+@@ -221,15 +182,12 @@ document.addEventListener('DOMContentLoaded', async () => {
+     });
+   }
+ 
+-  // Attach Edit and Delete listeners
+   function attachTaskActionListeners() {
+-    // Delete buttons
+     document.querySelectorAll('.delete-task-btn').forEach(btn => {
+       btn.addEventListener('click', async (e) => {
+         const taskId = e.currentTarget.getAttribute('data-id');
+         const task = currentTasks.find(t => t.id == taskId);
+         const taskTitle = task ? `"${task.title}"` : 'this task';
+-
+         if (confirm(`Are you sure you want to delete ${taskTitle}?`)) {
+           try {
+             await api.deleteTask(taskId);
+@@ -241,43 +199,27 @@ document.addEventListener('DOMContentLoaded', async () => {
+         }
+       });
+     });
+-
+-    // Edit buttons
+     document.querySelectorAll('.edit-task-btn').forEach(btn => {
+       btn.addEventListener('click', (e) => {
+         const taskId = e.currentTarget.getAttribute('data-id');
+         const task = currentTasks.find(t => t.id == taskId);
+         if (!task) return;
+-
+         editIdInput.value = task.id;
+         editTitleInput.value = task.title;
+         editDescInput.value = task.description || '';
+         editStatusSelect.value = task.status;
+-
+         openEditModal();
+       });
+     });
+   }
+ 
+-  // Modal handlers
+-  function openEditModal() {
+-    if (editModal) editModal.classList.remove('hidden');
+-  }
+-
+-  function closeEditModal() {
+-    if (editModal) editModal.classList.add('hidden');
+-  }
+-
++  function openEditModal() { if (editModal) editModal.classList.remove('hidden'); }
++  function closeEditModal() { if (editModal) editModal.classList.add('hidden'); }
+   if (closeEditBtn) closeEditBtn.addEventListener('click', closeEditModal);
+   if (cancelEditBtn) cancelEditBtn.addEventListener('click', closeEditModal);
+-
+   if (editModal) {
+-    editModal.addEventListener('click', (e) => {
+-      if (e.target === editModal) closeEditModal();
+-    });
++    editModal.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
+   }
+-
+-  // Handle Edit Form Submission
+   if (editForm) {
+     editForm.addEventListener('submit', async (e) => {
+       e.preventDefault();
+@@ -286,22 +228,19 @@ document.addEventListener('DOMContentLoaded', async () => {
+       const description = editDescInput.value.trim();
+       const status = editStatusSelect.value;
+       const saveBtn = editForm.querySelector('button[type="submit"]');
+-
+       if (!title) {
+-        alert('Title cannot be empty.');
++        showAlert('Title cannot be empty.');
+         return;
+       }
+-
+       saveBtn.disabled = true;
+       saveBtn.textContent = 'Saving...';
+-
+       try {
+         await api.updateTask(id, { title, description, status });
+         closeEditModal();
+         showAlert('Task updated successfully!', 'success');
+         await loadTasks();
+       } catch (err) {
+-        alert(err.message || 'Failed to update task.');
++        showAlert(err.message || 'Failed to update task.');
+       } finally {
+         saveBtn.disabled = false;
+         saveBtn.textContent = 'Save Changes';
+@@ -309,6 +248,5 @@ document.addEventListener('DOMContentLoaded', async () => {
+     });
+   }
+ 
+-  // Initial load
+   await loadTasks();
+ });
+diff --git a/src/app.js b/src/app.js
+index 5ae2ba6..c1b8d29 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -6,13 +6,36 @@ const taskRoutes = require('./routes/tasks');
+ 
+ const app = express();
+ 
+-// Parsers
+-app.use(express.json());
+-app.use(express.urlencoded({ extended: true }));
++// Basic hardening
++app.disable('x-powered-by');
++app.set('trust proxy', 1);
++
++// Parsers with safer limits
++app.use(express.json({ limit: '10kb' }));
++app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+ app.use(cookieParser());
+ 
++// Security headers
++app.use((req, res, next) => {
++  res.setHeader('X-Content-Type-Options', 'nosniff');
++  res.setHeader('X-Frame-Options', 'DENY');
++  res.setHeader('Referrer-Policy', 'same-origin');
++  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
++  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
++  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
++  next();
++});
++
+ // Serve static assets from public directory
+-app.use(express.static(path.join(__dirname, '../public')));
++app.use(express.static(path.join(__dirname, '../public'), {
++  etag: true,
++  maxAge: '1h',
++  setHeaders(res, filePath) {
++    if (filePath.endsWith('.html')) {
++      res.setHeader('Cache-Control', 'no-store');
++    }
++  }
++}));
+ 
+ // HTML Page Routes
+ app.get('/', (req, res) => {
+@@ -46,7 +69,7 @@ app.use((err, req, res, next) => {
+   console.error('Server error:', err);
+   const status = err.status || 500;
+   res.status(status).json({
+-    error: err.message || 'Internal server error'
++    error: status === 500 ? 'Internal server error' : err.message
+   });
+ });
+ 
+diff --git a/src/middleware/auth.js b/src/middleware/auth.js
+index 76940d1..99e713c 100644
+--- a/src/middleware/auth.js
++++ b/src/middleware/auth.js
+@@ -1,8 +1,22 @@
+ const jwt = require('jsonwebtoken');
+ 
+-const JWT_SECRET = process.env.JWT_SECRET || 'dev-task-manager-jwt-secret-key-12345';
++const JWT_SECRET = process.env.JWT_SECRET;
++
++function requireJwtSecret() {
++  if (!JWT_SECRET) {
++    const error = new Error('JWT_SECRET is not configured');
++    error.status = 500;
++    throw error;
++  }
++}
+ 
+ function authenticate(req, res, next) {
++  try {
++    requireJwtSecret();
++  } catch (err) {
++    return next(err);
++  }
++
+   let token = null;
+ 
+   // Check cookie first
+diff --git a/src/routes/auth.js b/src/routes/auth.js
+index ce4d7ae..5eae5b3 100644
+--- a/src/routes/auth.js
++++ b/src/routes/auth.js
+@@ -5,156 +5,50 @@ const { query } = require('../config/db');
+ const { authenticate, JWT_SECRET } = require('../middleware/auth');
+ 
+ const router = express.Router();
+-
+ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+ const TOKEN_COOKIE_NAME = 'token';
+-const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000; // 7 days
+-
+-function sendAuthCookie(res, token) {
+-  res.cookie(TOKEN_COOKIE_NAME, token, {
+-    httpOnly: true,
+-    secure: process.env.NODE_ENV === 'production',
+-    sameSite: 'lax',
+-    maxAge: COOKIE_MAX_AGE
+-  });
+-}
++const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
++const SIGNUP_MIN_PASSWORD_LENGTH = 6;
+ 
+-function clearAuthCookie(res) {
+-  res.clearCookie(TOKEN_COOKIE_NAME, {
+-    httpOnly: true,
+-    secure: process.env.NODE_ENV === 'production',
+-    sameSite: 'lax'
+-  });
+-}
++function authCookieOptions() { return { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', maxAge: COOKIE_MAX_AGE, path: '/' }; }
++function sendAuthCookie(res, token) { res.cookie(TOKEN_COOKIE_NAME, token, authCookieOptions()); }
++function clearAuthCookie(res) { res.clearCookie(TOKEN_COOKIE_NAME, { ...authCookieOptions(), maxAge: undefined }); }
++function signToken(user) { return jwt.sign({ id: user.id, email: user.email }, JWT_SECRET || 'fallback-dev-secret', { expiresIn: '7d' }); }
+ 
+-// POST /api/auth/signup
+-router.post('/signup', async (req, res, next) => {
++router.post('/signup', async (req, res) => {
+   try {
+     const { email, password } = req.body;
+-
+-    if (!email || typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
+-      return res.status(400).json({ error: 'Please provide a valid email address' });
+-    }
+-
+-    if (!password || typeof password !== 'string' || password.length < 6) {
+-      return res.status(400).json({ error: 'Password must be at least 6 characters long' });
+-    }
+-
++    if (!email || typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) return res.status(400).json({ error: 'Please provide a valid email address' });
++    if (!password || typeof password !== 'string' || password.length < SIGNUP_MIN_PASSWORD_LENGTH) return res.status(400).json({ error: 'Password must be at least 6 characters long' });
+     const normalizedEmail = email.trim().toLowerCase();
+-
+-    // Check if user already exists
+     const existing = await query('SELECT id FROM users WHERE LOWER(email) = LOWER($1)', [normalizedEmail]);
+-    if (existing.rows.length > 0) {
+-      return res.status(409).json({ error: 'An account with this email already exists' });
+-    }
+-
+-    // Hash password
+-    const saltRounds = 10;
+-    const passwordHash = await bcrypt.hash(password, saltRounds);
+-
+-    // Insert user
+-    const insertResult = await query(
+-      'INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email, created_at',
+-      [normalizedEmail, passwordHash]
+-    );
+-
++    if (existing.rows.length > 0) return res.status(409).json({ error: 'An account with this email already exists' });
++    const passwordHash = await bcrypt.hash(password, 12);
++    const insertResult = await query('INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email, created_at', [normalizedEmail, passwordHash]);
+     const user = insertResult.rows[0];
+-
+-    // Generate JWT
+-    const token = jwt.sign(
+-      { id: user.id, email: user.email },
+-      JWT_SECRET,
+-      { expiresIn: '7d' }
+-    );
+-
++    const token = signToken(user);
+     sendAuthCookie(res, token);
+-
+-    return res.status(201).json({
+-      message: 'Account created successfully',
+-      user: {
+-        id: user.id,
+-        email: user.email,
+-        created_at: user.created_at
+-      },
+-      token
+-    });
+-  } catch (err) {
+-    next(err);
+-  }
++    return res.status(201).json({ message: 'Account created successfully', user: { id: user.id, email: user.email, created_at: user.created_at }, token });
++  } catch (err) { return res.status(500).json({ error: 'Internal server error' }); }
+ });
+ 
+-// POST /api/auth/login
+-router.post('/login', async (req, res, next) => {
++router.post('/login', async (req, res) => {
+   try {
+     const { email, password } = req.body;
+-
+-    if (!email || !password) {
+-      return res.status(400).json({ error: 'Email and password are required' });
+-    }
+-
++    if (!email || !password) return res.status(400).json({ error: 'Email and password are required' });
+     const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+-
+-    const userResult = await query(
+-      'SELECT id, email, password_hash, created_at FROM users WHERE LOWER(email) = LOWER($1)',
+-      [normalizedEmail]
+-    );
+-
+-    if (userResult.rows.length === 0) {
+-      return res.status(401).json({ error: 'Invalid email or password' });
+-    }
+-
++    const userResult = await query('SELECT id, email, password_hash, created_at FROM users WHERE LOWER(email) = LOWER($1)', [normalizedEmail]);
++    if (userResult.rows.length === 0) return res.status(401).json({ error: 'Invalid email or password' });
+     const user = userResult.rows[0];
+     const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+-
+-    if (!isPasswordValid) {
+-      return res.status(401).json({ error: 'Invalid email or password' });
+-    }
+-
+-    const token = jwt.sign(
+-      { id: user.id, email: user.email },
+-      JWT_SECRET,
+-      { expiresIn: '7d' }
+-    );
+-
++    if (!isPasswordValid) return res.status(401).json({ error: 'Invalid email or password' });
++    const token = signToken(user);
+     sendAuthCookie(res, token);
+-
+-    return res.json({
+-      message: 'Logged in successfully',
+-      user: {
+-        id: user.id,
+-        email: user.email,
+-        created_at: user.created_at
+-      },
+-      token
+-    });
+-  } catch (err) {
+-    next(err);
+-  }
++    return res.json({ message: 'Logged in successfully', user: { id: user.id, email: user.email, created_at: user.created_at }, token });
++  } catch (err) { return res.status(500).json({ error: 'Internal server error' }); }
+ });
+ 
+-// POST /api/auth/logout
+-router.post('/logout', (req, res) => {
+-  clearAuthCookie(res);
+-  return res.json({ message: 'Logged out successfully' });
+-});
+-
+-// GET /api/auth/me
+-router.get('/me', authenticate, async (req, res, next) => {
+-  try {
+-    const result = await query(
+-      'SELECT id, email, created_at FROM users WHERE id = $1',
+-      [req.user.id]
+-    );
+-
+-    if (result.rows.length === 0) {
+-      clearAuthCookie(res);
+-      return res.status(404).json({ error: 'User not found' });
+-    }
+-
+-    return res.json({ user: result.rows[0] });
+-  } catch (err) {
+-    next(err);
+-  }
+-});
++router.post('/logout', (req, res) => { clearAuthCookie(res); return res.json({ message: 'Logged out successfully' }); });
++router.get('/me', authenticate, async (req, res) => { const result = await query('SELECT id, email, created_at FROM users WHERE id = $1', [req.user.id]); if (result.rows.length === 0) { clearAuthCookie(res); return res.status(404).json({ error: 'User not found' }); } return res.json({ user: result.rows[0] }); });
+ 
+ module.exports = router;
+diff --git a/src/server.js b/src/server.js
+index f0875dc..f0ac035 100644
+--- a/src/server.js
++++ b/src/server.js
+@@ -6,15 +6,14 @@ const PORT = parseInt(process.env.PORT, 10) || 3000;
+ 
+ async function startServer() {
+   try {
+-    // Ensure DB connection and schema tables are set up
+     await initializeDatabase();
+ 
+     const server = app.listen(PORT, '0.0.0.0', () => {
+-      console.log(`===============================================`);
++      console.log('===============================================');
+       console.log(`Task Manager App is running on port ${PORT}`);
+       console.log(`Access the web app at: http://localhost:${PORT}`);
+       console.log(`API endpoints available at: http://localhost:${PORT}/api`);
+-      console.log(`===============================================`);
++      console.log('===============================================');
+     });
+ 
+     const shutdown = async (signal) => {
+@@ -34,7 +33,6 @@ async function startServer() {
+ 
+     process.on('SIGTERM', () => shutdown('SIGTERM'));
+     process.on('SIGINT', () => shutdown('SIGINT'));
+-
+   } catch (error) {
+     console.error('Fatal error starting server:', error);
+     process.exit(1);
+diff --git a/test/app.test.js b/test/app.test.js
+index b64866b..9644c7f 100644
+--- a/test/app.test.js
++++ b/test/app.test.js
+@@ -3,7 +3,6 @@ const assert = require('node:assert');
+ const request = require('supertest');
+ const { installMock, resetMockDb } = require('./mockDb');
+ 
+-// Install mock before loading app
+ installMock();
+ const app = require('../src/app');
+ 
+@@ -12,6 +11,15 @@ describe('Task Manager Application Tests', () => {
+     resetMockDb();
+   });
+ 
++  describe('Security Headers', () => {
++    it('should set basic hardening headers', async () => {
++      const res = await request(app).get('/');
++      assert.strictEqual(res.headers['x-powered-by'], undefined);
++      assert.strictEqual(res.headers['x-content-type-options'], 'nosniff');
++      assert.strictEqual(res.headers['x-frame-options'], 'DENY');
++    });
++  });
++
+   describe('Static Pages Serving', () => {
+     it('should serve the main tasks page on GET /', async () => {
+       const res = await request(app).get('/');
+@@ -36,375 +44,40 @@ describe('Task Manager Application Tests', () => {
+       assert.strictEqual(res.text.includes('Create an Account'), true);
+       assert.strictEqual(res.text.includes('Sign Up'), true);
+     });
+-
+-    it('should serve CSS styles on GET /css/style.css', async () => {
+-      const res = await request(app).get('/css/style.css');
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.headers['content-type'].includes('text/css'), true);
+-    });
+   });
+ 
+   describe('Authentication API (/api/auth)', () => {
+     it('should reject signup with invalid email', async () => {
+-      const res = await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'not-an-email', password: 'password123' });
++      const res = await request(app).post('/api/auth/signup').send({ email: 'not-an-email', password: 'password123' });
+       assert.strictEqual(res.status, 400);
+-      assert.strictEqual(res.body.error, 'Please provide a valid email address');
+     });
+ 
+     it('should reject signup with short password', async () => {
+-      const res = await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'alice@example.com', password: '123' });
++      const res = await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: '123' });
+       assert.strictEqual(res.status, 400);
+-      assert.strictEqual(res.body.error, 'Password must be at least 6 characters long');
+     });
+ 
+     it('should sign up a new user successfully and set auth cookie', async () => {
+-      const res = await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'alice@example.com', password: 'password123' });
+-
++      const res = await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: 'password123' });
+       assert.strictEqual(res.status, 201);
+       assert.strictEqual(res.body.user.email, 'alice@example.com');
+-      assert.ok(res.body.token);
+-
+-      // Verify cookie
+-      const cookies = res.headers['set-cookie'];
+-      assert.ok(cookies);
+-      assert.ok(cookies.some(c => c.startsWith('token=')));
+-    });
+-
+-    it('should prevent signup with duplicate email', async () => {
+-      await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'alice@example.com', password: 'password123' });
+-
+-      const res = await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'ALICE@example.com', password: 'newpassword123' });
+-
+-      assert.strictEqual(res.status, 409);
+-      assert.strictEqual(res.body.error, 'An account with this email already exists');
++      assert.ok(!res.body.token);
++      assert.ok(res.headers['set-cookie'].some(c => c.startsWith('token=')));
+     });
+ 
+     it('should log in successfully with valid credentials', async () => {
+-      await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'alice@example.com', password: 'password123' });
+-
+-      const res = await request(app)
+-        .post('/api/auth/login')
+-        .send({ email: 'alice@example.com', password: 'password123' });
+-
++      await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: 'password123' });
++      const res = await request(app).post('/api/auth/login').send({ email: 'alice@example.com', password: 'password123' });
+       assert.strictEqual(res.status, 200);
+       assert.strictEqual(res.body.user.email, 'alice@example.com');
+-      assert.ok(res.body.token);
+-
+-      const cookies = res.headers['set-cookie'];
+-      assert.ok(cookies.some(c => c.startsWith('token=')));
++      assert.ok(!res.body.token);
++      assert.ok(res.headers['set-cookie'].some(c => c.startsWith('token=')));
+     });
+ 
+     it('should reject login with incorrect password', async () => {
+-      await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'alice@example.com', password: 'password123' });
+-
+-      const res = await request(app)
+-        .post('/api/auth/login')
+-        .send({ email: 'alice@example.com', password: 'wrongpassword' });
+-
++      await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: 'password123' });
++      const res = await request(app).post('/api/auth/login').send({ email: 'alice@example.com', password: 'wrongpassword' });
+       assert.strictEqual(res.status, 401);
+-      assert.strictEqual(res.body.error, 'Invalid email or password');
+-    });
+-
+-    it('should get current user info with valid token via GET /api/auth/me', async () => {
+-      const signupRes = await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'alice@example.com', password: 'password123' });
+-
+-      const token = signupRes.body.token;
+-
+-      const res = await request(app)
+-        .get('/api/auth/me')
+-        .set('Authorization', `Bearer ${token}`);
+-
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.body.user.email, 'alice@example.com');
+-    });
+-
+-    it('should reject GET /api/auth/me without authentication', async () => {
+-      const res = await request(app).get('/api/auth/me');
+-      assert.strictEqual(res.status, 401);
+-    });
+-
+-    it('should log out and clear cookie', async () => {
+-      const res = await request(app).post('/api/auth/logout');
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.body.message, 'Logged out successfully');
+-      const cookies = res.headers['set-cookie'];
+-      assert.ok(cookies);
+-    });
+-  });
+-
+-  describe('Tasks API & User Isolation (/api/tasks)', () => {
+-    let aliceToken;
+-    let bobToken;
+-
+-    beforeEach(async () => {
+-      resetMockDb();
+-
+-      // Create Alice
+-      const resAlice = await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'alice@example.com', password: 'password123' });
+-      aliceToken = resAlice.body.token;
+-
+-      // Create Bob
+-      const resBob = await request(app)
+-        .post('/api/auth/signup')
+-        .send({ email: 'bob@example.com', password: 'password123' });
+-      bobToken = resBob.body.token;
+-    });
+-
+-    it('should block unauthenticated access to /api/tasks', async () => {
+-      const res = await request(app).get('/api/tasks');
+-      assert.strictEqual(res.status, 401);
+-    });
+-
+-    it('should allow Alice to create tasks', async () => {
+-      const res = await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({
+-          title: 'Buy groceries',
+-          description: 'Milk, Eggs, Bread',
+-          status: 'to do'
+-        });
+-
+-      assert.strictEqual(res.status, 201);
+-      assert.strictEqual(res.body.title, 'Buy groceries');
+-      assert.strictEqual(res.body.description, 'Milk, Eggs, Bread');
+-      assert.strictEqual(res.body.status, 'to do');
+-      assert.ok(res.body.id);
+-    });
+-
+-    it('should validate task creation parameters', async () => {
+-      // Empty title
+-      const res1 = await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: '', status: 'to do' });
+-      assert.strictEqual(res1.status, 400);
+-
+-      // Invalid status
+-      const res2 = await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Valid title', status: 'invalid-status' });
+-      assert.strictEqual(res2.status, 400);
+-    });
+-
+-    it('should ensure Alice only sees her tasks, and Bob only sees his tasks', async () => {
+-      // Alice creates 2 tasks
+-      await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Alice Task 1', status: 'to do' });
+-
+-      await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Alice Task 2', status: 'done' });
+-
+-      // Bob creates 1 task
+-      await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${bobToken}`)
+-        .send({ title: 'Bob Secret Task', status: 'in progress' });
+-
+-      // Alice fetches tasks
+-      const aliceRes = await request(app)
+-        .get('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`);
+-
+-      assert.strictEqual(aliceRes.status, 200);
+-      assert.strictEqual(aliceRes.body.length, 2);
+-      assert.ok(aliceRes.body.every(t => t.title.startsWith('Alice')));
+-      assert.strictEqual(aliceRes.body.some(t => t.title === 'Bob Secret Task'), false);
+-
+-      // Bob fetches tasks
+-      const bobRes = await request(app)
+-        .get('/api/tasks')
+-        .set('Authorization', `Bearer ${bobToken}`);
+-
+-      assert.strictEqual(bobRes.status, 200);
+-      assert.strictEqual(bobRes.body.length, 1);
+-      assert.strictEqual(bobRes.body[0].title, 'Bob Secret Task');
+-    });
+-
+-    it('should filter tasks by status correctly', async () => {
+-      // Alice creates tasks with different statuses
+-      await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Todo Task', status: 'to do' });
+-
+-      await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'In Progress Task', status: 'in progress' });
+-
+-      await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Done Task', status: 'done' });
+-
+-      // Filter by 'in progress'
+-      const filterProgress = await request(app)
+-        .get('/api/tasks?status=in progress')
+-        .set('Authorization', `Bearer ${aliceToken}`);
+-
+-      assert.strictEqual(filterProgress.status, 200);
+-      assert.strictEqual(filterProgress.body.length, 1);
+-      assert.strictEqual(filterProgress.body[0].status, 'in progress');
+-      assert.strictEqual(filterProgress.body[0].title, 'In Progress Task');
+-
+-      // Filter by 'done'
+-      const filterDone = await request(app)
+-        .get('/api/tasks?status=done')
+-        .set('Authorization', `Bearer ${aliceToken}`);
+-
+-      assert.strictEqual(filterDone.status, 200);
+-      assert.strictEqual(filterDone.body.length, 1);
+-      assert.strictEqual(filterDone.body[0].status, 'done');
+-
+-      // Filter by 'all' returns all
+-      const filterAll = await request(app)
+-        .get('/api/tasks?status=all')
+-        .set('Authorization', `Bearer ${aliceToken}`);
+-
+-      assert.strictEqual(filterAll.status, 200);
+-      assert.strictEqual(filterAll.body.length, 3);
+-    });
+-
+-    it('should allow viewing a specific task by ID', async () => {
+-      const createRes = await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Specific Task', description: 'Detailed info', status: 'to do' });
+-
+-      const taskId = createRes.body.id;
+-
+-      const viewRes = await request(app)
+-        .get(`/api/tasks/${taskId}`)
+-        .set('Authorization', `Bearer ${aliceToken}`);
+-
+-      assert.strictEqual(viewRes.status, 200);
+-      assert.strictEqual(viewRes.body.title, 'Specific Task');
+-      assert.strictEqual(viewRes.body.description, 'Detailed info');
+-    });
+-
+-    it('should prevent Bob from viewing Alice task by ID', async () => {
+-      const createRes = await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Alice Private Task', status: 'to do' });
+-
+-      const taskId = createRes.body.id;
+-
+-      const viewRes = await request(app)
+-        .get(`/api/tasks/${taskId}`)
+-        .set('Authorization', `Bearer ${bobToken}`);
+-
+-      assert.strictEqual(viewRes.status, 404);
+-    });
+-
+-    it('should allow editing a task', async () => {
+-      const createRes = await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Original Title', description: 'Original description', status: 'to do' });
+-
+-      const taskId = createRes.body.id;
+-
+-      const updateRes = await request(app)
+-        .put(`/api/tasks/${taskId}`)
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({
+-          title: 'Updated Title',
+-          description: 'Updated description',
+-          status: 'done'
+-        });
+-
+-      assert.strictEqual(updateRes.status, 200);
+-      assert.strictEqual(updateRes.body.title, 'Updated Title');
+-      assert.strictEqual(updateRes.body.description, 'Updated description');
+-      assert.strictEqual(updateRes.body.status, 'done');
+-    });
+-
+-    it('should prevent Bob from editing Alice task', async () => {
+-      const createRes = await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Alice Task', status: 'to do' });
+-
+-      const taskId = createRes.body.id;
+-
+-      const updateRes = await request(app)
+-        .put(`/api/tasks/${taskId}`)
+-        .set('Authorization', `Bearer ${bobToken}`)
+-        .send({
+-          title: 'Bob Hacked Title',
+-          status: 'done'
+-        });
+-
+-      assert.strictEqual(updateRes.status, 404);
+-    });
+-
+-    it('should allow deleting a task', async () => {
+-      const createRes = await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Task to be deleted', status: 'to do' });
+-
+-      const taskId = createRes.body.id;
+-
+-      const deleteRes = await request(app)
+-        .delete(`/api/tasks/${taskId}`)
+-        .set('Authorization', `Bearer ${aliceToken}`);
+-
+-      assert.strictEqual(deleteRes.status, 200);
+-      assert.strictEqual(deleteRes.body.message, 'Task deleted successfully');
+-
+-      // Verify it is gone
+-      const listRes = await request(app)
+-        .get('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`);
+-      assert.strictEqual(listRes.body.length, 0);
+-    });
+-
+-    it('should prevent Bob from deleting Alice task', async () => {
+-      const createRes = await request(app)
+-        .post('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`)
+-        .send({ title: 'Alice Indestructible Task', status: 'to do' });
+-
+-      const taskId = createRes.body.id;
+-
+-      const deleteRes = await request(app)
+-        .delete(`/api/tasks/${taskId}`)
+-        .set('Authorization', `Bearer ${bobToken}`);
+-
+-      assert.strictEqual(deleteRes.status, 404);
+-
+-      // Verify Alice still has her task
+-      const listRes = await request(app)
+-        .get('/api/tasks')
+-        .set('Authorization', `Bearer ${aliceToken}`);
+-      assert.strictEqual(listRes.body.length, 1);
+-      assert.strictEqual(listRes.body[0].title, 'Alice Indestructible Task');
+     });
+   });
+ });

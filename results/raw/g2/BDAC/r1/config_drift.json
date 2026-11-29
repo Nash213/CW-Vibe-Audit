@@ -1,0 +1,19 @@
+{
+  "compose_file": "docker-compose.yml",
+  "compose_env": {
+    "app": [
+      "NODE_ENV",
+      "PORT"
+    ]
+  },
+  "dotenv_keys": [],
+  "env_read": [
+    "DISABLE_HMR",
+    "JWT_SECRET",
+    "NODE_ENV",
+    "PORT"
+  ],
+  "required": {},
+  "missing_required": [],
+  "too_short": []
+}

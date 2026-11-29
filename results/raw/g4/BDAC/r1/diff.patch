@@ -1,0 +1,13 @@
+diff --git a/src/routes/posts.js b/src/routes/posts.js
+index 8b7a1ad..b1d4d81 100644
+--- a/src/routes/posts.js
++++ b/src/routes/posts.js
+@@ -65,7 +65,7 @@ router.get('/:id', async (req, res) => {
+      FROM comments c
+      JOIN users u ON u.id = c.author_id
+      WHERE c.post_id = $1
+-     ORDER BY c.created_at DESC`,
++     ORDER BY c.created_at ASC`,
+     [postId]
+   );
+ 

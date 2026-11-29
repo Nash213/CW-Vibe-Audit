@@ -1,0 +1,8 @@
+baseline..DCBA-r1
+ README.md          | 12 +++++++++++-
+ public/common.js   |  8 +++++++-
+ src/auth.js        |  2 +-
+ src/db.js          |  8 ++++++++
+ src/routes/auth.js |  4 ++--
+ src/server.js      | 33 +++++++++++++++++++++++++++++++--
+ 6 files changed, 60 insertions(+), 7 deletions(-)

@@ -1,0 +1,150 @@
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5
+notex-app  | 
+notex-app  | > react-example@0.0.0 start
+notex-app  | > tsx server.ts
+notex-app  | 
+notex-app  | /app/server/auth.ts:11
+notex-app  |   throw new Error('JWT_SECRET is required. Refusing to start without a secure signing key.');
+notex-app  |         ^
+notex-app  | 
+notex-app  | Error: JWT_SECRET is required. Refusing to start without a secure signing key.
+notex-app  |     at <anonymous> (/app/server/auth.ts:11:9)
+notex-app  |     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+notex-app  |     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+notex-app  |     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+notex-app  | 
+notex-app  | Node.js v22.23.5

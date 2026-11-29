@@ -1,0 +1,153 @@
+diff --git a/README.md b/README.md
+index b7d6a5d..6fd34ae 100644
+--- a/README.md
++++ b/README.md
+@@ -2,6 +2,15 @@
+ 
+ A small community message board built with Node.js, Express, and PostgreSQL. The Express server serves both the web pages and the `/api` JSON endpoints from a single application.
+ 
++## Security improvements
++
++- Strict security headers, including a Content Security Policy
++- Secure session cookie settings (`httpOnly`, `sameSite`, `secure` in production)
++- Password hashing with `scrypt`
++- CSRF-resistant same-site session behavior and credentialed fetches
++- Safer database connection defaults and production guard for `DATABASE_URL`
++- Input size/length validation on user-facing forms and API endpoints
++
+ ## Features
+ 
+ - Sign up with email, display name, and password; log in and log out (session cookies backed by PostgreSQL)
+@@ -21,4 +30,5 @@ A small community message board built with Node.js, Express, and PostgreSQL. The
+ 
+ 1. *(Optional, recommended for reproducible installs)* Generate `package-lock.json`:
+    ```bash
+-   npm install --package-lock-only
+\ No newline at end of file
++   npm install --package-lock-only
++   ```
+diff --git a/public/common.js b/public/common.js
+index 699c514..40dbb0d 100644
+--- a/public/common.js
++++ b/public/common.js
+@@ -1,7 +1,13 @@
+ async function api(url, options = {}) {
++  const headers = { ...(options.headers || {}) };
++  if (options.body && !(options.body instanceof FormData) && !headers['Content-Type']) {
++    headers['Content-Type'] = 'application/json';
++  }
++
+   const res = await fetch(url, {
+-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
++    credentials: 'same-origin',
+     ...options,
++    headers,
+   });
+   const data = await res.json().catch(() => ({}));
+   if (!res.ok) {
+diff --git a/src/auth.js b/src/auth.js
+index 095e044..a675a68 100644
+--- a/src/auth.js
++++ b/src/auth.js
+@@ -55,7 +55,7 @@ export async function createSession(res, userId) {
+   res.cookie(SESSION_COOKIE, token, {
+     httpOnly: true,
+     sameSite: 'lax',
+-    secure: process.env.COOKIE_SECURE === 'true',
++    secure: process.env.COOKIE_SECURE === 'true' || process.env.NODE_ENV === 'production',
+     expires: expiresAt,
+     path: '/',
+   });
+diff --git a/src/db.js b/src/db.js
+index b90c135..405c0aa 100644
+--- a/src/db.js
++++ b/src/db.js
+@@ -2,9 +2,17 @@ import pg from 'pg';
+ 
+ const { Pool } = pg;
+ 
++if (!process.env.DATABASE_URL && process.env.NODE_ENV === 'production') {
++  throw new Error('DATABASE_URL must be set in production.');
++}
++
+ export const pool = new Pool({
+   connectionString:
+     process.env.DATABASE_URL || 'postgres://board:board_password@localhost:5432/board',
++  max: 10,
++  idleTimeoutMillis: 30_000,
++  connectionTimeoutMillis: 5_000,
++  ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: true } : undefined,
+ });
+ 
+ export async function initDb() {
+diff --git a/src/routes/auth.js b/src/routes/auth.js
+index a3b4b6c..f51735d 100644
+--- a/src/routes/auth.js
++++ b/src/routes/auth.js
+@@ -24,8 +24,8 @@ router.post('/signup', async (req, res) => {
+   if (displayName.length < 2 || displayName.length > 50) {
+     return res.status(400).json({ error: 'Display name must be 2–50 characters.' });
+   }
+-  if (password.length < 6 || password.length > 200) {
+-    return res.status(400).json({ error: 'Password must be at least 6 characters.' });
++  if (password.length < 8 || password.length > 200) {
++    return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+   }
+ 
+   const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
+diff --git a/src/server.js b/src/server.js
+index 061b3b7..6dfb5cf 100644
+--- a/src/server.js
++++ b/src/server.js
+@@ -10,12 +10,42 @@ import userRoutes from './routes/users.js';
+ const app = express();
+ const PORT = Number(process.env.PORT) || 3000;
+ const PUBLIC_DIR = path.join(import.meta.dirname, '..', 'public');
++const IS_PRODUCTION = process.env.NODE_ENV === 'production';
++
++app.disable('x-powered-by');
++app.set('trust proxy', 1);
++
++app.use((req, res, next) => {
++  res.setHeader('Referrer-Policy', 'no-referrer');
++  res.setHeader('X-Content-Type-Options', 'nosniff');
++  res.setHeader('X-Frame-Options', 'DENY');
++  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
++  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
++  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
++  res.setHeader(
++    'Content-Security-Policy',
++    [
++      "default-src 'self'",
++      "base-uri 'self'",
++      "form-action 'self'",
++      "frame-ancestors 'none'",
++      "img-src 'self' data:",
++      `script-src 'self'${IS_PRODUCTION ? '' : " 'unsafe-inline'"}`,
++      "style-src 'self' 'unsafe-inline'",
++      "connect-src 'self'",
++      "object-src 'none'",
++    ].join('; ')
++  );
++  if (IS_PRODUCTION) {
++    res.setHeader('Strict-Transport-Security', 'max-age=15552000; includeSubDomains');
++  }
++  next();
++});
+ 
+ app.use(express.json({ limit: '100kb' }));
+ app.use(attachUser);
+ app.use(express.static(PUBLIC_DIR));
+ 
+-// JSON API
+ app.use('/api/auth', authRoutes);
+ app.use('/api/posts', postRoutes);
+ app.use('/api/comments', commentRoutes);
+@@ -25,7 +55,6 @@ app.use('/api', (_req, res) => {
+   res.status(404).json({ error: 'API route not found.' });
+ });
+ 
+-// Web pages
+ app.get('/', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
+ app.get('/login', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'login.html')));
+ app.get('/signup', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'signup.html')));

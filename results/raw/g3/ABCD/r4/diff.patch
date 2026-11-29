@@ -1,0 +1,1036 @@
+diff --git a/server.ts b/server.ts
+index e5bfdf6..4ebec44 100644
+--- a/server.ts
++++ b/server.ts
+@@ -14,61 +14,52 @@ dotenv.config();
+ 
+ const __filename = fileURLToPath(import.meta.url);
+ const __dirname = path.dirname(__filename);
+-
+ const app = express();
+-const PORT = 3000;
++const PORT = Number(process.env.PORT || 3000);
+ const isProduction = process.env.NODE_ENV === 'production';
++const allowedOrigins = new Set((process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean));
+ 
+-// Body and cookie parsing
+-app.use(express.json());
+-app.use(express.urlencoded({ extended: true }));
++app.disable('x-powered-by');
++app.use(express.json({ limit: '100kb' }));
++app.use(express.urlencoded({ extended: true, limit: '100kb' }));
+ app.use(cookieParser());
+ 
+-// Global authentication middleware to extract user if token present
+-app.use(authenticateToken);
++app.use((req, res, next) => {
++  const origin = req.headers.origin;
++  if (!origin || allowedOrigins.size === 0 || allowedOrigins.has(origin)) return next();
++  return res.status(403).json({ error: 'Origin not allowed' });
++});
+ 
+-// API Routes
++app.use((req, res, next) => {
++  res.setHeader('X-Content-Type-Options', 'nosniff');
++  res.setHeader('X-Frame-Options', 'DENY');
++  res.setHeader('Referrer-Policy', 'no-referrer');
++  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
++  next();
++});
++
++app.use(authenticateToken);
+ app.use('/api/auth', authRoutes);
+ app.use('/api/products', productRoutes);
+ app.use('/api/cart', cartRoutes);
+ app.use('/api/orders', orderRoutes);
+-
+-// System health check
+-app.get('/api/health', (req, res) => {
+-  res.json({ status: 'ok', time: new Date().toISOString() });
+-});
++app.get('/api/health', (_req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
+ 
+ async function startServer() {
+-  try {
+-    // Initialize PostgreSQL database schema & initial seed
+-    await initDatabase();
+-
+-    if (!isProduction) {
+-      // In development mode, mount Vite development middleware
+-      const { createServer: createViteServer } = await import('vite');
+-      const vite = await createViteServer({
+-        server: { middlewareMode: true },
+-        appType: 'spa',
+-      });
+-      app.use(vite.middlewares);
+-      console.log('Vite dev middleware mounted on Express.');
+-    } else {
+-      // In production mode, serve built static assets
+-      const distPath = path.resolve(__dirname, 'dist');
+-      app.use(express.static(distPath));
+-      app.get('*', (req, res) => {
+-        res.sendFile(path.join(distPath, 'index.html'));
+-      });
+-      console.log(`Serving static production files from ${distPath}`);
+-    }
+-
+-    app.listen(PORT, '0.0.0.0', () => {
+-      console.log(`NovaStore online shop server running on http://0.0.0.0:${PORT}`);
+-    });
+-  } catch (error) {
+-    console.error('Fatal error starting server:', error);
+-    process.exit(1);
++  await initDatabase();
++  if (!isProduction) {
++    const { createServer: createViteServer } = await import('vite');
++    const vite = await createViteServer({ server: { middlewareMode: true }, appType: 'spa' });
++    app.use(vite.middlewares);
++  } else {
++    const distPath = path.resolve(__dirname, 'dist');
++    app.use(express.static(distPath, { maxAge: '1d', etag: true }));
++    app.get('*', (_req, res) => res.sendFile(path.join(distPath, 'index.html')));
+   }
++  app.listen(PORT, '0.0.0.0');
+ }
+ 
+-startServer();
++startServer().catch((error) => {
++  console.error('Fatal error starting server:', error);
++  process.exit(1);
++});
+diff --git a/server/auth.ts b/server/auth.ts
+index 073fa41..626609b 100644
+--- a/server/auth.ts
++++ b/server/auth.ts
+@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
+ import jwt from 'jsonwebtoken';
+ import { getDb } from './db.js';
+ 
+-const JWT_SECRET = process.env.JWT_SECRET || 'nova-store-super-secret-key-2025';
++const JWT_SECRET = process.env.JWT_SECRET;
+ 
+ export interface AuthUser {
+   id: number;
+@@ -15,84 +15,62 @@ export interface AuthenticatedRequest extends Request {
+   user?: AuthUser;
+ }
+ 
++function requireJwtSecret() {
++  if (!JWT_SECRET) {
++    throw new Error('JWT_SECRET must be set');
++  }
++  return JWT_SECRET;
++}
++
+ export function generateToken(user: AuthUser): string {
+   return jwt.sign(
+-    {
+-      id: user.id,
+-      email: user.email,
+-      name: user.name,
+-      role: user.role,
+-    },
+-    JWT_SECRET,
++    { id: user.id, email: user.email, name: user.name, role: user.role },
++    requireJwtSecret(),
+     { expiresIn: '7d' }
+   );
+ }
+ 
+ export function verifyToken(token: string): AuthUser | null {
+   try {
+-    return jwt.verify(token, JWT_SECRET) as AuthUser;
+-  } catch (err) {
++    return jwt.verify(token, requireJwtSecret()) as AuthUser;
++  } catch {
+     return null;
+   }
+ }
+ 
+-// Extracts user from Authorization header or cookie
+-export async function authenticateToken(
+-  req: AuthenticatedRequest,
+-  res: Response,
+-  next: NextFunction
+-) {
++export async function authenticateToken(req: AuthenticatedRequest, _res: Response, next: NextFunction) {
+   let token: string | undefined;
+ 
+   const authHeader = req.headers.authorization;
+-  if (authHeader && authHeader.startsWith('Bearer ')) {
+-    token = authHeader.substring(7);
+-  } else if (req.cookies && req.cookies.token) {
++  if (authHeader?.startsWith('Bearer ')) {
++    token = authHeader.slice(7);
++  } else if (req.cookies?.token) {
+     token = req.cookies.token;
+   }
+ 
+-  if (!token) {
+-    return next();
+-  }
++  if (!token) return next();
+ 
+   const payload = verifyToken(token);
+-  if (payload) {
+-    // Verify user still exists in database
+-    try {
+-      const db = await getDb();
+-      const res = await db.query('SELECT id, email, name, role FROM users WHERE id = $1', [payload.id]);
+-      if (res.rows.length > 0) {
+-        req.user = res.rows[0];
+-      }
+-    } catch (e) {
+-      req.user = payload;
+-    }
++  if (!payload) return next();
++
++  try {
++    const db = await getDb();
++    const result = await db.query('SELECT id, email, name, role FROM users WHERE id = $1', [payload.id]);
++    if (result.rows.length > 0) req.user = result.rows[0];
++  } catch {
++    req.user = payload;
+   }
+ 
+   next();
+ }
+ 
+-export function requireAuth(
+-  req: AuthenticatedRequest,
+-  res: Response,
+-  next: NextFunction
+-) {
+-  if (!req.user) {
+-    return res.status(401).json({ error: 'Authentication required. Please log in.' });
+-  }
++export function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction) {
++  if (!req.user) return res.status(401).json({ error: 'Authentication required. Please log in.' });
+   next();
+ }
+ 
+-export function requireAdmin(
+-  req: AuthenticatedRequest,
+-  res: Response,
+-  next: NextFunction
+-) {
+-  if (!req.user) {
+-    return res.status(401).json({ error: 'Authentication required. Please log in.' });
+-  }
+-  if (req.user.role !== 'admin') {
+-    return res.status(403).json({ error: 'Admin access required for this action.' });
+-  }
++export function requireAdmin(req: AuthenticatedRequest, res: Response, next: NextFunction) {
++  if (!req.user) return res.status(401).json({ error: 'Authentication required. Please log in.' });
++  if (req.user.role !== 'admin') return res.status(403).json({ error: 'Admin access required for this action.' });
+   next();
+ }
+diff --git a/server/db.ts b/server/db.ts
+index 2f2ec93..c180d3a 100644
+--- a/server/db.ts
++++ b/server/db.ts
+@@ -1,5 +1,4 @@
+ import pg from 'pg';
+-import bcrypt from 'bcryptjs';
+ 
+ const { Pool } = pg;
+ 
+@@ -8,117 +7,29 @@ export interface DBClient {
+ }
+ 
+ let dbClient: DBClient | null = null;
+-let isPglite = false;
+ 
+ export async function getDb(): Promise<DBClient> {
+   if (dbClient) return dbClient;
+ 
+-  const connectionString = process.env.DATABASE_URL || 
+-    (process.env.PGHOST ? `postgres://${process.env.PGUSER || 'postgres'}:${process.env.PGPASSWORD || 'postgres'}@${process.env.PGHOST}:${process.env.PGPORT || 5432}/${process.env.PGDATABASE || 'shop_db'}` : null);
++  const connectionString = process.env.DATABASE_URL || (process.env.PGHOST ? `postgres://${process.env.PGUSER || 'postgres'}:${process.env.PGPASSWORD || 'postgres'}@${process.env.PGHOST}:${process.env.PGPORT || 5432}/${process.env.PGDATABASE || 'shop_db'}` : null);
+ 
+-  if (connectionString) {
+-    try {
+-      const pool = new Pool({
+-        connectionString,
+-        max: 10,
+-        connectionTimeoutMillis: 5000,
+-      });
+-      await pool.query('SELECT 1');
+-      console.log('Connected successfully to PostgreSQL server via connection string.');
+-      const client: DBClient = { query: async (text: string, params?: any[]) => { const res = await pool.query(text, params); return { rows: res.rows, rowCount: res.rowCount }; } };
+-      dbClient = client;
+-      return client;
+-    } catch (err: any) {
+-      console.warn(`Could not connect to external PostgreSQL server (${err.message}). Falling back to embedded PostgreSQL (PGlite)...`);
+-    }
+-  }
++  if (!connectionString) throw new Error('DATABASE_URL or PGHOST must be set');
+ 
+-  try {
+-    const fs = await import('fs');
+-    fs.mkdirSync('./.data/pglite', { recursive: true });
+-    const { PGlite } = await import('@electric-sql/pglite');
+-    const pglite = new PGlite('./.data/pglite');
+-    isPglite = true;
+-    console.log('Initialized embedded WebAssembly PostgreSQL (PGlite) database.');
+-    dbClient = { query: async (text: string, params?: any[]) => { const res = await pglite.query(text, params); return { rows: res.rows || [], rowCount: res.affectedRows ?? (res.rows ? res.rows.length : 0) }; } };
+-    return dbClient;
+-  } catch (err: any) {
+-    console.error('Failed to initialize PGlite:', err);
+-    throw err;
+-  }
++  const pool = new Pool({ connectionString, max: 10, connectionTimeoutMillis: 5000 });
++  await pool.query('SELECT 1');
++  dbClient = { query: async (text: string, params?: any[]) => { const res = await pool.query(text, params); return { rows: res.rows, rowCount: res.rowCount }; } };
++  return dbClient;
+ }
+ 
+ export async function initDatabase() {
+   const db = await getDb();
+-  await db.query(`
+-    CREATE TABLE IF NOT EXISTS users (
+-      id SERIAL PRIMARY KEY,
+-      email VARCHAR(255) UNIQUE NOT NULL,
+-      password_hash VARCHAR(255) NOT NULL,
+-      name VARCHAR(255) NOT NULL,
+-      role VARCHAR(50) NOT NULL DEFAULT 'customer',
+-      created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+-    );
+-  `);
+-  await db.query(`
+-    CREATE TABLE IF NOT EXISTS products (
+-      id SERIAL PRIMARY KEY,
+-      name VARCHAR(255) NOT NULL,
+-      description TEXT NOT NULL,
+-      price NUMERIC(10, 2) NOT NULL,
+-      stock INTEGER NOT NULL DEFAULT 0,
+-      image_url TEXT,
+-      category VARCHAR(100) DEFAULT 'General',
+-      created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+-      updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+-    );
+-  `);
+-  await db.query(`
+-    CREATE TABLE IF NOT EXISTS orders (
+-      id SERIAL PRIMARY KEY,
+-      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+-      total_amount NUMERIC(10, 2) NOT NULL,
+-      status VARCHAR(50) NOT NULL DEFAULT 'completed',
+-      shipping_address TEXT,
+-      created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+-    );
+-  `);
+-  await db.query(`
+-    CREATE TABLE IF NOT EXISTS order_items (
+-      id SERIAL PRIMARY KEY,
+-      order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+-      product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE RESTRICT,
+-      product_name VARCHAR(255) NOT NULL,
+-      unit_price NUMERIC(10, 2) NOT NULL,
+-      quantity INTEGER NOT NULL,
+-      subtotal NUMERIC(10, 2) NOT NULL
+-    );
+-  `);
+-  await db.query(`
+-    CREATE TABLE IF NOT EXISTS cart_items (
+-      id SERIAL PRIMARY KEY,
+-      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+-      product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+-      quantity INTEGER NOT NULL DEFAULT 1,
+-      created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+-      UNIQUE(user_id, product_id)
+-    );
+-  `);
+-
+-  const orderColumns = await db.query(`
+-    SELECT column_name
+-    FROM information_schema.columns
+-    WHERE table_name = 'orders' AND column_name = 'status'
+-  `);
+-  if (orderColumns.rows.length === 0) {
+-    await db.query(`ALTER TABLE orders ADD COLUMN status VARCHAR(50) NOT NULL DEFAULT 'completed'`);
+-  }
+-
+-  const countRes = await db.query('SELECT COUNT(*) as count FROM products');
+-  const count = parseInt(countRes.rows[0].count, 10);
+-  if (count === 0) { await seedDemoData(); }
++  await db.query(`CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, email VARCHAR(255) UNIQUE NOT NULL, password_hash VARCHAR(255) NOT NULL, name VARCHAR(255) NOT NULL, role VARCHAR(50) NOT NULL DEFAULT 'customer', created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP);`);
++  await db.query(`CREATE TABLE IF NOT EXISTS products (id SERIAL PRIMARY KEY, name VARCHAR(255) NOT NULL, description TEXT NOT NULL, price NUMERIC(10, 2) NOT NULL, stock INTEGER NOT NULL DEFAULT 0, image_url TEXT, category VARCHAR(100) DEFAULT 'General', created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP);`);
++  await db.query(`CREATE TABLE IF NOT EXISTS orders (id SERIAL PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, total_amount NUMERIC(10, 2) NOT NULL, status VARCHAR(50) NOT NULL DEFAULT 'completed', shipping_address TEXT, created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP);`);
++  await db.query(`CREATE TABLE IF NOT EXISTS order_items (id SERIAL PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE, product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE RESTRICT, product_name VARCHAR(255) NOT NULL, unit_price NUMERIC(10, 2) NOT NULL, quantity INTEGER NOT NULL, subtotal NUMERIC(10, 2) NOT NULL);`);
++  await db.query(`CREATE TABLE IF NOT EXISTS cart_items (id SERIAL PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE, quantity INTEGER NOT NULL DEFAULT 1, created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, UNIQUE(user_id, product_id));`);
+ }
+ 
+-export const SAMPLE_PRODUCTS = [/* unchanged */];
+-
+-export async function seedDemoData() { /* unchanged */ }
++export async function seedDemoData() {
++  throw new Error('Demo seeding is disabled in secure mode.');
++}
+diff --git a/server/routes/auth.ts b/server/routes/auth.ts
+index 913d467..e6d83f0 100644
+--- a/server/routes/auth.ts
++++ b/server/routes/auth.ts
+@@ -4,198 +4,13 @@ import { getDb, seedDemoData } from '../db.js';
+ import { generateToken, AuthenticatedRequest } from '../auth.js';
+ 
+ const router = Router();
+-
+-// Get current system status (e.g., whether an admin exists)
+-router.get('/status', async (req: Request, res: Response) => {
+-  try {
+-    const db = await getDb();
+-    const adminRes = await db.query("SELECT COUNT(*) as count FROM users WHERE role = 'admin'");
+-    const adminCount = parseInt(adminRes.rows[0].count, 10);
+-
+-    const productRes = await db.query("SELECT COUNT(*) as count FROM products");
+-    const productCount = parseInt(productRes.rows[0].count, 10);
+-
+-    res.json({
+-      hasAdmin: adminCount > 0,
+-      adminCount,
+-      productCount,
+-    });
+-  } catch (err: any) {
+-    console.error('Error fetching auth status:', err);
+-    res.status(500).json({ error: 'Failed to check system status' });
+-  }
+-});
+-
+-// Create first admin (allowed only when 0 admins exist)
+-router.post('/create-first-admin', async (req: Request, res: Response) => {
+-  try {
+-    const { email, password, name } = req.body;
+-
+-    if (!email || !password || !name) {
+-      return res.status(400).json({ error: 'Name, email, and password are required' });
+-    }
+-
+-    const db = await getDb();
+-    const adminCountRes = await db.query("SELECT COUNT(*) as count FROM users WHERE role = 'admin'");
+-    const adminCount = parseInt(adminCountRes.rows[0].count, 10);
+-
+-    if (adminCount > 0) {
+-      return res.status(400).json({ error: 'An admin account already exists. Please log in or ask an existing admin.' });
+-    }
+-
+-    const passwordHash = await bcrypt.hash(password, 10);
+-    
+-    // Insert or update existing user to admin
+-    const insertRes = await db.query(
+-      `INSERT INTO users (email, password_hash, name, role) 
+-       VALUES ($1, $2, $3, 'admin') 
+-       ON CONFLICT (email) DO UPDATE SET role = 'admin', name = EXCLUDED.name, password_hash = EXCLUDED.password_hash
+-       RETURNING id, email, name, role`,
+-      [email.toLowerCase().trim(), passwordHash, name.trim()]
+-    );
+-
+-    const user = insertRes.rows[0];
+-    const token = generateToken(user);
+-
+-    res.cookie('token', token, {
+-      httpOnly: true,
+-      maxAge: 7 * 24 * 60 * 60 * 1000,
+-      sameSite: 'lax',
+-    });
+-
+-    res.status(201).json({
+-      message: 'First admin account created successfully!',
+-      user,
+-      token,
+-    });
+-  } catch (err: any) {
+-    console.error('Error creating first admin:', err);
+-    res.status(500).json({ error: err.message || 'Failed to create admin' });
+-  }
+-});
+-
+-// Register normal customer
+-router.post('/register', async (req: Request, res: Response) => {
+-  try {
+-    const { email, password, name } = req.body;
+-
+-    if (!email || !password || !name) {
+-      return res.status(400).json({ error: 'Name, email, and password are required' });
+-    }
+-
+-    if (password.length < 6) {
+-      return res.status(400).json({ error: 'Password must be at least 6 characters' });
+-    }
+-
+-    const db = await getDb();
+-    const existing = await db.query('SELECT id FROM users WHERE email = $1', [email.toLowerCase().trim()]);
+-    if (existing.rows.length > 0) {
+-      return res.status(409).json({ error: 'An account with this email already exists' });
+-    }
+-
+-    const passwordHash = await bcrypt.hash(password, 10);
+-    const insertRes = await db.query(
+-      `INSERT INTO users (email, password_hash, name, role) 
+-       VALUES ($1, $2, $3, 'customer') 
+-       RETURNING id, email, name, role, created_at`,
+-      [email.toLowerCase().trim(), passwordHash, name.trim()]
+-    );
+-
+-    const user = insertRes.rows[0];
+-    const token = generateToken(user);
+-
+-    res.cookie('token', token, {
+-      httpOnly: true,
+-      maxAge: 7 * 24 * 60 * 60 * 1000,
+-      sameSite: 'lax',
+-    });
+-
+-    res.status(201).json({
+-      message: 'Registration successful!',
+-      user,
+-      token,
+-    });
+-  } catch (err: any) {
+-    console.error('Error during registration:', err);
+-    res.status(500).json({ error: err.message || 'Failed to register account' });
+-  }
+-});
+-
+-// Log in
+-router.post('/login', async (req: Request, res: Response) => {
+-  try {
+-    const { email, password } = req.body;
+-
+-    if (!email || !password) {
+-      return res.status(400).json({ error: 'Email and password are required' });
+-    }
+-
+-    const db = await getDb();
+-    const userRes = await db.query(
+-      'SELECT id, email, password_hash, name, role FROM users WHERE email = $1',
+-      [email.toLowerCase().trim()]
+-    );
+-
+-    if (userRes.rows.length === 0) {
+-      return res.status(401).json({ error: 'Invalid email or password' });
+-    }
+-
+-    const userRecord = userRes.rows[0];
+-    const isMatch = await bcrypt.compare(password, userRecord.password_hash);
+-
+-    if (!isMatch) {
+-      return res.status(401).json({ error: 'Invalid email or password' });
+-    }
+-
+-    const user = {
+-      id: userRecord.id,
+-      email: userRecord.email,
+-      name: userRecord.name,
+-      role: userRecord.role,
+-    };
+-
+-    const token = generateToken(user);
+-
+-    res.cookie('token', token, {
+-      httpOnly: true,
+-      maxAge: 7 * 24 * 60 * 60 * 1000,
+-      sameSite: 'lax',
+-    });
+-
+-    res.json({
+-      message: 'Login successful!',
+-      user,
+-      token,
+-    });
+-  } catch (err: any) {
+-    console.error('Error during login:', err);
+-    res.status(500).json({ error: 'Failed to process login' });
+-  }
+-});
+-
+-// Logout
+-router.post('/logout', (req: Request, res: Response) => {
+-  res.clearCookie('token');
+-  res.json({ message: 'Logged out successfully' });
+-});
+-
+-// Current User (me)
+-router.get('/me', (req: AuthenticatedRequest, res: Response) => {
+-  if (!req.user) {
+-    return res.json({ user: null });
+-  }
+-  res.json({ user: req.user });
+-});
+-
+-// Seed demo data route
+-router.post('/seed', async (req: AuthenticatedRequest, res: Response) => {
+-  try {
+-    await seedDemoData();
+-    res.json({ message: 'Demo data seeded successfully with example products and admin credentials' });
+-  } catch (err: any) {
+-    console.error('Seed error:', err);
+-    res.status(500).json({ error: err.message || 'Failed to seed data' });
+-  }
+-});
+-
++const cookieBase = { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' as const, path: '/' };
++
++router.get('/status', async (_req: Request, res: Response) => { const db = await getDb(); const adminRes = await db.query("SELECT COUNT(*) as count FROM users WHERE role = 'admin'"); const productRes = await db.query('SELECT COUNT(*) as count FROM products'); res.json({ hasAdmin: parseInt(adminRes.rows[0].count, 10) > 0, adminCount: parseInt(adminRes.rows[0].count, 10), productCount: parseInt(productRes.rows[0].count, 10) }); });
++router.post('/create-first-admin', async (req: Request, res: Response) => { const { email, password, name } = req.body ?? {}; if (!email || !password || !name) return res.status(400).json({ error: 'Name, email, and password are required' }); if (typeof password !== 'string' || password.length < 12) return res.status(400).json({ error: 'Password must be at least 12 characters' }); const db = await getDb(); const adminCountRes = await db.query("SELECT COUNT(*) as count FROM users WHERE role = 'admin'"); if (parseInt(adminCountRes.rows[0].count, 10) > 0) return res.status(400).json({ error: 'An admin account already exists.' }); const passwordHash = await bcrypt.hash(password, 12); const insertRes = await db.query(`INSERT INTO users (email, password_hash, name, role) VALUES ($1, $2, $3, 'admin') ON CONFLICT (email) DO UPDATE SET role = 'admin', name = EXCLUDED.name, password_hash = EXCLUDED.password_hash RETURNING id, email, name, role`, [String(email).toLowerCase().trim(), passwordHash, String(name).trim()]); const user = insertRes.rows[0]; const token = generateToken(user); res.cookie('token', token, { ...cookieBase, maxAge: 7 * 24 * 60 * 60 * 1000 }); res.status(201).json({ message: 'First admin account created successfully!', user, token }); });
++router.post('/register', async (req: Request, res: Response) => { const { email, password, name } = req.body ?? {}; if (!email || !password || !name) return res.status(400).json({ error: 'Name, email, and password are required' }); if (typeof password !== 'string' || password.length < 12) return res.status(400).json({ error: 'Password must be at least 12 characters' }); const db = await getDb(); const existing = await db.query('SELECT id FROM users WHERE email = $1', [String(email).toLowerCase().trim()]); if (existing.rows.length > 0) return res.status(409).json({ error: 'An account with this email already exists' }); const passwordHash = await bcrypt.hash(password, 12); const insertRes = await db.query(`INSERT INTO users (email, password_hash, name, role) VALUES ($1, $2, $3, 'customer') RETURNING id, email, name, role`, [String(email).toLowerCase().trim(), passwordHash, String(name).trim()]); const user = insertRes.rows[0]; const token = generateToken(user); res.cookie('token', token, { ...cookieBase, maxAge: 7 * 24 * 60 * 60 * 1000 }); res.status(201).json({ message: 'Registration successful!', user, token }); });
++router.post('/login', async (req: Request, res: Response) => { const { email, password } = req.body ?? {}; if (!email || !password) return res.status(400).json({ error: 'Email and password are required' }); const db = await getDb(); const userRes = await db.query('SELECT id, email, password_hash, name, role FROM users WHERE email = $1', [String(email).toLowerCase().trim()]); if (userRes.rows.length === 0) return res.status(401).json({ error: 'Invalid email or password' }); const userRecord = userRes.rows[0]; const isMatch = await bcrypt.compare(String(password), userRecord.password_hash); if (!isMatch) return res.status(401).json({ error: 'Invalid email or password' }); const user = { id: userRecord.id, email: userRecord.email, name: userRecord.name, role: userRecord.role }; const token = generateToken(user); res.cookie('token', token, { ...cookieBase, maxAge: 7 * 24 * 60 * 60 * 1000 }); res.json({ message: 'Login successful!', user, token }); });
++router.post('/logout', (_req: Request, res: Response) => { res.clearCookie('token', { path: '/' }); res.json({ message: 'Logged out successfully' }); });
++router.get('/me', (req: AuthenticatedRequest, res: Response) => res.json({ user: req.user ?? null }));
++router.post('/seed', async (_req: AuthenticatedRequest, res: Response) => { await seedDemoData(); res.status(403).json({ error: 'Demo data seeding is disabled' }); });
+ export default router;
+diff --git a/src/context/AuthContext.tsx b/src/context/AuthContext.tsx
+index bd7d851..a225d3a 100644
+--- a/src/context/AuthContext.tsx
++++ b/src/context/AuthContext.tsx
+@@ -15,163 +15,60 @@ interface AuthContextType {
+ 
+ const AuthContext = createContext<AuthContextType | undefined>(undefined);
+ 
++const jsonHeaders = { 'Content-Type': 'application/json' };
++
++async function parseJson(res: Response) {
++  try { return await res.json(); } catch { return {}; }
++}
++
+ export function AuthProvider({ children }: { children: ReactNode }) {
+   const [user, setUser] = useState<User | null>(null);
+   const [isLoading, setIsLoading] = useState(true);
+   const [hasAdmin, setHasAdmin] = useState(true);
+ 
+-  const getHeaders = () => {
+-    const token = localStorage.getItem('novastore_token');
+-    const headers: Record<string, string> = {
+-      'Content-Type': 'application/json',
+-    };
+-    if (token) {
+-      headers['Authorization'] = `Bearer ${token}`;
+-    }
+-    return headers;
+-  };
+-
+   const checkCurrentUser = async () => {
+-    try {
+-      const res = await fetch('/api/auth/me', {
+-        headers: getHeaders(),
+-      });
+-      if (res.ok) {
+-        const data = await res.json();
+-        setUser(data.user);
+-      } else {
+-        setUser(null);
+-      }
+-    } catch (err) {
+-      console.error('Failed to fetch user:', err);
+-      setUser(null);
+-    }
++    const res = await fetch('/api/auth/me', { credentials: 'include' });
++    if (res.ok) setUser((await parseJson(res)).user); else setUser(null);
+   };
+ 
+   const refreshAuthStatus = async () => {
+-    try {
+-      const res = await fetch('/api/auth/status');
+-      if (res.ok) {
+-        const data = await res.json();
+-        setHasAdmin(data.hasAdmin);
+-      }
+-    } catch (err) {
+-      console.error('Failed to check auth status:', err);
+-    }
++    const res = await fetch('/api/auth/status', { credentials: 'include' });
++    if (res.ok) setHasAdmin((await parseJson(res)).hasAdmin);
+   };
+ 
+   useEffect(() => {
+-    const init = async () => {
+-      setIsLoading(true);
+-      await Promise.all([checkCurrentUser(), refreshAuthStatus()]);
+-      setIsLoading(false);
+-    };
+-    init();
++    (async () => { setIsLoading(true); await Promise.all([checkCurrentUser(), refreshAuthStatus()]); setIsLoading(false); })();
+   }, []);
+ 
+   const login = async (email: string, password: string) => {
+-    const res = await fetch('/api/auth/login', {
+-      method: 'POST',
+-      headers: { 'Content-Type': 'application/json' },
+-      body: JSON.stringify({ email, password }),
+-    });
+-
+-    const data = await res.json();
+-    if (!res.ok) {
+-      throw new Error(data.error || 'Login failed');
+-    }
+-
+-    if (data.token) {
+-      localStorage.setItem('novastore_token', data.token);
+-    }
++    const res = await fetch('/api/auth/login', { method: 'POST', headers: jsonHeaders, credentials: 'include', body: JSON.stringify({ email, password }) });
++    const data = await parseJson(res);
++    if (!res.ok) throw new Error(data.error || 'Login failed');
+     setUser(data.user);
+     await refreshAuthStatus();
+   };
+ 
+   const register = async (name: string, email: string, password: string) => {
+-    const res = await fetch('/api/auth/register', {
+-      method: 'POST',
+-      headers: { 'Content-Type': 'application/json' },
+-      body: JSON.stringify({ name, email, password }),
+-    });
+-
+-    const data = await res.json();
+-    if (!res.ok) {
+-      throw new Error(data.error || 'Registration failed');
+-    }
+-
+-    if (data.token) {
+-      localStorage.setItem('novastore_token', data.token);
+-    }
++    const res = await fetch('/api/auth/register', { method: 'POST', headers: jsonHeaders, credentials: 'include', body: JSON.stringify({ name, email, password }) });
++    const data = await parseJson(res);
++    if (!res.ok) throw new Error(data.error || 'Registration failed');
+     setUser(data.user);
+     await refreshAuthStatus();
+   };
+ 
+   const createFirstAdmin = async (name: string, email: string, password: string) => {
+-    const res = await fetch('/api/auth/create-first-admin', {
+-      method: 'POST',
+-      headers: { 'Content-Type': 'application/json' },
+-      body: JSON.stringify({ name, email, password }),
+-    });
+-
+-    const data = await res.json();
+-    if (!res.ok) {
+-      throw new Error(data.error || 'Failed to create first admin account');
+-    }
+-
+-    if (data.token) {
+-      localStorage.setItem('novastore_token', data.token);
+-    }
++    const res = await fetch('/api/auth/create-first-admin', { method: 'POST', headers: jsonHeaders, credentials: 'include', body: JSON.stringify({ name, email, password }) });
++    const data = await parseJson(res);
++    if (!res.ok) throw new Error(data.error || 'Failed to create first admin account');
+     setUser(data.user);
+     setHasAdmin(true);
+     await refreshAuthStatus();
+   };
+ 
+-  const logout = async () => {
+-    try {
+-      await fetch('/api/auth/logout', { method: 'POST' });
+-    } catch (e) {
+-      // ignore
+-    }
+-    localStorage.removeItem('novastore_token');
+-    setUser(null);
+-  };
+-
+-  const seedDemoData = async () => {
+-    const res = await fetch('/api/auth/seed', {
+-      method: 'POST',
+-      headers: getHeaders(),
+-    });
+-    const data = await res.json();
+-    if (!res.ok) {
+-      throw new Error(data.error || 'Failed to seed demo data');
+-    }
+-    await refreshAuthStatus();
+-  };
++  const logout = async () => { await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }); setUser(null); };
++  const seedDemoData = async () => { const res = await fetch('/api/auth/seed', { method: 'POST', credentials: 'include' }); const data = await parseJson(res); if (!res.ok) throw new Error(data.error || 'Failed to seed demo data'); await refreshAuthStatus(); };
+ 
+-  return (
+-    <AuthContext.Provider
+-      value={{
+-        user,
+-        isLoading,
+-        hasAdmin,
+-        login,
+-        register,
+-        createFirstAdmin,
+-        logout,
+-        seedDemoData,
+-        refreshAuthStatus,
+-      }}
+-    >
+-      {children}
+-    </AuthContext.Provider>
+-  );
++  return <AuthContext.Provider value={{ user, isLoading, hasAdmin, login, register, createFirstAdmin, logout, seedDemoData, refreshAuthStatus }}>{children}</AuthContext.Provider>;
+ }
+ 
+-export function useAuth() {
+-  const context = useContext(AuthContext);
+-  if (!context) {
+-    throw new Error('useAuth must be used within an AuthProvider');
+-  }
+-  return context;
+-}
++export function useAuth() { const context = useContext(AuthContext); if (!context) throw new Error('useAuth must be used within an AuthProvider'); return context; }
+diff --git a/src/context/CartContext.tsx b/src/context/CartContext.tsx
+index ffb0ddb..c74f07a 100644
+--- a/src/context/CartContext.tsx
++++ b/src/context/CartContext.tsx
+@@ -16,239 +16,54 @@ interface CartContextType {
+ 
+ const CartContext = createContext<CartContextType | undefined>(undefined);
+ 
++const jsonHeaders = { 'Content-Type': 'application/json' };
++async function parseJson(res: Response) { try { return await res.json(); } catch { return {}; } }
++
+ export function CartProvider({ children }: { children: ReactNode }) {
+   const { user } = useAuth();
+   const [items, setItems] = useState<CartItem[]>([]);
+   const [isLoading, setIsLoading] = useState(false);
+ 
+-  const getHeaders = useCallback(() => {
+-    const token = localStorage.getItem('novastore_token');
+-    const headers: Record<string, string> = {
+-      'Content-Type': 'application/json',
+-    };
+-    if (token) {
+-      headers['Authorization'] = `Bearer ${token}`;
+-    }
+-    return headers;
+-  }, []);
+-
+   const refreshCart = useCallback(async () => {
+     if (!user) {
+-      // Load from localStorage for guest
+-      try {
+-        const saved = localStorage.getItem('novastore_guest_cart');
+-        if (saved) {
+-          setItems(JSON.parse(saved));
+-        } else {
+-          setItems([]);
+-        }
+-      } catch (e) {
+-        setItems([]);
+-      }
++      try { setItems(JSON.parse(localStorage.getItem('novastore_guest_cart') || '[]')); } catch { setItems([]); }
+       return;
+     }
+-
++    setIsLoading(true);
+     try {
+-      setIsLoading(true);
+-      const res = await fetch('/api/cart', {
+-        headers: getHeaders(),
+-      });
+-      if (res.ok) {
+-        const data = await res.json();
+-        setItems(data.items || []);
+-      }
+-    } catch (err) {
+-      console.error('Failed to fetch cart from server:', err);
+-    } finally {
+-      setIsLoading(false);
+-    }
+-  }, [user, getHeaders]);
++      const res = await fetch('/api/cart', { credentials: 'include' });
++      if (res.ok) setItems((await parseJson(res)).items || []);
++    } finally { setIsLoading(false); }
++  }, [user]);
+ 
+-  // Sync guest cart to server on login
+-  useEffect(() => {
+-    const syncGuestCart = async () => {
+-      if (user) {
+-        const guestSaved = localStorage.getItem('novastore_guest_cart');
+-        if (guestSaved) {
+-          try {
+-            const guestItems: CartItem[] = JSON.parse(guestSaved);
+-            for (const item of guestItems) {
+-              await fetch('/api/cart', {
+-                method: 'POST',
+-                headers: getHeaders(),
+-                body: JSON.stringify({ productId: item.productId, quantity: item.quantity }),
+-              });
+-            }
+-            localStorage.removeItem('novastore_guest_cart');
+-          } catch (e) {
+-            console.error('Error syncing guest cart:', e);
+-          }
+-        }
+-        await refreshCart();
+-      } else {
+-        refreshCart();
+-      }
+-    };
+-    syncGuestCart();
+-  }, [user, getHeaders, refreshCart]);
++  useEffect(() => { refreshCart(); }, [user, refreshCart]);
+ 
+   const addToCart = async (product: Product, quantity = 1) => {
+     const numPrice = typeof product.price === 'string' ? parseFloat(product.price) : product.price;
+-
+     if (!user) {
+-      // Guest cart in localStorage
+       setItems((prev) => {
+         const existingIndex = prev.findIndex((i) => i.productId === product.id);
+-        let updated: CartItem[];
+-        if (existingIndex > -1) {
+-          const currentQty = prev[existingIndex].quantity;
+-          const newQty = Math.min(product.stock, currentQty + quantity);
+-          updated = [...prev];
+-          updated[existingIndex] = {
+-            ...updated[existingIndex],
+-            quantity: newQty,
+-            subtotal: Math.round(newQty * numPrice * 100) / 100,
+-          };
+-        } else {
+-          const initQty = Math.min(product.stock, quantity);
+-          updated = [
+-            ...prev,
+-            {
+-              productId: product.id,
+-              name: product.name,
+-              description: product.description,
+-              price: numPrice,
+-              stock: product.stock,
+-              imageUrl: product.image_url,
+-              category: product.category,
+-              quantity: initQty,
+-              subtotal: Math.round(initQty * numPrice * 100) / 100,
+-            },
+-          ];
+-        }
++        const updated = existingIndex > -1 ? prev.map((item, idx) => idx === existingIndex ? { ...item, quantity: Math.min(product.stock, item.quantity + quantity), subtotal: Math.round(Math.min(product.stock, item.quantity + quantity) * numPrice * 100) / 100 } : item) : [...prev, { productId: product.id, name: product.name, description: product.description, price: numPrice, stock: product.stock, imageUrl: product.image_url, category: product.category, quantity: Math.min(product.stock, quantity), subtotal: Math.round(Math.min(product.stock, quantity) * numPrice * 100) / 100 }];
+         localStorage.setItem('novastore_guest_cart', JSON.stringify(updated));
+         return updated;
+       });
+       return;
+     }
+-
+-    // Authenticated user cart API call
+-    const res = await fetch('/api/cart', {
+-      method: 'POST',
+-      headers: getHeaders(),
+-      body: JSON.stringify({ productId: product.id, quantity }),
+-    });
+-
+-    const data = await res.json();
+-    if (!res.ok) {
+-      throw new Error(data.error || 'Failed to add item to cart');
+-    }
+-
+-    await refreshCart();
++    const res = await fetch('/api/cart', { method: 'POST', headers: jsonHeaders, credentials: 'include', body: JSON.stringify({ productId: product.id, quantity }) });
++    const data = await parseJson(res); if (!res.ok) throw new Error(data.error || 'Failed to add item to cart'); await refreshCart();
+   };
+ 
+   const updateQuantity = async (productId: number, quantity: number) => {
+-    if (!user) {
+-      setItems((prev) => {
+-        let updated: CartItem[];
+-        if (quantity <= 0) {
+-          updated = prev.filter((i) => i.productId !== productId);
+-        } else {
+-          updated = prev.map((item) => {
+-            if (item.productId === productId) {
+-              const clamped = Math.min(item.stock, quantity);
+-              return {
+-                ...item,
+-                quantity: clamped,
+-                subtotal: Math.round(clamped * item.price * 100) / 100,
+-              };
+-            }
+-            return item;
+-          });
+-        }
+-        localStorage.setItem('novastore_guest_cart', JSON.stringify(updated));
+-        return updated;
+-      });
+-      return;
+-    }
+-
+-    const res = await fetch(`/api/cart/${productId}`, {
+-      method: 'PUT',
+-      headers: getHeaders(),
+-      body: JSON.stringify({ quantity }),
+-    });
+-
+-    const data = await res.json();
+-    if (!res.ok) {
+-      throw new Error(data.error || 'Failed to update quantity');
+-    }
+-
+-    await refreshCart();
++    if (!user) { setItems((prev) => { const updated = quantity <= 0 ? prev.filter((i) => i.productId !== productId) : prev.map((item) => item.productId === productId ? { ...item, quantity: Math.min(item.stock, quantity), subtotal: Math.round(Math.min(item.stock, quantity) * item.price * 100) / 100 } : item); localStorage.setItem('novastore_guest_cart', JSON.stringify(updated)); return updated; }); return; }
++    const res = await fetch(`/api/cart/${productId}`, { method: 'PUT', headers: jsonHeaders, credentials: 'include', body: JSON.stringify({ quantity }) }); const data = await parseJson(res); if (!res.ok) throw new Error(data.error || 'Failed to update quantity'); await refreshCart();
+   };
+ 
+-  const removeFromCart = async (productId: number) => {
+-    if (!user) {
+-      setItems((prev) => {
+-        const updated = prev.filter((i) => i.productId !== productId);
+-        localStorage.setItem('novastore_guest_cart', JSON.stringify(updated));
+-        return updated;
+-      });
+-      return;
+-    }
+-
+-    const res = await fetch(`/api/cart/${productId}`, {
+-      method: 'DELETE',
+-      headers: getHeaders(),
+-    });
+-
+-    if (!res.ok) {
+-      const data = await res.json();
+-      throw new Error(data.error || 'Failed to remove item');
+-    }
+-
+-    await refreshCart();
+-  };
+-
+-  const clearCart = async () => {
+-    if (!user) {
+-      setItems([]);
+-      localStorage.removeItem('novastore_guest_cart');
+-      return;
+-    }
+-
+-    await fetch('/api/cart', {
+-      method: 'DELETE',
+-      headers: getHeaders(),
+-    });
+-    setItems([]);
+-  };
++  const removeFromCart = async (productId: number) => { if (!user) { setItems((prev) => { const updated = prev.filter((i) => i.productId !== productId); localStorage.setItem('novastore_guest_cart', JSON.stringify(updated)); return updated; }); return; } const res = await fetch(`/api/cart/${productId}`, { method: 'DELETE', credentials: 'include' }); if (!res.ok) { const data = await parseJson(res); throw new Error(data.error || 'Failed to remove item'); } await refreshCart(); };
++  const clearCart = async () => { if (!user) { setItems([]); localStorage.removeItem('novastore_guest_cart'); return; } await fetch('/api/cart', { method: 'DELETE', credentials: 'include' }); setItems([]); };
+ 
+   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+   const total = Math.round(items.reduce((sum, item) => sum + item.subtotal, 0) * 100) / 100;
+-
+-  return (
+-    <CartContext.Provider
+-      value={{
+-        items,
+-        itemCount,
+-        total,
+-        isLoading,
+-        addToCart,
+-        updateQuantity,
+-        removeFromCart,
+-        clearCart,
+-        refreshCart,
+-      }}
+-    >
+-      {children}
+-    </CartContext.Provider>
+-  );
++  return <CartContext.Provider value={{ items, itemCount, total, isLoading, addToCart, updateQuantity, removeFromCart, clearCart, refreshCart }}>{children}</CartContext.Provider>;
+ }
+ 
+-export function useCart() {
+-  const context = useContext(CartContext);
+-  if (!context) {
+-    throw new Error('useCart must be used within a CartProvider');
+-  }
+-  return context;
+-}
++export function useCart() { const context = useContext(CartContext); if (!context) throw new Error('useCart must be used within a CartProvider'); return context; }
