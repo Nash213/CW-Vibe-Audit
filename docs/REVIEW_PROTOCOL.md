@@ -1,6 +1,6 @@
 # Review protocol
 
-**Status:** DRAFT. These rules are fixed before anyone labels a single item.
+**Status:** Final 1 December 2026. These rules are fixed before anyone labels a single item.
 Once labelling starts, changes need an entry in `docs/DECISIONS.md` with a date and reason.
 
 **Owner:** Nazrul. **Worked examples:** to be added after the pilot results exist (3 per label).
