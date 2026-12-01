@@ -79,7 +79,7 @@ def run_semgrep(checkout: Path, out: Path, log: Log) -> None:
             )
         data = json.loads(report.read_text(encoding="utf-8"))
         (out / "semgrep.code.json").write_text(
-            json.dumps(semgrep_code(data, checkout), indent=1), encoding="utf-8"
+            json.dumps(semgrep_code(data, checkout), indent=1), encoding="utf-8", newline="\n"
         )
         log.write("semgrep", code, time.monotonic() - t,
                   f"results={len(data.get('results', []))} errors={len(data.get('errors', []))}")

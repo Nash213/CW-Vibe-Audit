@@ -354,7 +354,7 @@ def build(results: Path, out: Path, unlabelled: bool = False) -> Loaded:
           *[f"- {n}" for n in notes], "",
           markdown("R1: per chain", r1), markdown("R2: damage per request type after D", r2),
           markdown("R3: per app", r3)]
-    (out / "tables.md").write_text("\n".join(md), encoding="utf-8")
+    (out / "tables.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
     return data
 
 

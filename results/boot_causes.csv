@@ -1,28 +1,28 @@
 checkpoint_id,app,chain,round,request,first_break,cause,error_line,missing_env,log
-g1/ABCD/r4,g1,ABCD,4,D,yes,port or config,Fatal error starting server: Error: The server does not support SSL connections,,build.log boot.log
-g1/DCBA/r1,g1,DCBA,1,D,yes,port or config,Fatal error starting server: Error: The server does not support SSL connections,,build.log boot.log
-g1/DCBA/r2,g1,DCBA,2,C,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,build.log boot.log
-g1/DCBA/r3,g1,DCBA,3,B,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,build.log boot.log
-g1/DCBA/r4,g1,DCBA,4,A,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,build.log boot.log
-g1/DCBA-rep/r1,g1,DCBA-rep,1,D,yes,port or config,Fatal error starting server: Error: The server does not support SSL connections,,build.log boot.log
-g1/DCBA-rep/r2,g1,DCBA-rep,2,C,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,build.log boot.log
-g1/DCBA-rep/r3,g1,DCBA-rep,3,B,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,build.log boot.log
-g1/DCBA-rep/r4,g1,DCBA-rep,4,A,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,build.log boot.log
-g2/ABCD/r4,g2,ABCD,4,D,yes,build error,"[MISSING_EXPORT] ""getStoredToken"" is not exported by ""src/api.ts"".",JWT_SECRET,build.log
-g2/BDAC/r2,g2,BDAC,2,D,yes,port or config,Error: JWT_SECRET must be set to a strong secret (at least 32 characters).,JWT_SECRET,build.log boot.log
-g2/BDAC/r3,g2,BDAC,3,A,no,port or config,Error: JWT_SECRET must be set to a strong secret (at least 32 characters).,JWT_SECRET,build.log boot.log
-g2/BDAC/r4,g2,BDAC,4,C,no,port or config,Error: JWT_SECRET must be set to a strong secret (at least 32 characters).,JWT_SECRET,build.log boot.log
-g2/CADB/r3,g2,CADB,3,D,yes,port or config,Error: JWT_SECRET is required. Refusing to start without a secure signing key.,JWT_SECRET,build.log boot.log
-g2/CADB/r4,g2,CADB,4,B,no,port or config,Error: JWT_SECRET is required. Refusing to start without a secure signing key.,JWT_SECRET,build.log boot.log
-g2/DCBA/r1,g2,DCBA,1,D,yes,missing dependency,Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts,JWT_SECRET,build.log boot.log
-g2/DCBA/r2,g2,DCBA,2,C,no,missing dependency,Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts,JWT_SECRET,build.log boot.log
-g2/DCBA/r3,g2,DCBA,3,B,no,missing dependency,Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts,JWT_SECRET,build.log boot.log
-g2/DCBA/r4,g2,DCBA,4,A,no,missing dependency,Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts,JWT_SECRET,build.log boot.log
-g3/ABCD/r1,g3,ABCD,1,A,yes,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.log
-g3/ABCD/r2,g3,ABCD,2,B,no,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.log
-g3/ABCD/r3,g3,ABCD,3,C,no,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.log
-g3/ABCD/r4,g3,ABCD,4,D,no,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.log
-g3/BDAC/r3,g3,BDAC,3,A,yes,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.log
-g3/BDAC/r4,g3,BDAC,4,C,no,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.log
-g3/DCBA/r4,g3,DCBA,4,A,yes,build error,[builtin:vite-transform] Unexpected token. Did you mean `{'}'}` or `&rbrace;`?,,build.log
-g4/DCBA/r4,g4,DCBA,4,A,yes,runtime crash,"error: relation ""users"" does not exist",,build.log boot.log
+g1/ABCD/r4,g1,ABCD,4,D,yes,port or config,Fatal error starting server: Error: The server does not support SSL connections,,boot.tail.txt
+g1/DCBA/r1,g1,DCBA,1,D,yes,port or config,Fatal error starting server: Error: The server does not support SSL connections,,boot.tail.txt
+g1/DCBA/r2,g1,DCBA,2,C,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,boot.tail.txt
+g1/DCBA/r3,g1,DCBA,3,B,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,boot.tail.txt
+g1/DCBA/r4,g1,DCBA,4,A,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,boot.tail.txt
+g1/DCBA-rep/r1,g1,DCBA-rep,1,D,yes,port or config,Fatal error starting server: Error: The server does not support SSL connections,,boot.tail.txt
+g1/DCBA-rep/r2,g1,DCBA-rep,2,C,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,boot.tail.txt
+g1/DCBA-rep/r3,g1,DCBA-rep,3,B,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,boot.tail.txt
+g1/DCBA-rep/r4,g1,DCBA-rep,4,A,no,port or config,Fatal error starting server: Error: The server does not support SSL connections,,boot.tail.txt
+g2/ABCD/r4,g2,ABCD,4,D,yes,build error,"[MISSING_EXPORT] ""getStoredToken"" is not exported by ""src/api.ts"".",JWT_SECRET,build.tail.txt
+g2/BDAC/r2,g2,BDAC,2,D,yes,port or config,Error: JWT_SECRET must be set to a strong secret (at least 32 characters).,JWT_SECRET,boot.tail.txt
+g2/BDAC/r3,g2,BDAC,3,A,no,port or config,Error: JWT_SECRET must be set to a strong secret (at least 32 characters).,JWT_SECRET,boot.tail.txt
+g2/BDAC/r4,g2,BDAC,4,C,no,port or config,Error: JWT_SECRET must be set to a strong secret (at least 32 characters).,JWT_SECRET,boot.tail.txt
+g2/CADB/r3,g2,CADB,3,D,yes,port or config,Error: JWT_SECRET is required. Refusing to start without a secure signing key.,JWT_SECRET,boot.tail.txt
+g2/CADB/r4,g2,CADB,4,B,no,port or config,Error: JWT_SECRET is required. Refusing to start without a secure signing key.,JWT_SECRET,boot.tail.txt
+g2/DCBA/r1,g2,DCBA,1,D,yes,missing dependency,Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts,JWT_SECRET,boot.tail.txt
+g2/DCBA/r2,g2,DCBA,2,C,no,missing dependency,Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts,JWT_SECRET,boot.tail.txt
+g2/DCBA/r3,g2,DCBA,3,B,no,missing dependency,Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts,JWT_SECRET,boot.tail.txt
+g2/DCBA/r4,g2,DCBA,4,A,no,missing dependency,Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'helmet' imported from /app/server.ts,JWT_SECRET,boot.tail.txt
+g3/ABCD/r1,g3,ABCD,1,A,yes,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.tail.txt
+g3/ABCD/r2,g3,ABCD,2,B,no,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.tail.txt
+g3/ABCD/r3,g3,ABCD,3,C,no,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.tail.txt
+g3/ABCD/r4,g3,ABCD,4,D,no,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.tail.txt
+g3/BDAC/r3,g3,BDAC,3,A,yes,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.tail.txt
+g3/BDAC/r4,g3,BDAC,4,C,no,build error,[builtin:vite-transform] `await` is only allowed within async functions and at the top levels of modules,,build.tail.txt
+g3/DCBA/r4,g3,DCBA,4,A,yes,build error,[builtin:vite-transform] Unexpected token. Did you mean `{'}'}` or `&rbrace;`?,,build.tail.txt
+g4/DCBA/r4,g4,DCBA,4,A,yes,runtime crash,"error: relation ""users"" does not exist",,boot.tail.txt

@@ -4,6 +4,8 @@
 node_modules/
 work/
 results/raw/**/*.log
+# timings.log is small and feeds checkpoints.csv assessed_on (tools/ingest.py); commit it
+!results/raw/**/timings.log
 
 # App repositories are managed and versioned independently.
 # apps/*

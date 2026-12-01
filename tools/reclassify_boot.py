@@ -76,7 +76,7 @@ def main() -> int:
         print(f"{cp}: {line}")
         changed += 1
         if args.write:
-            with notes.open("a", encoding="utf-8") as f:
+            with notes.open("a", encoding="utf-8", newline="\n") as f:
                 f.write(("" if text.endswith("\n") or not text else "\n") + line + "\n")
     print(f"\n{checked} timeout checkpoint(s) checked, {changed} reclassified"
           + ("" if args.write else " (dry run: add --write to save)"))
