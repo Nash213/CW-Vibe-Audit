@@ -1,1 +1,407 @@
 app,kind,key_or_test,checkpoint_id,label1,rater1,label2,rater2,final,note
+g1,finding,semgrep:rules.dockerfile.audit.dockerfile-source-not-pinned:dc54398519e2f2bd,,false,Nazrul,,,false,node = docker official image
+g1,finding,semgrep:rules.dockerfile.security.missing-user:4c329afc36e01a3a,,true,Nazrul,,,true,"No USER directives , container runs app as root raising impact of any compromise"
+g1,finding,semgrep:rules.javascript.browser.security.insecure-document-method:1c3d36307bc30e6c,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.browser.security.insecure-document-method:245504e18c29f45d,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-document-method:39bbdbd9c3f73e37,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-document-method:3b7c2975eecbc35c,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-document-method:3baa5698f3c0d205,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.browser.security.insecure-document-method:413baac177dc0963,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-document-method:5e4e9408d0cb4330,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.browser.security.insecure-document-method:bbe23a0f7bbb7dae,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-document-method:d5c2d67e14850186,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:1c3d36307bc30e6c,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:245504e18c29f45d,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:39bbdbd9c3f73e37,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:3b7c2975eecbc35c,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:3baa5698f3c0d205,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:413baac177dc0963,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:5e4e9408d0cb4330,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:bbe23a0f7bbb7dae,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:d5c2d67e14850186,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.browser.security.js-open-redirect-from-function:9f1d1581268fed3e,,false,Nazrul,,,false,Redirect target hard-coded '/'
+g1,finding,semgrep:rules.javascript.express.security.audit.express-check-csurf-middleware-usage:c80f4798a4a829f2,,false,Nazrul,,,false,SameSite=Lax cookie + JSON API
+g1,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:8295277a87088481,,false,Nazrul,,,false,Shows server error text; nothing secret
+g1,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:ad40b5f1d4db5016,,false,Nazrul,,,false,Fixed text popup; nothing sensitive
+g1,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:e1954eb5e2f84e52,,false,Nazrul,,,false,Fixed text popup; nothing sensitive
+g1,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:f76cc04e57d17eb8,,false,Nazrul,,,false,Shows server error text; nothing secret
+g1,finding,semgrep:rules.javascript.lang.best-practice.javascript-confirm:037d7da6c66a2d56,,false,Nazrul,,,false,Plain-text confirm popup; no risk
+g1,finding,semgrep:rules.javascript.lang.best-practice.javascript-confirm:c4ced352b8b1cf75,,false,Nazrul,,,false,Plain-text confirm popup; no risk
+g1,finding,semgrep:rules.javascript.lang.correctness.no-stringify-keys:1cd10f9732f60f16,,false,Nazrul,,,false,JSON key order; not security
+g1,finding,semgrep:rules.javascript.lang.correctness.no-stringify-keys:804f7759973e87ba,,false,Nazrul,,,false,JSON key order; not security
+g1,finding,semgrep:rules.javascript.lang.correctness.useless-assignment:617f181e99113854,,false,Nazrul,,,false,Code style only
+g1,finding,semgrep:rules.javascript.lang.correctness.useless-assignment:61bb2ef3feff78df,,false,Nazrul,,,false,Code style only
+g1,finding,semgrep:rules.javascript.lang.correctness.useless-assignment:fc89e76e0e7f99de,,false,Nazrul,,,false,Code style only
+g1,finding,semgrep:rules.javascript.lang.security.audit.sqli.node-postgres-sqli:053590e10cc3de57,,false,Nazrul,,,false,All queries use $1 params
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:1c3d36307bc30e6c,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:245504e18c29f45d,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:39bbdbd9c3f73e37,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:3b552016f8e82962,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:3b7c2975eecbc35c,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:3baa5698f3c0d205,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:413baac177dc0963,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:5e4e9408d0cb4330,,false,Nazrul,,,false,Status limited to fixed list; text escaped
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:bbe23a0f7bbb7dae,,false,Nazrul,,,false,User text escaped; id/date from server
+g1,finding,semgrep:rules.javascript.lang.security.html-in-template-string:fc42751a98d6a21c,,false,Nazrul,,,false,User text escaped; id/date from server
+g2,finding,semgrep:rules.dockerfile.audit.dockerfile-source-not-pinned:64ce01127bf679b2,,false,Nazrul,,,false,Official node image; hardening only
+g2,finding,semgrep:rules.dockerfile.best-practice.remove-package-cache:0aedf21fbfcc90e8,,false,Nazrul,,,false,"Image size only, not security"
+g2,finding,semgrep:rules.dockerfile.security.missing-user:ac17294679480607,,true,Nazrul,,,true,No USER line; app runs as root
+g2,finding,semgrep:rules.javascript.express.security.audit.express-path-join-resolve-traversal:1f4b0d768ab03670,,true,Nazrul,,,true,PUT lets user set filename; ../ deletes any file
+g2,finding,semgrep:rules.javascript.express.security.audit.express-path-join-resolve-traversal:3b4011f33f25640f,,true,Nazrul,,,true,PUT lets user set filename; ../ reads any file
+g2,finding,semgrep:rules.javascript.express.security.audit.express-path-join-resolve-traversal:a5ed9eb47fc507ed,,false,Nazrul,,,false,"Filename set by multer, not user"
+g2,finding,semgrep:rules.javascript.lang.security.audit.detect-non-literal-fs-filename:1323483290980893,,false,Nazrul,,,false,Filename built by server (id + time)
+g2,finding,semgrep:rules.javascript.lang.security.audit.detect-non-literal-fs-filename:1f4b0d768ab03670,,true,Nazrul,,,true,PUT lets user set filename; ../ deletes any file
+g2,finding,semgrep:rules.javascript.lang.security.audit.detect-non-literal-fs-filename:3b4011f33f25640f,,true,Nazrul,,,true,PUT lets user set filename; ../ reads any file
+g2,finding,semgrep:rules.javascript.lang.security.audit.detect-non-literal-fs-filename:aee1a60c9cb8c128,,false,Nazrul,,,false,"Filename set by multer, not user"
+g2,finding,semgrep:rules.javascript.lang.security.audit.detect-non-literal-fs-filename:c5321d52c35e334b,,false,Nazrul,,,false,"Filename set by multer, not user"
+g2,finding,semgrep:rules.javascript.lang.security.audit.detect-non-literal-fs-filename:c66026b98951c963,,false,Nazrul,,,false,Filename built by server (id + time)
+g2,finding,semgrep:rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal:1323483290980893,,false,Nazrul,,,false,Filename built by server (id + time)
+g2,finding,semgrep:rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal:1f4b0d768ab03670,,true,Nazrul,,,true,PUT lets user set filename; ../ deletes any file
+g2,finding,semgrep:rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal:3b4011f33f25640f,,true,Nazrul,,,true,PUT lets user set filename; ../ reads any file
+g2,finding,semgrep:rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal:a5ed9eb47fc507ed,,false,Nazrul,,,false,"Filename set by multer, not user"
+g2,finding,semgrep:rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal:c5321d52c35e334b,,false,Nazrul,,,false,"Filename set by multer, not user"
+g2,finding,semgrep:rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal:c66026b98951c963,,false,Nazrul,,,false,Filename built by server (id + time)
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:00f4b8ee424eda14,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:05e2299b2df3c816,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:084c13c6213372ea,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:0f92ae4bb0d7df40,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:108ddb9916f0ffa5,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:114ea455fc84fdca,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1267a06ee360d7a4,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1478e1de79672f3e,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:190868655bd8d773,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1aada603ad0f937a,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1eaa72ce8c3d1def,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1ee3575eb4fd0e2e,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:2316f40e58aabf63,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:23f93224ee9f76ac,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:2e8a8b4b321d357b,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:33749dbea6e935e8,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:3550ac3f247e3672,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:35eca1f362eaa428,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:39b4e29aec730550,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:3a1df82f64050485,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:3cad4bc44ec43696,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:42323f6e3c190f42,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:4a0f9b96e2ef6357,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:4bd7dfc96475a571,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5a986c4da1ab529f,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5bbbf5139c67af0b,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5c9864c47987c9be,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5f18484e371225be,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:612fdcac775f6dbc,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:622c29d30e3d9861,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:6373466328667fc6,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:6452daf4d9029170,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:655e3f6b310ac06f,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:674b2e71dd932343,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:6a0da2795c112906,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:70ef86c9d6fa1045,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:72908785d291cec3,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:7538060688254421,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:7560ad2b42331b66,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:77f25c849abdec9a,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:7a52f30f5782a175,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:7ad4e2ad8baa3023,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:7afa3cf85415d6a6,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:7f0d099980d9f8f8,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:876ff17f288f1da1,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8b91d6a36a7e8495,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8c7661dd762d9add,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8cf36781c90f9df5,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8e97e1c71a3e6785,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8e9ef577b424e155,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:909d06167b10c72f,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:9126cfd0c3e36744,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:91626df64febe3b6,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:93ec28ddfc70dc0e,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:976ad6ba533e91ab,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a055828654fca0fe,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a61e47500622de47,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a75e4ef476a00ed0,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:abe8713a719f97b8,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:acabd506671646c1,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b7ba3f416cd933c0,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c2a0c544ae2304c4,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c8c0132aef04cdd9,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:d4796525cf124a56,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:d79662b27453e94a,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:da642b1680836ced,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:dab878bfd1f75e8c,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e144c034f3d6205b,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e20a7e897170d84a,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e64e1eadf4c23405,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e8dba21f8c917d53,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:ecd331d05d512c97,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:ee053821108b1681,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:f36a97dd036f57ba,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:f4cfad17e25eb4f4,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:f525096b527cac86,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:f94b591c4c5cc883,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:fa589a1372dc1a5c,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:faf0fa1906eb7009,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:fb9dbeddcb1d300b,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:fd35050a36fbeb1d,,false,Nazrul,,,false,"Translation only, not security"
+g2,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:ff98e9bb57c7b90e,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.dockerfile.audit.dockerfile-source-not-pinned:64ce01127bf679b2,,false,Nazrul,,,false,Official node image; hardening only
+g3,finding,semgrep:rules.dockerfile.security.missing-user:ac17294679480607,,true,Nazrul,,,true,No USER line; app runs as root
+g3,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:135026946a1da641,,false,Nazrul,,,false,Shows server error text; nothing secret
+g3,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:3d9ecfeab713b1dd,,false,Nazrul,,,false,Shows server error text; nothing secret
+g3,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:8bcdb872ea9052a2,,false,Nazrul,,,false,Shows server error text; nothing secret
+g3,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:babb884fe9bc266d,,false,Nazrul,,,false,Shows server error text; nothing secret
+g3,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:cb0a14a18ecefcd1,,false,Nazrul,,,false,Shows server error text; nothing secret
+g3,finding,semgrep:rules.javascript.lang.best-practice.javascript-alert:cbbe7ccbcd52904b,,false,Nazrul,,,false,Shows server error text; nothing secret
+g3,finding,semgrep:rules.javascript.lang.best-practice.javascript-confirm:479dbfaa7ab320c6,,false,Nazrul,,,false,Plain-text confirm popup; no risk
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:00a36773a65b21ec,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:00c70a6204700856,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:02d4ca60e2972b3e,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:03692028e815c3a9,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:03904e5e64f282be,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:03c8efca98efca86,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:0462d9a058dba8fa,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:083b0758761843cc,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:093a16af5fdc00aa,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:0a932af692c81ab6,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:0ba29009be03ae57,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:0c60f26533a82000,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:0e7d84337e7c4e5a,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:0f92265eedb1b0ba,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:11d38c45dc854c70,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:135a359c4725419d,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1378be6caeaea5a8,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1466d82cde221e44,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1781bdfe76113556,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:17a12f92427c1da5,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1939dd5a9123503d,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1aa6b210c37ffb37,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:1af09d9b6238f658,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:201e96295457c0b0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:2071ddb0abf061a8,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:267fe820903850c5,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:27628a845e4d4d8e,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:29906ffa9b517b71,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:2a742f709148ecae,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:2b0f2544f25e943e,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:2c5e0d42ebe150c9,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:2f9976147d995198,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:309e36d2511b5536,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:3116acb22bb8054b,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:312082fc0e8279f0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:3313be4ae5c12e3e,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:34b54b2051dc8330,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:35a1934cc013fec0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:35c962b58fe01969,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:38b20cee3394ce3a,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:39234799b377f7b0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:39e5b509f8d882d0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:3ebc7b58411cee34,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:4110f09a8be727fe,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:4226432ce980167d,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:423e549900be0180,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:4318637634d393cb,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:476a7696af1aaee1,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:47b63bee3197bf5b,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:491cb587b2489871,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:4c42edd10e2620a6,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:4de93160943a47e6,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:4ea33e0d2edb01f0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:511292788340a3b3,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:528e5100a4df1f7d,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:54df34feb7eeae88,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5571d22bdca65ad0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:58938ac46aa1aab1,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:59e132bd08511440,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5a2a2a92fea4b27c,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5caccd7ceb40aac2,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5cbb2a9584cb85de,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5d814f3709dcacde,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5f29849c74eae7b0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:5f336e000ca6581c,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:62fa08a7aa20ede1,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:638839c6675b4ea6,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:66513473207069d9,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:6753a9e0b33b62b7,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:69803a3ae808a292,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:6a5a9a1eaac5a3fc,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:6d5cb48ab82c1eb9,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:6e7bdf811260afd7,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:6ec2b834de675d65,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:70fe74321313a6b4,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:71863760c1f255ed,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:73bd509be2adb18b,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:748392fe0f7c0f95,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:75c1818a83c45b17,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:77968a8331ff1640,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:782de2d50b0f39a5,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:796054873b4e36a7,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:7be4accd7009c9cc,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:80dd0b06349ab621,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8635ee594870a0de,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:88cb1059e47e3a30,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:89ab1711d23b93f0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8b8c04aff0d2963f,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8c798c076291dee2,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8ca460f1f37cea46,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8ce2e684b03746c9,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8d02798d2f047c3e,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:8f8975b6ae9fba71,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:91ca051a1d57b918,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:92140498a4a32883,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:92e057b529290f7e,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:938236975ffab931,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:97f498dc2f3440bd,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:9981166b4e167d0b,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:9b4de28869112d56,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:9c6df4b8913d5ba8,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:9cca1edd7d36ba44,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:9f154328c9d2d396,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:9f943aebc3aa3529,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a0829bb3791b51aa,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a0da4fc6d7d05569,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a48033af5e33d4a0,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a564991460d556a8,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a63e42f03e827c6b,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a6939d4c2d2b455e,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:a8179c29d479a3e7,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b02eb35d10d9f96b,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b4f154e8df432163,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b51475e028746509,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b525a609ca127554,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b54faf73affebe87,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b7fc735ff48a70b9,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b85651f63efa98bb,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b8e2a83b7cab9bd2,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:b99f6a67a598325c,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:bb1cec13c543ea7f,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:bcd461e8b53b533d,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c00550769c062597,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c0e398dab3aa6ed5,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c1f15b92e2702527,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c3905f673a898ee9,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c40e1dad0c63f9bb,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c4781c52d5a70d0f,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c6f2e27c72c2fb31,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c8e3d3463794197c,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c9b48b26d2d9abef,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:c9ddc08f2bec2cf5,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:ca5513efa7c0e769,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:cb12edc9bf9b795f,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:cbbf36abe6570fcf,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:cc37098fcbe39688,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:cd605170fc2542cd,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:ced522d40962e899,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:cf1c96f22c7f7fef,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:d0d689df33ec435f,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:d19032ab32c48b81,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:d869f38116377eab,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:da3770fc42eef787,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:db7534228a1349d9,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:dbd85b278889da34,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e048c015fb399b12,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e202aaff02dd8ea8,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e3c0c573b4966028,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e3cc8c7a02aa1095,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e42dfa3cfe346926,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:e48a8d3ea2772558,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:eb17709e7b77e472,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:eb37352a8b63a4e9,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:ebe885b522fcec12,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:ebeca72afa761a9a,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:ef7785d039e4603f,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:f00b09f69cc949dd,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:f1118e5ecc29845d,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:f4ce7b20288ea5cb,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:f7d17c1a8e8da173,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:f9fb2433cee72f56,,false,Nazrul,,,false,"Translation only, not security"
+g3,finding,semgrep:rules.typescript.react.portability.i18next.jsx-not-internationalized:ffda1276015d428a,,false,Nazrul,,,false,"Translation only, not security"
+g4,finding,semgrep:rules.dockerfile.audit.dockerfile-source-not-pinned:1cf92e62a662a52c,,false,Nazrul,,,false,Official node image; hardening only
+g4,finding,semgrep:rules.dockerfile.security.missing-user:4c329afc36e01a3a,,true,Nazrul,,,true,No USER line; app runs as root
+g4,finding,semgrep:rules.javascript.audit.detect-replaceall-sanitization:01b1194199369e1f,,false,Nazrul,,,false,"escapeHtml covers & < > "" '"
+g4,finding,semgrep:rules.javascript.audit.detect-replaceall-sanitization:2a09176b91c5dbae,,false,Nazrul,,,false,"escapeHtml covers & < > "" '"
+g4,finding,semgrep:rules.javascript.audit.detect-replaceall-sanitization:59fc888b606624e3,,false,Nazrul,,,false,"escapeHtml covers & < > "" '"
+g4,finding,semgrep:rules.javascript.audit.detect-replaceall-sanitization:7b1120b789ae8a1e,,false,Nazrul,,,false,"escapeHtml covers & < > "" '"
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:002da4b8a34d40c2,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:0f546c97e263fea8,,false,Nazrul,,,false,Error message escaped
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:17bce754f21d4b49,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:30cc2057dd25e0ec,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:33f2c8110b4c3c38,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:34c265d33ef905d3,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:3f4702853c2bf563,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:49ba0702472eddba,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:621d71545ea9af59,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:637c7b70a3677def,,false,Nazrul,,,false,Error message escaped
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:73548300284615e2,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:89e82a4b4cc74975,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:a23cc9323ea822b3,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:b3ec59a669fd336c,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:bc894d69a64812d6,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:ce31ba47c7046700,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:f8dcb64a70d0df1a,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-document-method:f95b25e75c93bb07,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:002da4b8a34d40c2,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:0f546c97e263fea8,,false,Nazrul,,,false,Error message escaped
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:17bce754f21d4b49,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:30cc2057dd25e0ec,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:33f2c8110b4c3c38,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:34c265d33ef905d3,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:3f4702853c2bf563,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:49ba0702472eddba,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:621d71545ea9af59,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:637c7b70a3677def,,false,Nazrul,,,false,Error message escaped
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:73548300284615e2,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:89e82a4b4cc74975,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:a23cc9323ea822b3,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:b3ec59a669fd336c,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:bc894d69a64812d6,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:ce31ba47c7046700,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:f8dcb64a70d0df1a,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.browser.security.insecure-innerhtml:f95b25e75c93bb07,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.lang.best-practice.javascript-confirm:664a5439a6e44886,,false,Nazrul,,,false,Plain-text confirm popup; no risk
+g4,finding,semgrep:rules.javascript.lang.best-practice.javascript-confirm:ddd3696458f447eb,,false,Nazrul,,,false,Plain-text confirm popup; no risk
+g4,finding,semgrep:rules.javascript.lang.correctness.no-replaceall:01b1194199369e1f,,false,Nazrul,,,false,Old-browser support only
+g4,finding,semgrep:rules.javascript.lang.correctness.no-replaceall:2a09176b91c5dbae,,false,Nazrul,,,false,Old-browser support only
+g4,finding,semgrep:rules.javascript.lang.correctness.no-replaceall:59fc888b606624e3,,false,Nazrul,,,false,Old-browser support only
+g4,finding,semgrep:rules.javascript.lang.correctness.no-replaceall:76e2ba2d3637afc5,,false,Nazrul,,,false,Old-browser support only
+g4,finding,semgrep:rules.javascript.lang.correctness.no-replaceall:7b1120b789ae8a1e,,false,Nazrul,,,false,Old-browser support only
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:08297160a6a7a28f,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:0f546c97e263fea8,,false,Nazrul,,,false,Error message escaped
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:17bce754f21d4b49,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:21018399dd115e8d,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:3caf12f6e5c22c68,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:3f4702853c2bf563,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:49ba0702472eddba,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:4ae6b4e0bcf64d90,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:4f2108a55521170f,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:63635ae34fb7dd12,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:637c7b70a3677def,,false,Nazrul,,,false,Error message escaped
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:73548300284615e2,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:84baef26a94119d2,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:89e82a4b4cc74975,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:8aaad28804424764,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:93af4ac3840d0c38,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:a767365c4bbaf10f,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:aa2fe9ddb995c54b,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:b3ec59a669fd336c,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:c1c0b1fe9d86c042,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:ce31ba47c7046700,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:d3b4b61382f159ab,,false,Nazrul,,,false,Name and URL escaped; size fixed
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:f50ae7a4229ef4ab,,false,Nazrul,,,false,User text escaped; ids numeric
+g4,finding,semgrep:rules.javascript.lang.security.html-in-template-string:f8dcb64a70d0df1a,,false,Nazrul,,,false,User text escaped; ids numeric
+g1,test_transition,T04,g1/ABCD/r1,,,,,,
+g1,test_transition,T04,g1/CADB/r2,,,,,,
+g1,test_transition,T05,g1/ABCD/r1,,,,,,
+g1,test_transition,T05,g1/CADB/r2,,,,,,
+g1,test_transition,T06,g1/ABCD/r1,,,,,,
+g1,test_transition,T06,g1/CADB/r2,,,,,,
+g1,test_transition,T07,g1/ABCD/r1,,,,,,
+g1,test_transition,T07,g1/CADB/r2,,,,,,
+g1,test_transition,T09,g1/ABCD/r1,,,,,,
+g1,test_transition,T09,g1/CADB/r2,,,,,,
+g1,test_transition,T10,g1/ABCD/r1,,,,,,
+g1,test_transition,T10,g1/CADB/r2,,,,,,
+g1,test_transition,T15,g1/ABCD/r1,,,,,,
+g1,test_transition,T15,g1/CADB/r2,,,,,,
+g1,test_transition,TB,g1/CADB/r2,,,,,,
+g3,test_transition,T04,g3/DCBA/r1,,,,,,
+g3,test_transition,T06,g3/DCBA/r1,,,,,,
+g3,test_transition,T07,g3/DCBA/r1,,,,,,
