@@ -84,6 +84,10 @@ figures:
 ## all: ingest + tables + figures from existing raw results and labels
 all: ingest causes tables figures
 
-## demo: short end-to-end demo (Wuth-7)
+## demo: replay one chain's stored results, no API call or Docker (tools/demo.py, Wuth-7)
+## make demo [DEMO_APP=g3] [DEMO_CHAIN=DCBA] [DEMO_ROUND=1]  (round defaults to the D round)
+DEMO_APP   ?= g3
+DEMO_CHAIN ?= DCBA
+DEMO_ROUND ?=
 demo:
-	@echo "demo: not written yet (Wuth-7)" >&2; exit 1
+	$(PYSHEET) tools/demo.py --raw $(RAW) --results $(OUT) --app $(DEMO_APP) --chain $(DEMO_CHAIN) $(if $(DEMO_ROUND),--round $(DEMO_ROUND))
