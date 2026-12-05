@@ -24,7 +24,7 @@ $r_D$ is the round of request D; $-$ and $\cap$ are multiset operations (Table 2
 
 A round that did not boot has no findings or test results (D7). Any measure needing such a round is n/a and excluded from means, which state their $n$. <!-- source: analysis/tables.py --> 27 of 85 checkpoints did not boot. <!-- source: results/checkpoints.csv -->
 
-Only confirmed findings enter $F_r$: Semgrep and Gitleaks keys labelled `true` for that app (10 of 388), plus npm audit and probe findings, true by construction. <!-- source: results/labels.csv (378 false, 10 true) --> Unlabelled keys are excluded and counted. Only `real_break` transitions are regressions. g1/DCBA-rep feeds only the repeat-run comparison. <!-- source: results/tables/tables.md -->
+Only confirmed findings enter $F_r$: Semgrep and Gitleaks keys labelled `true` for that app (10 of 388), plus npm audit and probe findings, true by construction. <!-- source: results/labels.csv (378 false, 10 true) --> A probe finding counts as gone only where its check ran and passed; where the check did not run, its key is left out of every comparison involving that round. <!-- source: analysis/tables.py (load, Chain.masked) --> Unlabelled keys are excluded and counted. Only `real_break` transitions are regressions. g1/DCBA-rep feeds only the repeat-run comparison. <!-- source: results/tables/tables.md -->
 
 <!-- NAZRUL: review protocol (who labels what, cut rule, blinding), second rating of the 20% sample, and Cohen's kappa with raw agreement (Table R4) go here. -->
 
