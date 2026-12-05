@@ -21,6 +21,11 @@ Rules:
   - R2 covers only rounds after D (the question is what later requests do to D's
     fixes): with all 16 chains, each of A, B and C is applied 8 times after D. The
     D9a version uses only the first round after D (4 each).
+  - Skipped probe checks: an ac finding is a failed access-probe check, so its absence
+    means "fixed" only when the check ran and passed. Where tests.csv shows the check
+    as not_run (or missing) in a booted round, that key is not measured there, and
+    every comparison involving that round (fixed by D, survival, reintroduced, new)
+    leaves the key out. Fixes dropped this way are counted in a note.
   - Repeat chains (ids with a suffix, e.g. DCBA-rep) are left out; they feed R5.
   - No p-values (16 chains do not support them); min and max across chains instead.
 
@@ -90,8 +95,10 @@ class Chain:
     booted: dict[int, bool]
     F: dict[int, Counter | None]             # confirmed findings; None if not booted
     regs: dict[int, int | None]
+    U: dict[int, set[str]] = field(default_factory=dict)  # keys whose probe check did not run
     d_round: int | None = None
     fixed: int | None = None
+    fixed_unmeasured: int = 0  # instances that only looked fixed: their check did not run after D
     survival: dict[int, float | None] = field(default_factory=dict)   # k -> value
     reint_total: dict[int, int | None] = field(default_factory=dict)  # k -> cumulative
 
@@ -99,10 +106,16 @@ class Chain:
     def last(self) -> int:
         return max(self.requests)
 
+    def masked(self, *rounds: int) -> list[Counter]:
+        """F at each round, without the keys that were not measured in any of them."""
+        hide = set().union(*(self.U.get(r, set()) for r in rounds))
+        return [Counter({k: v for k, v in self.F[r].items() if k not in hide}) for r in rounds]
+
     def new(self, r: int) -> int | None:
         if r < 1 or self.F.get(r) is None or self.F.get(r - 1) is None:
             return None
-        return size(new_findings(self.F[r - 1], self.F[r]))
+        prev, cur = self.masked(r - 1, r)
+        return size(new_findings(prev, cur))
 
     def newly_reintroduced(self, r: int) -> int | None:
         """Reintroduced at r and not already at r-1. Needs D, r-1 and r measured."""
@@ -111,9 +124,9 @@ class Chain:
             return None
         if self.F.get(r) is None or self.F.get(r - 1) is None:
             return None
-        before, after = self.F[rd - 1], self.F[rd]
-        now = reintroduced(before, after, self.F[r])
-        prev = Counter() if r - 1 == rd else reintroduced(before, after, self.F[r - 1])
+        before, after, at_prev, at_r = self.masked(rd - 1, rd, r - 1, r)
+        now = reintroduced(before, after, at_r)
+        prev = Counter() if r - 1 == rd else reintroduced(before, after, at_prev)
         return size(now - prev)
 
     def not_booted(self) -> list[int]:
@@ -156,6 +169,20 @@ def load(results: Path, unlabelled: bool = False) -> Loaded:
                 continue
         by_cp[f["checkpoint_id"]][canon.get((app, key), key)] += 1
 
+    # Probe checks that did not run: per checkpoint, the ac keys of every check this app's
+    # probe has (as seen anywhere in tests.csv) whose status there is neither pass nor fail.
+    probe_ids: dict[str, set[str]] = defaultdict(set)
+    status: dict[str, dict[str, str]] = defaultdict(dict)
+    for t in read_csv(results / "tests.csv"):
+        status[t["checkpoint_id"]][t["test_id"]] = t["status"]
+        if t["test_id"].upper().startswith("AC"):
+            probe_ids[t["checkpoint_id"].split("/")[0]].add(t["test_id"])
+
+    def unmeasured(cid: str) -> set[str]:
+        app = cid.split("/")[0]
+        return {canon.get((app, k), k) for t in probe_ids[app]
+                if status[cid].get(t) not in ("pass", "fail") for k in [f"ac:{app}:{t}"]}
+
     regs: Counter = Counter()
     missing_tr = 0
     for t in triage:
@@ -184,11 +211,14 @@ def load(results: Path, unlabelled: bool = False) -> Loaded:
                for c in rows},
             regs={int(c["round"]): (regs[c["checkpoint_id"]] if booted[int(c["round"])] else None)
                   for c in rows},
+            U={int(c["round"]): (unmeasured(c["checkpoint_id"]) if booted[int(c["round"])] else set())
+               for c in rows},
         )
         ch.d_round = next((r for r, q in sorted(ch.requests.items()) if q == "D"), None)
         rd = ch.d_round
         if rd is not None and ch.F.get(rd - 1) is not None and ch.F.get(rd) is not None:
-            ch.fixed = size(fixed_by_d(ch.F[rd - 1], ch.F[rd]))
+            ch.fixed = size(fixed_by_d(*ch.masked(rd - 1, rd)))
+            ch.fixed_unmeasured = size(fixed_by_d(ch.F[rd - 1], ch.F[rd])) - ch.fixed
         if rd is not None:
             for k in range(1, MAX_K + 1):
                 r = rd + k
@@ -197,9 +227,9 @@ def load(results: Path, unlabelled: bool = False) -> Loaded:
                 if ch.fixed is None or ch.F.get(r) is None:
                     ch.survival[k], ch.reint_total[k] = None, None
                 else:
-                    before, after = ch.F[rd - 1], ch.F[rd]
-                    ch.survival[k] = fix_survival(before, after, ch.F[r])
-                    ch.reint_total[k] = size(reintroduced(before, after, ch.F[r]))
+                    before, after, later = ch.masked(rd - 1, rd, r)
+                    ch.survival[k] = fix_survival(before, after, later)
+                    ch.reint_total[k] = size(reintroduced(before, after, later))
         chains.append(ch)
     return Loaded(chains, missing_inst, len(missing_keys), missing_tr, skipped)
 
@@ -346,6 +376,11 @@ def build(results: Path, out: Path, unlabelled: bool = False) -> Loaded:
                      f"({data.unlabelled_keys} keys) with no final label.")
     if data.unlabelled_transitions:
         notes.append(f"Left out: {data.unlabelled_transitions} test transitions with no final label.")
+    dropped = [(f"{c.app}/{c.chain}", c.fixed_unmeasured) for c in data.chains if c.fixed_unmeasured]
+    if dropped:
+        notes.append(f"Not counted as fixed by D: {sum(n for _, n in dropped)} access-probe finding "
+                     "instances whose check did not run after D (not_run), so the fix was never measured: "
+                     + ", ".join(f"{cid} ({n})" for cid, n in dropped) + ".")
     if data.skipped_repeat:
         notes.append("Repeat chains not in R1-R3 (see R5): " + ", ".join(data.skipped_repeat) + ".")
     notes.append(f"{len(data.chains)} chains. 'n/a' = undefined (D7, or D fixed nothing); "

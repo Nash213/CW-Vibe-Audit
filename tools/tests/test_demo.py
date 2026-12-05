@@ -25,8 +25,9 @@ def test_default_chain_replays_and_matches_csvs(capsys):
 def test_skipped_probe_check_is_not_shown_as_a_fix(capsys):
     demo.main(["--app", "g3", "--chain", "DCBA"])
     out = capsys.readouterr().out
-    assert "ac:g3:AC8-token-after-logout" in out
+    assert "ac:g3:AC8-token-after-logout   (disappeared, but NOT counted as fixed)" in out
     assert "probe check not_run: NOT MEASURED" in out
+    assert "R1 counts 0 instance(s) as fixed by D" in out
 
 
 def test_every_finished_checkpoint_reparses_to_the_csvs(capsys):

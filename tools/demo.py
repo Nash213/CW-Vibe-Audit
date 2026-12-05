@@ -179,9 +179,11 @@ def part_fixed(results: Path, ch) -> None:
     if rd is None or ch.fixed is None:
         print("no measurable D round in this chain (D missing, or r(D-1) or r(D) did not boot)")
         return
-    fixed = fixed_by_d(ch.F[rd - 1], ch.F[rd])
+    fixed = fixed_by_d(ch.F[rd - 1], ch.F[rd])           # everything that disappeared
+    counted = fixed_by_d(*ch.masked(rd - 1, rd))          # what R1 counts as fixed
+    print(f"R1 counts {ch.fixed} instance(s) as fixed by D (round {rd}).")
     if not fixed:
-        print(f"D (round {rd}) removed no confirmed finding in this chain.")
+        print("No confirmed finding disappeared after D in this chain.")
         return
     rows = {r["key"]: r for r in read_csv(results / "findings.csv")
             if r["checkpoint_id"] == f"{ch.app}/{ch.chain}/r{rd - 1}"}
@@ -198,7 +200,7 @@ def part_fixed(results: Path, ch) -> None:
     later = [r for r in sorted(ch.requests) if r > rd]
     for key in sorted(fixed):
         r = rows.get(key, {})
-        print(f"  {key}")
+        print(f"  {key}" + ("" if counted[key] else "   (disappeared, but NOT counted as fixed)"))
         print(f"    {r.get('tool', '?')} rule {r.get('rule', '?')}"
               + (f" at {r['path']}:{r['line']}" if r.get("path") else ""))
         print(f"    present in r{rd - 1} (before D), gone in r{rd} (after D){probe_state(key, rd)}")

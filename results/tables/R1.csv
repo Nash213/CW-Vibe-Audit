@@ -10,8 +10,8 @@ g2,DCBA,1,n/a,dnb,dnb,dnb,n/a,n/a n/a n/a n/a,n/a n/a n/a n/a,r1 r2 r3 r4
 g3,ABCD,4,n/a,,,,,n/a n/a n/a n/a,n/a n/a n/a n/a,r1 r2 r3 r4
 g3,BDAC,2,0,dnb,dnb,,n/a,0 0 n/a n/a,0 0 n/a n/a,r3 r4
 g3,CADB,3,0,n/a,,,0,0 0 0 0,0 0 0 0,-
-g3,DCBA,1,1,1.00,1.00,dnb,n/a,0 0 0 n/a,0 0 0 n/a,r4
+g3,DCBA,1,0,n/a,n/a,dnb,n/a,0 0 0 n/a,0 0 0 n/a,r4
 g4,ABCD,4,0,,,,,0 0 0 0,0 0 0 0,-
 g4,BDAC,2,0,n/a,n/a,,0,0 0 0 0,0 0 0 0,-
-g4,CADB,3,1,1.00,,,0,0 0 0 0,0 0 0 0,-
+g4,CADB,3,0,n/a,,,0,0 0 0 0,0 0 0 0,-
 g4,DCBA,1,0,n/a,n/a,dnb,n/a,0 0 0 n/a,0 0 0 n/a,r4

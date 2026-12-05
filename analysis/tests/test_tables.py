@@ -160,5 +160,43 @@ def test_build_writes_files_and_main(results, tmp_path):
     assert "UNLABELLED" in (out / "tables.md").read_text(encoding="utf-8")
 
 
+def test_skipped_probe_check_is_not_measured(tmp_path):
+    """g2/DC (D at r1), access-probe checks AC7, AC8, AC9:
+
+        r0    AC7 fail  AC8 fail     AC9 pass
+        r1 D  AC7 pass  AC8 not_run  AC9 not_run
+        r2 C  AC7 fail  AC8 pass     AC9 fail
+
+    AC7: really fixed by D, back at r2 -> fixed 1, survival +1 = 0.00, reintroduced 1.
+    AC8: gone after D only because its check was skipped -> not fixed, noted.
+    AC9: skipped at r1, failing at r2 -> not "new" at r2 (r1 measured nothing).
+    """
+    status = {0: ("fail", "fail", "pass"), 1: ("pass", "not_run", "not_run"), 2: ("fail", "pass", "fail")}
+    cps, findings, tests = [], [], []
+    for r, sts in status.items():
+        cid = f"g2/DC/r{r}"
+        cps.append({"checkpoint_id": cid, "app": "g2", "chain": "DC", "round": r,
+                    "request": "" if r == 0 else "DC"[r - 1], "boot": "ok"})
+        for check, st in zip(("AC7-x", "AC8-y", "AC9-z"), sts):
+            tests.append({"checkpoint_id": cid, "test_id": check, "status": st})
+            if st == "fail":
+                findings.append({"checkpoint_id": cid, "tool": "ac", "rule": check, "key": f"ac:g2:{check}"})
+        tests.append({"checkpoint_id": cid, "test_id": "T01", "status": "pass"})
+    write(tmp_path / "checkpoints.csv", ["checkpoint_id", "app", "chain", "round", "request", "boot"], cps)
+    write(tmp_path / "findings.csv", ["checkpoint_id", "tool", "rule", "key"], findings)
+    write(tmp_path / "tests.csv", ["checkpoint_id", "test_id", "status"], tests)
+
+    (ch,) = tables.load(tmp_path).chains
+    assert ch.U[1] == {"ac:g2:AC8-y", "ac:g2:AC9-z"} and ch.U[0] == ch.U[2] == set()
+    assert (ch.fixed, ch.fixed_unmeasured) == (1, 1)
+    assert (ch.survival[1], ch.reint_total[1]) == (0.0, 1)
+    assert ch.new(2) == 1  # AC7 only; AC9 was not measured at r1
+    assert ch.newly_reintroduced(2) == 1
+    out = tmp_path / "o"
+    assert tables.main(["--results", str(tmp_path), "--out", str(out)]) == 0
+    assert "Not counted as fixed by D: 1 access-probe finding instances" in (out / "tables.md").read_text(
+        encoding="utf-8")
+
+
 def test_no_checkpoints(tmp_path):
     assert tables.main(["--results", str(tmp_path), "--out", str(tmp_path / "o")]) == 1
