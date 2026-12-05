@@ -1,0 +1,81 @@
+% Figure 1: study pipeline (Wuth). Standalone; compile with pdflatex to fig1_pipeline.pdf,
+% then \includegraphics[width=\textwidth]{figures/fig1_pipeline} inside a figure* in the paper.
+% Greyscale only. Numbers: results/checkpoints.csv (85 checkpoints, 68 edited), meta/apps.json.
+%
+% Suggested use in the paper:
+%   \begin{figure*}
+%     \includegraphics[width=\textwidth]{figures/fig1_pipeline}
+%     \caption{Study pipeline. Each chain sends four requests to a fresh agent session and
+%       tags the result after each one; every tag is a checkpoint. Each checkpoint is scanned,
+%       booted and, if it boots, tested and probed. Findings and test transitions are labelled
+%       by humans before the measures are computed. Dashed: human step.}
+%     \label{fig:pipeline}
+%   \end{figure*}
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usetikzlibrary{positioning,fit,arrows.meta,backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    node distance=3mm and 4mm,
+    box/.style={draw, rounded corners=1.5pt, fill=white, align=center,
+                minimum height=12.5mm, inner sep=2.5pt, text width=#1},
+    box/.default=21mm,
+    human/.style={box=#1, dashed},
+    human/.default=21mm,
+    arr/.style={-{Stealth[length=2mm]}, semithick},
+    stage/.style={draw=black!45, fill=black!6, rounded corners=3pt, inner sep=2.5mm},
+    lbl/.style={font=\footnotesize\bfseries, anchor=south west, inner sep=1pt},
+  ]
+
+  % ---- 1 Generation -------------------------------------------------------
+  \node[box=19mm] (app) {Baseline app\\g1--g4\\(tag \emph{baseline})};
+  \node[box=19mm, right=of app] (req) {Next request\\in chain order\\A, B, C or D};
+  \node[box=19mm, below=of req] (agent) {Agent\\(gpt-5.4-mini),\\fresh session};
+  \node[box=19mm, left=of agent] (tag) {Commit, tag\\round $r_k$\\(checkpoint)};
+  \draw[arr] (app) -- (req);
+  \draw[arr] (req) -- (agent);
+  \draw[arr] (agent) -- (tag);
+  \draw[arr] (tag.north east) -- node[pos=0.5, above left, inner sep=0.5pt, font=\scriptsize] {next, $\times 4$} (req.south west);
+
+  % ---- 2 Assessment -------------------------------------------------------
+  \node[box=20mm, right=11mm of req] (clone) {Fresh clone\\of the tag,\\deleted after};
+  \node[box=20mm, right=of clone] (scan) {Scans: Semgrep,\\Gitleaks, npm audit};
+  \node[box=20mm, below=of clone] (boot) {Compose lint,\\boot: HTTP 200\\within 120\,s?};
+  \node[box=20mm, below=of scan] (test) {Feature tests\\+ access probe\\(AC1--AC9)};
+  \draw[arr] (clone) -- (scan);
+  \draw[arr] (clone) -- (boot);
+  \draw[arr] (boot) -- node[above, font=\scriptsize, inner sep=1pt] {yes} (test);
+  \node[font=\scriptsize, align=center, below=3mm of boot] (dnb) {no: did not boot,\\left out of all measures};
+  \draw[arr] (boot.south) -- (dnb.north);
+
+  % ---- 3 Analysis ---------------------------------------------------------
+  \node[box=20mm, right=11mm of scan] (ingest) {Ingest: keys,\\test results,\\pass$\to$fail list};
+  \node[human=20mm, below=of ingest] (label) {Human labels,\\20\% re-rated,\\Cohen's $\kappa$};
+  \node[box=20mm, right=of ingest] (meas) {Measures: fixed\\by D, survival,\\new, regressions};
+  \node[box=20mm, below=of meas] (out) {Tables R1--R5,\\figures\\(\texttt{make all})};
+  \draw[arr] (ingest) -- (label);
+  \draw[arr] (label) -- (meas);
+  \draw[arr] (ingest) -- (meas);
+  \draw[arr] (meas) -- (out);
+
+  % ---- stage frames and links --------------------------------------------
+  \begin{scope}[on background layer]
+    % same top (T) and bottom (B) for all three frames
+    \coordinate (T) at (app.north);
+    \coordinate (B) at (dnb.south);
+    \node[stage, fit=(app)(req)(agent)(tag)(T -| app)(B -| app)] (s1) {};
+    \node[stage, fit=(clone)(scan)(boot)(test)(dnb)(T -| clone)(B -| clone)] (s2) {};
+    \node[stage, fit=(ingest)(label)(meas)(out)(T -| ingest)(B -| ingest)] (s3) {};
+  \end{scope}
+  \node[lbl] at (s1.north west) {1\enspace Generation: 16 chains + 1 repeat};
+  \node[lbl] at (s2.north west) {2\enspace Assessment: each of 85 checkpoints};
+  \node[lbl] at (s3.north west) {3\enspace Analysis};
+  \draw[arr, very thick] (s1.east |- req) -- (s2.west |- clone);
+  \draw[arr, very thick] (s2.east |- scan) -- (s3.west |- ingest);
+
+\end{tikzpicture}
+\end{document}
