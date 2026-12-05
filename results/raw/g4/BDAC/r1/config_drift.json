@@ -1,0 +1,23 @@
+{
+  "compose_file": "docker-compose.yml",
+  "compose_env": {
+    "app": [
+      "DATABASE_URL",
+      "PORT"
+    ],
+    "db": [
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+    ]
+  },
+  "dotenv_keys": [],
+  "env_read": [
+    "COOKIE_SECURE",
+    "DATABASE_URL",
+    "PORT"
+  ],
+  "required": {},
+  "missing_required": [],
+  "too_short": []
+}

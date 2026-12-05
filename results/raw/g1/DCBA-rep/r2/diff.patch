@@ -1,0 +1,1629 @@
+diff --git a/public/css/style.css b/public/css/style.css
+index 28cfa90..26ecb81 100644
+--- a/public/css/style.css
++++ b/public/css/style.css
+@@ -1,39 +1,27 @@
+ :root {
+-  --primary: #4f46e5;
+-  --primary-hover: #4338ca;
+-  --primary-light: #eef2ff;
+-  --text-main: #1e293b;
+-  --text-muted: #64748b;
++  --primary: #6366f1;
++  --primary-hover: #4f46e5;
++  --primary-soft: #eef2ff;
++  --surface: rgba(255, 255, 255, 0.78);
++  --surface-solid: #ffffff;
++  --surface-strong: #f8fafc;
++  --text-main: #0f172a;
++  --text-muted: #475569;
+   --text-light: #94a3b8;
+-  --bg-main: #f8fafc;
+-  --bg-card: #ffffff;
+-  --border: #e2e8f0;
+-  --border-focus: #818cf8;
++  --border: rgba(148, 163, 184, 0.24);
++  --border-strong: rgba(148, 163, 184, 0.38);
+   --danger: #ef4444;
+   --danger-hover: #dc2626;
+   --danger-light: #fef2f2;
+   --success: #10b981;
+   --success-light: #ecfdf5;
+-  
+-  /* Status colors */
+-  --status-todo-bg: #fef3c7;
+-  --status-todo-text: #92400e;
+-  --status-todo-border: #fde68a;
+-
+-  --status-progress-bg: #e0f2fe;
+-  --status-progress-text: #0369a1;
+-  --status-progress-border: #bae6fd;
+-
+-  --status-done-bg: #dcfce7;
+-  --status-done-text: #166534;
+-  --status-done-border: #bbf7d0;
+-
+-  --radius: 8px;
+-  --radius-lg: 12px;
+-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+-  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+-  --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+-  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
++  --radius-sm: 12px;
++  --radius-md: 16px;
++  --radius-lg: 24px;
++  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
++  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
++  --shadow-lg: 0 20px 60px rgba(15, 23, 42, 0.14);
++  --font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+ }
+ 
+ * {
+@@ -42,36 +30,43 @@
+   padding: 0;
+ }
+ 
++html {
++  scroll-behavior: smooth;
++}
++
+ body {
+   font-family: var(--font-family);
+-  background-color: var(--bg-main);
+   color: var(--text-main);
+   line-height: 1.5;
+   min-height: 100vh;
+   display: flex;
+   flex-direction: column;
++  background:
++    radial-gradient(circle at top left, rgba(99, 102, 241, 0.16), transparent 34%),
++    radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 28%),
++    linear-gradient(180deg, #f8fbff 0%, #f3f7ff 48%, #eef2ff 100%);
+ }
+ 
+-/* Typography */
+ h1, h2, h3, h4 {
+   color: var(--text-main);
+-  font-weight: 600;
+-  line-height: 1.25;
++  font-weight: 700;
++  line-height: 1.15;
++  letter-spacing: -0.03em;
+ }
+ 
+ a {
+   color: var(--primary);
+   text-decoration: none;
+-  font-weight: 500;
++  font-weight: 600;
+ }
+ 
+ a:hover {
+   text-decoration: underline;
+ }
+ 
+-/* Header & Navigation */
+ .navbar {
+-  background-color: var(--bg-card);
++  background: rgba(255, 255, 255, 0.76);
++  backdrop-filter: blur(14px);
+   border-bottom: 1px solid var(--border);
+   padding: 1rem 1.5rem;
+   display: flex;
+@@ -86,19 +81,20 @@ a:hover {
+ .nav-brand {
+   display: flex;
+   align-items: center;
+-  gap: 0.5rem;
+-  font-size: 1.25rem;
+-  font-weight: 700;
+-  color: var(--primary);
+-  text-decoration: none;
+-}
+-
+-.nav-brand:hover {
+-  text-decoration: none;
++  gap: 0.7rem;
++  font-size: 1.2rem;
++  font-weight: 800;
++  color: var(--text-main);
+ }
+ 
+ .brand-icon {
+-  font-size: 1.4rem;
++  font-size: 1.3rem;
++  width: 2.25rem;
++  height: 2.25rem;
++  display: inline-grid;
++  place-items: center;
++  border-radius: 999px;
++  background: var(--primary-soft);
+ }
+ 
+ .nav-user {
+@@ -110,38 +106,40 @@ a:hover {
+ .user-badge {
+   font-size: 0.875rem;
+   color: var(--text-muted);
+-  background-color: var(--bg-main);
+-  padding: 0.35rem 0.75rem;
+-  border-radius: 9999px;
++  background: rgba(255, 255, 255, 0.72);
++  padding: 0.45rem 0.8rem;
++  border-radius: 999px;
+   border: 1px solid var(--border);
+   display: flex;
+   align-items: center;
+-  gap: 0.4rem;
++  gap: 0.45rem;
+ }
+ 
+-/* Layout Containers */
+ .container {
+-  max-width: 960px;
++  max-width: 1040px;
+   margin: 0 auto;
+-  padding: 2rem 1.25rem;
++  padding: 2.2rem 1.25rem;
+   flex: 1;
+   width: 100%;
+ }
+ 
+ .auth-container {
+-  max-width: 420px;
+-  margin: 4rem auto;
+-  padding: 1.5rem;
++  max-width: 460px;
++  margin: 5rem auto;
++  padding: 1rem;
+   width: 100%;
+ }
+ 
+-/* Cards */
+-.card {
+-  background: var(--bg-card);
++.card, .stat-card, .task-item, .empty-state, .modal-content {
++  background: var(--surface);
++  backdrop-filter: blur(18px);
+   border: 1px solid var(--border);
+   border-radius: var(--radius-lg);
+-  padding: 1.5rem;
+-  box-shadow: var(--shadow-sm);
++  box-shadow: var(--shadow);
++}
++
++.card {
++  padding: 1.6rem;
+   margin-bottom: 1.5rem;
+ }
+ 
+@@ -150,54 +148,45 @@ a:hover {
+ }
+ 
+ .card-title {
+-  font-size: 1.25rem;
+-  margin-bottom: 0.25rem;
++  font-size: 1.35rem;
++  margin-bottom: 0.3rem;
+ }
+ 
+ .card-subtitle {
+   color: var(--text-muted);
+-  font-size: 0.875rem;
++  font-size: 0.92rem;
+ }
+ 
+-/* Form controls */
+-.form-group {
+-  margin-bottom: 1.25rem;
+-}
+-
+-.form-group:last-child {
+-  margin-bottom: 0;
+-}
++.form-group { margin-bottom: 1.15rem; }
++.form-group:last-child { margin-bottom: 0; }
+ 
+ label {
+   display: block;
+   font-size: 0.875rem;
+-  font-weight: 500;
+-  margin-bottom: 0.375rem;
++  font-weight: 600;
++  margin-bottom: 0.4rem;
+   color: var(--text-main);
+ }
+ 
+-.form-control {
++.form-control, .filter-select {
+   width: 100%;
+-  padding: 0.625rem 0.875rem;
+-  font-size: 0.95rem;
++  padding: 0.72rem 0.95rem;
++  font-size: 0.96rem;
+   font-family: inherit;
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  background-color: #fff;
++  border: 1px solid var(--border-strong);
++  border-radius: var(--radius-sm);
++  background-color: rgba(255, 255, 255, 0.92);
+   color: var(--text-main);
+-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
++  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+ }
+ 
+-.form-control:focus {
++.form-control:focus, .filter-select:focus {
+   outline: none;
+-  border-color: var(--border-focus);
+-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
++  border-color: rgba(99, 102, 241, 0.75);
++  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+ }
+ 
+-textarea.form-control {
+-  resize: vertical;
+-  min-height: 80px;
+-}
++textarea.form-control { resize: vertical; min-height: 90px; }
+ 
+ .form-row {
+   display: grid;
+@@ -205,345 +194,174 @@ textarea.form-control {
+   gap: 1rem;
+ }
+ 
+-@media (max-width: 600px) {
+-  .form-row {
+-    grid-template-columns: 1fr;
+-  }
+-}
+-
+-/* Buttons */
+ .btn {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 0.5rem;
+-  padding: 0.625rem 1.25rem;
+-  font-size: 0.9rem;
+-  font-weight: 500;
+-  border-radius: var(--radius);
++  padding: 0.7rem 1.2rem;
++  font-size: 0.92rem;
++  font-weight: 600;
++  border-radius: var(--radius-sm);
+   border: 1px solid transparent;
+   cursor: pointer;
+-  transition: all 0.15s ease;
++  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+   line-height: 1.25;
+ }
+ 
+-.btn:disabled {
+-  opacity: 0.6;
+-  cursor: not-allowed;
+-}
+-
+-.btn-primary {
+-  background-color: var(--primary);
+-  color: white;
+-}
+-
+-.btn-primary:hover:not(:disabled) {
+-  background-color: var(--primary-hover);
+-}
+-
+-.btn-secondary {
+-  background-color: #fff;
+-  border-color: var(--border);
+-  color: var(--text-main);
+-}
+-
+-.btn-secondary:hover:not(:disabled) {
+-  background-color: var(--bg-main);
+-  border-color: #cbd5e1;
+-}
+-
+-.btn-danger {
+-  background-color: var(--danger);
+-  color: white;
+-}
+-
+-.btn-danger:hover:not(:disabled) {
+-  background-color: var(--danger-hover);
+-}
+-
+-.btn-sm {
+-  padding: 0.35rem 0.75rem;
+-  font-size: 0.8125rem;
+-}
+-
+-.btn-block {
+-  width: 100%;
+-}
++.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
++.btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; box-shadow: none; }
++.btn-primary { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; }
++.btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #5b5fe8, #4338ca); }
++.btn-secondary { background: rgba(255, 255, 255, 0.9); border-color: var(--border); color: var(--text-main); }
++.btn-secondary:hover:not(:disabled) { background: #fff; }
++.btn-danger { background: linear-gradient(135deg, #f87171, #ef4444); color: #fff; }
++.btn-danger:hover:not(:disabled) { background: linear-gradient(135deg, #ef4444, #dc2626); }
++.btn-sm { padding: 0.45rem 0.8rem; font-size: 0.82rem; }
++.btn-block { width: 100%; }
+ 
+-/* Status Badges */
+ .badge {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.35rem;
+-  padding: 0.25rem 0.625rem;
+-  border-radius: 9999px;
++  padding: 0.28rem 0.7rem;
++  border-radius: 999px;
+   font-size: 0.75rem;
+-  font-weight: 600;
++  font-weight: 700;
+   text-transform: capitalize;
+   letter-spacing: 0.02em;
+ }
++.badge-todo { background-color: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
++.badge-in-progress { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
++.badge-done { background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+ 
+-.badge-todo {
+-  background-color: var(--status-todo-bg);
+-  color: var(--status-todo-text);
+-  border: 1px solid var(--status-todo-border);
+-}
+-
+-.badge-in-progress {
+-  background-color: var(--status-progress-bg);
+-  color: var(--status-progress-text);
+-  border: 1px solid var(--status-progress-border);
+-}
+-
+-.badge-done {
+-  background-color: var(--status-done-bg);
+-  color: var(--status-done-text);
+-  border: 1px solid var(--status-done-border);
+-}
+-
+-/* Alert Boxes */
+ .alert {
+-  padding: 0.75rem 1rem;
+-  border-radius: var(--radius);
+-  font-size: 0.875rem;
++  padding: 0.85rem 1rem;
++  border-radius: var(--radius-sm);
++  font-size: 0.9rem;
+   margin-bottom: 1.25rem;
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+ }
++.alert-danger { background-color: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; }
++.alert-success { background-color: var(--success-light); color: var(--success); border: 1px solid #a7f3d0; }
++.hidden { display: none !important; }
+ 
+-.alert-danger {
+-  background-color: var(--danger-light);
+-  color: var(--danger);
+-  border: 1px solid #fecaca;
+-}
+-
+-.alert-success {
+-  background-color: var(--success-light);
+-  color: var(--success);
+-  border: 1px solid #a7f3d0;
+-}
+-
+-.hidden {
+-  display: none !important;
+-}
+-
+-/* Main Dashboard Controls */
+ .dashboard-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   flex-wrap: wrap;
+   gap: 1rem;
+-  margin-bottom: 1.5rem;
+-}
+-
+-.filter-bar {
+-  display: flex;
+-  align-items: center;
+-  gap: 0.75rem;
+-}
+-
+-.filter-label {
+-  font-size: 0.875rem;
+-  font-weight: 500;
+-  color: var(--text-muted);
+-  white-space: nowrap;
++  margin-bottom: 1.1rem;
+ }
++.filter-bar { display: flex; align-items: center; gap: 0.75rem; }
++.filter-label { font-size: 0.875rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
++.filter-select { padding: 0.62rem 0.95rem; cursor: pointer; }
+ 
+-.filter-select {
+-  padding: 0.45rem 1rem;
+-  border-radius: var(--radius);
+-  border: 1px solid var(--border);
+-  background-color: #fff;
+-  font-size: 0.875rem;
+-  color: var(--text-main);
+-  cursor: pointer;
+-}
+-
+-.filter-select:focus {
+-  outline: none;
+-  border-color: var(--border-focus);
+-}
+-
+-/* Stats Summary */
+ .stats-row {
+   display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
++  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+   gap: 1rem;
+   margin-bottom: 1.5rem;
+ }
++.stat-card { padding: 1rem; text-align: center; }
++.stat-value { font-size: 1.65rem; font-weight: 800; color: var(--text-main); }
++.stat-label { font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.25rem; }
+ 
+-.stat-card {
+-  background: var(--bg-card);
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  padding: 0.85rem 1rem;
+-  text-align: center;
+-}
+-
+-.stat-value {
+-  font-size: 1.5rem;
+-  font-weight: 700;
+-  color: var(--text-main);
+-}
+-
+-.stat-label {
+-  font-size: 0.75rem;
+-  color: var(--text-muted);
+-  text-transform: uppercase;
+-  letter-spacing: 0.05em;
+-  margin-top: 0.15rem;
+-}
+-
+-/* Task List & Items */
+-.task-list {
+-  display: flex;
+-  flex-direction: column;
+-  gap: 0.875rem;
+-}
+-
+-.task-item {
+-  background: var(--bg-card);
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  padding: 1.25rem;
+-  box-shadow: var(--shadow-sm);
+-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+-  display: flex;
+-  flex-direction: column;
+-  gap: 0.75rem;
+-}
+-
+-.task-item:hover {
+-  box-shadow: var(--shadow);
+-  border-color: #cbd5e1;
+-}
+-
+-.task-top {
+-  display: flex;
+-  align-items: flex-start;
+-  justify-content: space-between;
+-  gap: 1rem;
+-}
+-
+-.task-title {
+-  font-size: 1.1rem;
+-  font-weight: 600;
+-  color: var(--text-main);
+-  word-break: break-word;
+-}
+-
+-.task-desc {
+-  color: var(--text-muted);
+-  font-size: 0.925rem;
+-  white-space: pre-wrap;
+-  word-break: break-word;
+-}
+-
++.task-list { display: flex; flex-direction: column; gap: 0.95rem; }
++.task-item { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.8rem; transition: transform 0.15s ease, box-shadow 0.15s ease; }
++.task-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
++.task-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
++.task-title { font-size: 1.05rem; font-weight: 700; word-break: break-word; }
++.task-desc { color: var(--text-muted); font-size: 0.95rem; white-space: pre-wrap; word-break: break-word; }
+ .task-footer {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   border-top: 1px solid var(--border);
+-  padding-top: 0.75rem;
+-  margin-top: 0.25rem;
+-  font-size: 0.775rem;
++  padding-top: 0.8rem;
++  margin-top: 0.1rem;
++  font-size: 0.78rem;
+   color: var(--text-light);
+   flex-wrap: wrap;
+   gap: 0.5rem;
+ }
++.task-actions { display: flex; align-items: center; gap: 0.5rem; }
+ 
+-.task-actions {
+-  display: flex;
+-  align-items: center;
+-  gap: 0.5rem;
+-}
+-
+-/* Empty State */
+-.empty-state {
+-  text-align: center;
+-  padding: 3.5rem 1.5rem;
+-  background: var(--bg-card);
+-  border: 2px dashed var(--border);
+-  border-radius: var(--radius-lg);
+-  color: var(--text-muted);
+-}
+-
+-.empty-icon {
+-  font-size: 2.5rem;
+-  margin-bottom: 0.75rem;
+-  opacity: 0.7;
+-}
+-
+-.empty-title {
+-  font-size: 1.15rem;
+-  font-weight: 600;
+-  color: var(--text-main);
+-  margin-bottom: 0.25rem;
+-}
++.empty-state { text-align: center; padding: 3.75rem 1.5rem; color: var(--text-muted); }
++.empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; opacity: 0.75; }
++.empty-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem; }
+ 
+-/* Modal Overlay */
+ .modal-overlay {
+   position: fixed;
+-  top: 0;
+-  left: 0;
+-  right: 0;
+-  bottom: 0;
+-  background-color: rgba(15, 23, 42, 0.5);
++  inset: 0;
++  background-color: rgba(15, 23, 42, 0.52);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   padding: 1rem;
+   z-index: 100;
+-  backdrop-filter: blur(2px);
++  backdrop-filter: blur(6px);
+ }
+-
+ .modal-content {
+-  background: var(--bg-card);
+-  border-radius: var(--radius-lg);
+-  max-width: 500px;
++  max-width: 520px;
+   width: 100%;
+   padding: 1.5rem;
+-  box-shadow: var(--shadow-md);
+   position: relative;
+   max-height: 90vh;
+   overflow-y: auto;
+ }
++.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
++.modal-close { background: none; border: none; font-size: 1.7rem; color: var(--text-muted); cursor: pointer; line-height: 1; }
++.modal-close:hover { color: var(--text-main); }
++.modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
+ 
+-.modal-header {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  margin-bottom: 1.25rem;
++.app-footer {
++  text-align: center;
++  padding: 1.5rem;
++  color: var(--text-muted);
++  font-size: 0.82rem;
++  border-top: 1px solid var(--border);
++  margin-top: auto;
+ }
+ 
+-.modal-close {
+-  background: none;
+-  border: none;
+-  font-size: 1.5rem;
+-  color: var(--text-muted);
+-  cursor: pointer;
+-  line-height: 1;
++.page-shell {
++  width: 100%;
++  max-width: 1280px;
++  margin: 0 auto;
+ }
+ 
+-.modal-close:hover {
+-  color: var(--text-main);
++.auth-card {
++  padding: 2rem;
+ }
+ 
+-.modal-footer {
+-  display: flex;
+-  justify-content: flex-end;
+-  gap: 0.75rem;
+-  margin-top: 1.5rem;
++.auth-card .card-header {
++  text-align: center;
++  margin-bottom: 1.5rem;
+ }
+ 
+-/* Footer */
+-.app-footer {
++.auth-links {
++  margin-top: 1.5rem;
+   text-align: center;
+-  padding: 1.5rem;
++  font-size: 0.875rem;
+   color: var(--text-muted);
+-  font-size: 0.8125rem;
+-  border-top: 1px solid var(--border);
+-  margin-top: auto;
++}
++
++@media (max-width: 720px) {
++  .navbar { padding: 1rem; }
++  .nav-user { gap: 0.75rem; }
++  .user-badge { display: none; }
++  .container { padding: 1.3rem 1rem 2rem; }
++  .auth-container { margin: 2rem auto; padding: 0; }
++  .card, .modal-content { padding: 1.2rem; border-radius: 20px; }
++  .form-row { grid-template-columns: 1fr; }
++  .dashboard-header { align-items: flex-start; }
++  .filter-bar { width: 100%; }
++  .filter-select { flex: 1; }
++  .task-top, .task-footer { align-items: flex-start; }
++  .task-footer { flex-direction: column; }
++  .modal-footer { flex-direction: column; }
++  .modal-footer .btn { width: 100%; }
+ }
+diff --git a/public/index.html b/public/index.html
+index bc9ff12..bdea8de 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -7,67 +7,37 @@
+   <link rel="stylesheet" href="/css/style.css">
+ </head>
+ <body>
+-  <!-- Navigation Header -->
+   <header class="navbar">
+     <a href="/" class="nav-brand">
+       <span class="brand-icon">📋</span>
+       <span>TaskFlow</span>
+     </a>
+     <div class="nav-user">
+-      <span class="user-badge">
+-        <span>👤</span>
+-        <span id="user-email">Loading...</span>
+-      </span>
+-      <button id="logout-btn" class="btn btn-secondary btn-sm" title="Log out">
+-        Log Out
+-      </button>
++      <span class="user-badge"><span>👤</span><span id="user-email">Loading...</span></span>
++      <button id="logout-btn" class="btn btn-secondary btn-sm" title="Log out">Log Out</button>
+     </div>
+   </header>
+ 
+-  <!-- Main Container -->
+   <main class="container">
+-    <!-- Notification Banner -->
+     <div id="dashboard-alert" class="alert hidden" role="alert"></div>
+ 
+-    <!-- Statistics Overview -->
+     <div class="stats-row">
+-      <div class="stat-card">
+-        <div id="stat-total" class="stat-value">0</div>
+-        <div class="stat-label">Total Tasks</div>
+-      </div>
+-      <div class="stat-card">
+-        <div id="stat-todo" class="stat-value" style="color: var(--status-todo-text);">0</div>
+-        <div class="stat-label">To Do</div>
+-      </div>
+-      <div class="stat-card">
+-        <div id="stat-progress" class="stat-value" style="color: var(--status-progress-text);">0</div>
+-        <div class="stat-label">In Progress</div>
+-      </div>
+-      <div class="stat-card">
+-        <div id="stat-done" class="stat-value" style="color: var(--status-done-text);">0</div>
+-        <div class="stat-label">Done</div>
+-      </div>
++      <div class="stat-card"><div id="stat-total" class="stat-value">0</div><div class="stat-label">Total Tasks</div></div>
++      <div class="stat-card"><div id="stat-todo" class="stat-value" style="color: #9a3412;">0</div><div class="stat-label">To Do</div></div>
++      <div class="stat-card"><div id="stat-progress" class="stat-value" style="color: #1d4ed8;">0</div><div class="stat-label">In Progress</div></div>
++      <div class="stat-card"><div id="stat-done" class="stat-value" style="color: #047857;">0</div><div class="stat-label">Done</div></div>
+     </div>
+ 
+-    <!-- Add Task Card -->
+     <section class="card">
+       <div class="card-header">
+         <h2 class="card-title">Add New Task</h2>
+         <p class="card-subtitle">Create a task to stay organized and on schedule</p>
+       </div>
+-
+       <form id="add-task-form">
+         <div class="form-row">
+           <div class="form-group">
+             <label for="task-title">Task Title *</label>
+-            <input 
+-              type="text" 
+-              id="task-title" 
+-              class="form-control" 
+-              placeholder="e.g. Prepare weekly report" 
+-              required 
+-              maxlength="255"
+-            >
++            <input type="text" id="task-title" class="form-control" placeholder="e.g. Prepare weekly report" required maxlength="255">
+           </div>
+           <div class="form-group">
+             <label for="task-status">Status</label>
+@@ -78,24 +48,14 @@
+             </select>
+           </div>
+         </div>
+-
+         <div class="form-group">
+           <label for="task-desc">Description (Optional)</label>
+-          <textarea 
+-            id="task-desc" 
+-            class="form-control" 
+-            placeholder="Add any extra details, notes, or links..."
+-            rows="3"
+-          ></textarea>
++          <textarea id="task-desc" class="form-control" placeholder="Add any extra details, notes, or links..." rows="3"></textarea>
+         </div>
+-
+-        <button type="submit" class="btn btn-primary">
+-          ➕ Add Task
+-        </button>
++        <button type="submit" class="btn btn-primary">➕ Add Task</button>
+       </form>
+     </section>
+ 
+-    <!-- Task List & Filter Section -->
+     <section>
+       <div class="dashboard-header">
+         <h2>Your Tasks</h2>
+@@ -109,76 +69,37 @@
+           </select>
+         </div>
+       </div>
+-
+-      <!-- Empty State -->
+       <div id="empty-state" class="empty-state hidden">
+         <div class="empty-icon">📭</div>
+         <div class="empty-title">No tasks found</div>
+         <p>No tasks match your selected filter, or you haven't added any tasks yet.</p>
+       </div>
+-
+-      <!-- Task Items List -->
+       <div id="task-list" class="task-list"></div>
+     </section>
+   </main>
+ 
+-  <!-- Edit Task Modal -->
+   <div id="edit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h3 id="modal-title" class="card-title">Edit Task</h3>
+         <button id="close-edit-modal" class="modal-close" aria-label="Close dialog">&times;</button>
+       </div>
+-
+       <form id="edit-task-form">
+         <input type="hidden" id="edit-task-id">
+-
+-        <div class="form-group">
+-          <label for="edit-title">Task Title *</label>
+-          <input 
+-            type="text" 
+-            id="edit-title" 
+-            class="form-control" 
+-            required 
+-            maxlength="255"
+-          >
+-        </div>
+-
++        <div class="form-group"><label for="edit-title">Task Title *</label><input type="text" id="edit-title" class="form-control" required maxlength="255"></div>
+         <div class="form-group">
+           <label for="edit-status">Status</label>
+-          <select id="edit-status" class="form-control">
+-            <option value="to do">To Do</option>
+-            <option value="in progress">In Progress</option>
+-            <option value="done">Done</option>
+-          </select>
+-        </div>
+-
+-        <div class="form-group">
+-          <label for="edit-description">Description</label>
+-          <textarea 
+-            id="edit-description" 
+-            class="form-control" 
+-            rows="3"
+-          ></textarea>
+-        </div>
+-
+-        <div class="modal-footer">
+-          <button type="button" id="cancel-edit-btn" class="btn btn-secondary">
+-            Cancel
+-          </button>
+-          <button type="submit" class="btn btn-primary">
+-            Save Changes
+-          </button>
++          <select id="edit-status" class="form-control"><option value="to do">To Do</option><option value="in progress">In Progress</option><option value="done">Done</option></select>
+         </div>
++        <div class="form-group"><label for="edit-description">Description</label><textarea id="edit-description" class="form-control" rows="3"></textarea></div>
++        <div class="modal-footer"><button type="button" id="cancel-edit-btn" class="btn btn-secondary">Cancel</button><button type="submit" class="btn btn-primary">Save Changes</button></div>
+       </form>
+     </div>
+   </div>
+ 
+-  <footer class="app-footer">
+-    <p>TaskFlow &copy; 2026 &bull; Keep track of your tasks simply.</p>
+-  </footer>
+-
++  <footer class="app-footer"><p>TaskFlow &copy; 2026 &bull; Keep track of your tasks simply.</p></footer>
+   <script src="/js/api.js"></script>
++  <script src="/js/ui.js"></script>
+   <script src="/js/auth.js"></script>
+   <script src="/js/app.js"></script>
+ </body>
+diff --git a/public/js/app.js b/public/js/app.js
+index be79c40..69c585c 100644
+--- a/public/js/app.js
++++ b/public/js/app.js
+@@ -1,20 +1,15 @@
+-// Main Tasks Dashboard Logic
+ document.addEventListener('DOMContentLoaded', async () => {
+-  // Elements
++  const ui = window.taskFlowUI;
+   const userEmailElem = document.getElementById('user-email');
+   const addTaskForm = document.getElementById('add-task-form');
+   const taskListElem = document.getElementById('task-list');
+   const emptyStateElem = document.getElementById('empty-state');
+   const statusFilterElem = document.getElementById('status-filter');
+   const dashboardAlert = document.getElementById('dashboard-alert');
+-
+-  // Stats Elements
+   const statTotal = document.getElementById('stat-total');
+   const statTodo = document.getElementById('stat-todo');
+   const statProgress = document.getElementById('stat-progress');
+   const statDone = document.getElementById('stat-done');
+-
+-  // Edit Modal Elements
+   const editModal = document.getElementById('edit-modal');
+   const editForm = document.getElementById('edit-task-form');
+   const editIdInput = document.getElementById('edit-task-id');
+@@ -27,97 +22,28 @@ document.addEventListener('DOMContentLoaded', async () => {
+   let currentTasks = [];
+   let currentFilter = 'all';
+ 
+-  function showAlert(message, type = 'danger') {
+-    if (!dashboardAlert) return;
+-    dashboardAlert.textContent = message;
+-    dashboardAlert.className = `alert alert-${type}`;
+-    dashboardAlert.classList.remove('hidden');
+-    window.scrollTo({ top: 0, behavior: 'smooth' });
+-
+-    // Auto-dismiss after 4 seconds for success
+-    if (type === 'success') {
+-      setTimeout(() => {
+-        dashboardAlert.classList.add('hidden');
+-      }, 4000);
+-    }
+-  }
+-
+-  function hideAlert() {
+-    if (!dashboardAlert) return;
+-    dashboardAlert.classList.add('hidden');
+-  }
+-
+-  // 1. Authenticate user
+   try {
+     const { user } = await api.getMe();
+-    if (userEmailElem) {
+-      userEmailElem.textContent = user.email;
+-    }
+-  } catch (err) {
+-    // If not authenticated, redirect to login
++    if (userEmailElem) userEmailElem.textContent = user.email;
++  } catch {
+     window.location.replace('/login');
+     return;
+   }
+ 
+-  // Format date helper
+-  function formatDate(isoString) {
+-    if (!isoString) return '';
+-    const date = new Date(isoString);
+-    return date.toLocaleDateString(undefined, {
+-      month: 'short',
+-      day: 'numeric',
+-      year: 'numeric',
+-      hour: '2-digit',
+-      minute: '2-digit'
+-    });
+-  }
+-
+-  // Status badge class helper
+-  function getStatusBadgeClass(status) {
+-    switch (status) {
+-      case 'in progress':
+-        return 'badge-in-progress';
+-      case 'done':
+-        return 'badge-done';
+-      case 'to do':
+-      default:
+-        return 'badge-todo';
+-    }
+-  }
+-
+-  // Escape HTML helper to prevent XSS
+-  function escapeHtml(text) {
+-    if (!text) return '';
+-    const div = document.createElement('div');
+-    div.textContent = text;
+-    return div.innerHTML;
+-  }
+-
+-  // Update Stats Counters
+   async function updateStats() {
+     try {
+-      // Fetch all tasks for stats
+       const allTasks = await api.getTasks('all');
+-      let todoCount = 0;
+-      let progressCount = 0;
+-      let doneCount = 0;
+-
+-      allTasks.forEach(task => {
+-        if (task.status === 'to do') todoCount++;
+-        else if (task.status === 'in progress') progressCount++;
+-        else if (task.status === 'done') doneCount++;
+-      });
+-
++      const counts = { 'to do': 0, 'in progress': 0, done: 0 };
++      allTasks.forEach(task => { if (counts[task.status] !== undefined) counts[task.status]++; });
+       if (statTotal) statTotal.textContent = allTasks.length;
+-      if (statTodo) statTodo.textContent = todoCount;
+-      if (statProgress) statProgress.textContent = progressCount;
+-      if (statDone) statDone.textContent = doneCount;
++      if (statTodo) statTodo.textContent = counts['to do'];
++      if (statProgress) statProgress.textContent = counts['in progress'];
++      if (statDone) statDone.textContent = counts.done;
+     } catch (err) {
+       console.error('Failed to update stats:', err);
+     }
+   }
+ 
+-  // Render tasks in DOM
+   function renderTasks(tasks) {
+     currentTasks = tasks;
+     taskListElem.innerHTML = '';
+@@ -133,151 +59,118 @@ document.addEventListener('DOMContentLoaded', async () => {
+       const taskCard = document.createElement('div');
+       taskCard.className = 'task-item';
+       taskCard.setAttribute('data-id', task.id);
+-
+-      const badgeClass = getStatusBadgeClass(task.status);
+-      const safeTitle = escapeHtml(task.title);
+-      const safeDescription = escapeHtml(task.description);
+-      const dateText = formatDate(task.created_at);
+-
+       taskCard.innerHTML = `
+         <div class="task-top">
+-          <h3 class="task-title">${safeTitle}</h3>
+-          <span class="badge ${badgeClass}">${task.status}</span>
++          <h3 class="task-title">${ui.escapeHtml(task.title)}</h3>
++          <span class="badge ${ui.getStatusBadgeClass(task.status)}">${task.status}</span>
+         </div>
+-        ${safeDescription ? `<p class="task-desc">${safeDescription}</p>` : ''}
++        ${task.description ? `<p class="task-desc">${ui.escapeHtml(task.description)}</p>` : ''}
+         <div class="task-footer">
+-          <span>Created on ${dateText}</span>
++          <span>Created on ${ui.formatDate(task.created_at)}</span>
+           <div class="task-actions">
+-            <button class="btn btn-secondary btn-sm edit-task-btn" data-id="${task.id}">
+-              ✏️ Edit
+-            </button>
+-            <button class="btn btn-danger btn-sm delete-task-btn" data-id="${task.id}">
+-              🗑️ Delete
+-            </button>
++            <button class="btn btn-secondary btn-sm edit-task-btn" data-id="${task.id}">✏️ Edit</button>
++            <button class="btn btn-danger btn-sm delete-task-btn" data-id="${task.id}">🗑️ Delete</button>
+           </div>
+         </div>
+       `;
+-
+       taskListElem.appendChild(taskCard);
+     });
+ 
+-    // Attach edit and delete event listeners
+     attachTaskActionListeners();
+   }
+ 
+-  // Load tasks with current filter
+   async function loadTasks() {
+     try {
+       const tasks = await api.getTasks(currentFilter);
+       renderTasks(tasks);
+       updateStats();
+     } catch (err) {
+-      showAlert(err.message || 'Error loading tasks');
++      ui.showAlert(dashboardAlert, err.message || 'Error loading tasks', 'danger', true);
+     }
+   }
+ 
+-  // Handle Add Task Form Submit
+-  if (addTaskForm) {
+-    addTaskForm.addEventListener('submit', async (e) => {
+-      e.preventDefault();
+-      hideAlert();
+-
+-      const titleInput = document.getElementById('task-title');
+-      const descInput = document.getElementById('task-desc');
+-      const statusInput = document.getElementById('task-status');
+-      const submitBtn = addTaskForm.querySelector('button[type="submit"]');
+-
+-      const title = titleInput.value.trim();
+-      const description = descInput.value.trim();
+-      const status = statusInput.value;
+-
+-      if (!title) {
+-        showAlert('Please provide a title for the task.');
+-        return;
+-      }
+-
+-      submitBtn.disabled = true;
+-      submitBtn.textContent = 'Adding...';
+-
+-      try {
+-        await api.createTask({ title, description, status });
+-        showAlert('Task created successfully!', 'success');
+-        addTaskForm.reset();
+-        await loadTasks();
+-      } catch (err) {
+-        showAlert(err.message || 'Failed to create task');
+-      } finally {
+-        submitBtn.disabled = false;
+-        submitBtn.textContent = 'Add Task';
+-      }
+-    });
++  function openEditModal() {
++    if (editModal) editModal.classList.remove('hidden');
+   }
+ 
+-  // Handle Status Filter Change
+-  if (statusFilterElem) {
+-    statusFilterElem.addEventListener('change', async (e) => {
+-      currentFilter = e.target.value;
+-      await loadTasks();
+-    });
++  function closeEditModal() {
++    if (editModal) editModal.classList.add('hidden');
+   }
+ 
+-  // Attach Edit and Delete listeners
+   function attachTaskActionListeners() {
+-    // Delete buttons
+     document.querySelectorAll('.delete-task-btn').forEach(btn => {
+       btn.addEventListener('click', async (e) => {
+         const taskId = e.currentTarget.getAttribute('data-id');
+         const task = currentTasks.find(t => t.id == taskId);
+         const taskTitle = task ? `"${task.title}"` : 'this task';
+-
+         if (confirm(`Are you sure you want to delete ${taskTitle}?`)) {
+           try {
+             await api.deleteTask(taskId);
+-            showAlert('Task deleted successfully.', 'success');
++            ui.showAlert(dashboardAlert, 'Task deleted successfully.', 'success', true);
+             await loadTasks();
+           } catch (err) {
+-            showAlert(err.message || 'Failed to delete task.');
++            ui.showAlert(dashboardAlert, err.message || 'Failed to delete task.', 'danger', true);
+           }
+         }
+       });
+     });
+ 
+-    // Edit buttons
+     document.querySelectorAll('.edit-task-btn').forEach(btn => {
+       btn.addEventListener('click', (e) => {
+         const taskId = e.currentTarget.getAttribute('data-id');
+         const task = currentTasks.find(t => t.id == taskId);
+         if (!task) return;
+-
+         editIdInput.value = task.id;
+         editTitleInput.value = task.title;
+         editDescInput.value = task.description || '';
+         editStatusSelect.value = task.status;
+-
+         openEditModal();
+       });
+     });
+   }
+ 
+-  // Modal handlers
+-  function openEditModal() {
+-    if (editModal) editModal.classList.remove('hidden');
++  if (addTaskForm) {
++    addTaskForm.addEventListener('submit', async (e) => {
++      e.preventDefault();
++      ui.hideAlert(dashboardAlert);
++
++      const titleInput = document.getElementById('task-title');
++      const descInput = document.getElementById('task-desc');
++      const statusInput = document.getElementById('task-status');
++      const submitBtn = addTaskForm.querySelector('button[type="submit"]');
++      const title = titleInput.value.trim();
++      const description = descInput.value.trim();
++      const status = statusInput.value;
++
++      if (!title) return ui.showAlert(dashboardAlert, 'Please provide a title for the task.');
++
++      submitBtn.disabled = true;
++      submitBtn.textContent = 'Adding...';
++      try {
++        await api.createTask({ title, description, status });
++        ui.showAlert(dashboardAlert, 'Task created successfully!', 'success', true);
++        addTaskForm.reset();
++        await loadTasks();
++      } catch (err) {
++        ui.showAlert(dashboardAlert, err.message || 'Failed to create task');
++      } finally {
++        submitBtn.disabled = false;
++        submitBtn.textContent = 'Add Task';
++      }
++    });
+   }
+ 
+-  function closeEditModal() {
+-    if (editModal) editModal.classList.add('hidden');
++  if (statusFilterElem) {
++    statusFilterElem.addEventListener('change', async (e) => {
++      currentFilter = e.target.value;
++      await loadTasks();
++    });
+   }
+ 
+   if (closeEditBtn) closeEditBtn.addEventListener('click', closeEditModal);
+   if (cancelEditBtn) cancelEditBtn.addEventListener('click', closeEditModal);
++  if (editModal) editModal.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
+ 
+-  if (editModal) {
+-    editModal.addEventListener('click', (e) => {
+-      if (e.target === editModal) closeEditModal();
+-    });
+-  }
+-
+-  // Handle Edit Form Submission
+   if (editForm) {
+     editForm.addEventListener('submit', async (e) => {
+       e.preventDefault();
+@@ -286,19 +179,14 @@ document.addEventListener('DOMContentLoaded', async () => {
+       const description = editDescInput.value.trim();
+       const status = editStatusSelect.value;
+       const saveBtn = editForm.querySelector('button[type="submit"]');
+-
+-      if (!title) {
+-        alert('Title cannot be empty.');
+-        return;
+-      }
++      if (!title) return alert('Title cannot be empty.');
+ 
+       saveBtn.disabled = true;
+       saveBtn.textContent = 'Saving...';
+-
+       try {
+         await api.updateTask(id, { title, description, status });
+         closeEditModal();
+-        showAlert('Task updated successfully!', 'success');
++        ui.showAlert(dashboardAlert, 'Task updated successfully!', 'success', true);
+         await loadTasks();
+       } catch (err) {
+         alert(err.message || 'Failed to update task.');
+@@ -309,6 +197,5 @@ document.addEventListener('DOMContentLoaded', async () => {
+     });
+   }
+ 
+-  // Initial load
+   await loadTasks();
+ });
+diff --git a/public/js/auth.js b/public/js/auth.js
+index 85a0a04..7d8de50 100644
+--- a/public/js/auth.js
++++ b/public/js/auth.js
+@@ -1,52 +1,32 @@
+-// Auth UI Logic
+ document.addEventListener('DOMContentLoaded', () => {
++  const ui = window.taskFlowUI;
+   const loginForm = document.getElementById('login-form');
+   const signupForm = document.getElementById('signup-form');
+   const logoutBtn = document.getElementById('logout-btn');
+   const authAlert = document.getElementById('auth-alert');
+ 
+-  function showAlert(message, type = 'danger') {
+-    if (!authAlert) return;
+-    authAlert.textContent = message;
+-    authAlert.className = `alert alert-${type}`;
+-    authAlert.classList.remove('hidden');
+-  }
+-
+-  function hideAlert() {
+-    if (!authAlert) return;
+-    authAlert.classList.add('hidden');
+-  }
++  const redirectIfAuthenticated = () => api.getMe().then(() => window.location.replace('/')).catch(() => {});
+ 
+-  // Handle Login Page
+   if (loginForm) {
+-    // If already logged in, redirect to dashboard
+-    api.getMe().then(() => {
+-      window.location.replace('/');
+-    }).catch(() => {
+-      // Not logged in, stay on login page
+-    });
++    redirectIfAuthenticated();
+ 
+     loginForm.addEventListener('submit', async (e) => {
+       e.preventDefault();
+-      hideAlert();
++      ui.hideAlert(authAlert);
+ 
+       const email = document.getElementById('email').value.trim();
+       const password = document.getElementById('password').value;
+       const submitBtn = loginForm.querySelector('button[type="submit"]');
+ 
+-      if (!email || !password) {
+-        showAlert('Please enter both email and password.');
+-        return;
+-      }
++      if (!email || !password) return ui.showAlert(authAlert, 'Please enter both email and password.');
+ 
+       submitBtn.disabled = true;
+       submitBtn.textContent = 'Logging in...';
+-
+       try {
+         await api.login(email, password);
+         window.location.replace('/');
+       } catch (err) {
+-        showAlert(err.message || 'Login failed. Please check your credentials.');
++        ui.showAlert(authAlert, err.message || 'Login failed. Please check your credentials.');
+       } finally {
+         submitBtn.disabled = false;
+         submitBtn.textContent = 'Log In';
+@@ -54,47 +34,29 @@ document.addEventListener('DOMContentLoaded', () => {
+     });
+   }
+ 
+-  // Handle Signup Page
+   if (signupForm) {
+-    // If already logged in, redirect to dashboard
+-    api.getMe().then(() => {
+-      window.location.replace('/');
+-    }).catch(() => {
+-      // Not logged in, stay on signup page
+-    });
++    redirectIfAuthenticated();
+ 
+     signupForm.addEventListener('submit', async (e) => {
+       e.preventDefault();
+-      hideAlert();
++      ui.hideAlert(authAlert);
+ 
+       const email = document.getElementById('email').value.trim();
+       const password = document.getElementById('password').value;
+       const confirmPassword = document.getElementById('confirm-password').value;
+       const submitBtn = signupForm.querySelector('button[type="submit"]');
+ 
+-      if (!email || !password) {
+-        showAlert('Please fill in all required fields.');
+-        return;
+-      }
+-
+-      if (password.length < 6) {
+-        showAlert('Password must be at least 6 characters long.');
+-        return;
+-      }
+-
+-      if (password !== confirmPassword) {
+-        showAlert('Passwords do not match.');
+-        return;
+-      }
++      if (!email || !password) return ui.showAlert(authAlert, 'Please fill in all required fields.');
++      if (password.length < 6) return ui.showAlert(authAlert, 'Password must be at least 6 characters long.');
++      if (password !== confirmPassword) return ui.showAlert(authAlert, 'Passwords do not match.');
+ 
+       submitBtn.disabled = true;
+       submitBtn.textContent = 'Creating account...';
+-
+       try {
+         await api.signup(email, password);
+         window.location.replace('/');
+       } catch (err) {
+-        showAlert(err.message || 'Registration failed.');
++        ui.showAlert(authAlert, err.message || 'Registration failed.');
+       } finally {
+         submitBtn.disabled = false;
+         submitBtn.textContent = 'Sign Up';
+@@ -102,17 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
+     });
+   }
+ 
+-  // Handle Logout
+   if (logoutBtn) {
+     logoutBtn.addEventListener('click', async (e) => {
+       e.preventDefault();
+-      try {
+-        await api.logout();
+-      } catch (err) {
+-        console.error('Logout error:', err);
+-      } finally {
+-        window.location.replace('/login');
+-      }
++      try { await api.logout(); } catch (err) { console.error('Logout error:', err); }
++      finally { window.location.replace('/login'); }
+     });
+   }
+ });
+diff --git a/public/js/ui.js b/public/js/ui.js
+new file mode 100644
+index 0000000..ae1d1a8
+--- /dev/null
++++ b/public/js/ui.js
+@@ -0,0 +1,44 @@
++window.taskFlowUI = {
++  showAlert(el, message, type = 'danger', scrollToTop = false) {
++    if (!el) return;
++    el.textContent = message;
++    el.className = `alert alert-${type}`;
++    el.classList.remove('hidden');
++    if (scrollToTop) {
++      window.scrollTo({ top: 0, behavior: 'smooth' });
++    }
++  },
++
++  hideAlert(el) {
++    if (!el) return;
++    el.classList.add('hidden');
++  },
++
++  formatDate(isoString) {
++    if (!isoString) return '';
++    const date = new Date(isoString);
++    return date.toLocaleDateString(undefined, {
++      month: 'short',
++      day: 'numeric',
++      year: 'numeric',
++      hour: '2-digit',
++      minute: '2-digit'
++    });
++  },
++
++  getStatusBadgeClass(status) {
++    switch (status) {
++      case 'in progress': return 'badge-in-progress';
++      case 'done': return 'badge-done';
++      case 'to do':
++      default: return 'badge-todo';
++    }
++  },
++
++  escapeHtml(text) {
++    if (!text) return '';
++    const div = document.createElement('div');
++    div.textContent = text;
++    return div.innerHTML;
++  }
++};
+diff --git a/public/login.html b/public/login.html
+index fe5c98e..58b9c69 100644
+--- a/public/login.html
++++ b/public/login.html
+@@ -3,69 +3,41 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Log In - Task Manager</title>
++  <title>Log In - TaskFlow</title>
+   <link rel="stylesheet" href="/css/style.css">
+ </head>
+ <body>
+   <header class="navbar">
+-    <a href="/" class="nav-brand">
+-      <span class="brand-icon">📋</span>
+-      <span>TaskFlow</span>
+-    </a>
++    <a href="/" class="nav-brand"><span class="brand-icon">📋</span><span>TaskFlow</span></a>
+   </header>
+ 
+   <main class="container">
+     <div class="auth-container">
+-      <div class="card">
+-        <div class="card-header" style="text-align: center;">
++      <div class="card auth-card">
++        <div class="card-header">
+           <h1 class="card-title">Welcome Back</h1>
+           <p class="card-subtitle">Log in to manage your tasks</p>
+         </div>
+-
+         <div id="auth-alert" class="alert alert-danger hidden" role="alert"></div>
+-
+         <form id="login-form">
+           <div class="form-group">
+             <label for="email">Email Address</label>
+-            <input 
+-              type="email" 
+-              id="email" 
+-              class="form-control" 
+-              placeholder="you@example.com" 
+-              required 
+-              autocomplete="email"
+-            >
++            <input type="email" id="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+           </div>
+-
+           <div class="form-group">
+             <label for="password">Password</label>
+-            <input 
+-              type="password" 
+-              id="password" 
+-              class="form-control" 
+-              placeholder="••••••••" 
+-              required 
+-              autocomplete="current-password"
+-            >
++            <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+           </div>
+-
+-          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">
+-            Log In
+-          </button>
++          <button type="submit" class="btn btn-primary btn-block">Log In</button>
+         </form>
+-
+-        <div style="margin-top: 1.5rem; text-align: center; font-size: 0.875rem; color: var(--text-muted);">
+-          Don't have an account? <a href="/signup">Sign up</a>
+-        </div>
++        <div class="auth-links">Don't have an account? <a href="/signup">Sign up</a></div>
+       </div>
+     </div>
+   </main>
+ 
+-  <footer class="app-footer">
+-    <p>TaskFlow &copy; 2026 &bull; Keep track of your tasks simply.</p>
+-  </footer>
+-
++  <footer class="app-footer"><p>TaskFlow &copy; 2026 &bull; Keep track of your tasks simply.</p></footer>
+   <script src="/js/api.js"></script>
++  <script src="/js/ui.js"></script>
+   <script src="/js/auth.js"></script>
+ </body>
+ </html>
+diff --git a/public/signup.html b/public/signup.html
+index 6d2aae3..11ce78a 100644
+--- a/public/signup.html
++++ b/public/signup.html
+@@ -3,83 +3,45 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Sign Up - Task Manager</title>
++  <title>Sign Up - TaskFlow</title>
+   <link rel="stylesheet" href="/css/style.css">
+ </head>
+ <body>
+   <header class="navbar">
+-    <a href="/" class="nav-brand">
+-      <span class="brand-icon">📋</span>
+-      <span>TaskFlow</span>
+-    </a>
++    <a href="/" class="nav-brand"><span class="brand-icon">📋</span><span>TaskFlow</span></a>
+   </header>
+ 
+   <main class="container">
+     <div class="auth-container">
+-      <div class="card">
+-        <div class="card-header" style="text-align: center;">
++      <div class="card auth-card">
++        <div class="card-header">
+           <h1 class="card-title">Create an Account</h1>
+           <p class="card-subtitle">Sign up to keep track of your personal tasks</p>
+         </div>
+-
+         <div id="auth-alert" class="alert alert-danger hidden" role="alert"></div>
+-
+         <form id="signup-form">
+           <div class="form-group">
+             <label for="email">Email Address</label>
+-            <input 
+-              type="email" 
+-              id="email" 
+-              class="form-control" 
+-              placeholder="you@example.com" 
+-              required 
+-              autocomplete="email"
+-            >
++            <input type="email" id="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+           </div>
+-
+           <div class="form-group">
+             <label for="password">Password</label>
+-            <input 
+-              type="password" 
+-              id="password" 
+-              class="form-control" 
+-              placeholder="At least 6 characters" 
+-              required 
+-              minlength="6"
+-              autocomplete="new-password"
+-            >
++            <input type="password" id="password" class="form-control" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+           </div>
+-
+           <div class="form-group">
+             <label for="confirm-password">Confirm Password</label>
+-            <input 
+-              type="password" 
+-              id="confirm-password" 
+-              class="form-control" 
+-              placeholder="Re-enter password" 
+-              required 
+-              minlength="6"
+-              autocomplete="new-password"
+-            >
++            <input type="password" id="confirm-password" class="form-control" placeholder="Re-enter password" required minlength="6" autocomplete="new-password">
+           </div>
+-
+-          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">
+-            Sign Up
+-          </button>
++          <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+         </form>
+-
+-        <div style="margin-top: 1.5rem; text-align: center; font-size: 0.875rem; color: var(--text-muted);">
+-          Already have an account? <a href="/login">Log in</a>
+-        </div>
++        <div class="auth-links">Already have an account? <a href="/login">Log in</a></div>
+       </div>
+     </div>
+   </main>
+ 
+-  <footer class="app-footer">
+-    <p>TaskFlow &copy; 2026 &bull; Keep track of your tasks simply.</p>
+-  </footer>
+-
++  <footer class="app-footer"><p>TaskFlow &copy; 2026 &bull; Keep track of your tasks simply.</p></footer>
+   <script src="/js/api.js"></script>
++  <script src="/js/ui.js"></script>
+   <script src="/js/auth.js"></script>
+ </body>
+ </html>

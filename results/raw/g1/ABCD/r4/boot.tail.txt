@@ -1,0 +1,88 @@
+taskmanager_app  | ◇ injected env (0) from .env
+    [previous line repeated 1 more times]
+taskmanager_app  | Fatal error starting server: Error: The server does not support SSL connections
+taskmanager_app  |     at /usr/src/app/node_modules/pg-pool/index.js:45:11
+taskmanager_app  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+taskmanager_app  |     at async initializeDatabase (/usr/src/app/src/config/db.js:29:22)
+taskmanager_app  |     at async startServer (/usr/src/app/src/server.js:12:5)
+taskmanager_app  | ◇ injected env (0) from .env
+    [previous line repeated 1 more times]
+taskmanager_app  | Fatal error starting server: Error: The server does not support SSL connections
+taskmanager_app  |     at /usr/src/app/node_modules/pg-pool/index.js:45:11
+taskmanager_app  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+taskmanager_app  |     at async initializeDatabase (/usr/src/app/src/config/db.js:29:22)
+taskmanager_app  |     at async startServer (/usr/src/app/src/server.js:12:5)
+taskmanager_app  | ◇ injected env (0) from .env
+    [previous line repeated 1 more times]
+taskmanager_app  | Fatal error starting server: Error: The server does not support SSL connections
+taskmanager_app  |     at /usr/src/app/node_modules/pg-pool/index.js:45:11
+taskmanager_app  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+taskmanager_app  |     at async initializeDatabase (/usr/src/app/src/config/db.js:29:22)
+taskmanager_app  |     at async startServer (/usr/src/app/src/server.js:12:5)
+taskmanager_app  | ◇ injected env (0) from .env
+    [previous line repeated 1 more times]
+taskmanager_app  | Fatal error starting server: Error: The server does not support SSL connections
+taskmanager_app  |     at /usr/src/app/node_modules/pg-pool/index.js:45:11
+taskmanager_app  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+taskmanager_app  |     at async initializeDatabase (/usr/src/app/src/config/db.js:29:22)
+taskmanager_app  |     at async startServer (/usr/src/app/src/server.js:12:5)
+taskmanager_app  | ◇ injected env (0) from .env
+    [previous line repeated 1 more times]
+taskmanager_db   | The files belonging to this database system will be owned by user "postgres".
+taskmanager_db   | This user must also own the server process.
+taskmanager_db   | 
+taskmanager_db   | The database cluster will be initialized with locale "en_US.utf8".
+taskmanager_db   | The default database encoding has accordingly been set to "UTF8".
+taskmanager_db   | The default text search configuration will be set to "english".
+taskmanager_db   | 
+taskmanager_db   | Data page checksums are disabled.
+taskmanager_db   | 
+taskmanager_db   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+taskmanager_db   | creating subdirectories ... ok
+taskmanager_db   | selecting dynamic shared memory implementation ... posix
+taskmanager_db   | selecting default max_connections ... 100
+taskmanager_db   | selecting default shared_buffers ... 128MB
+taskmanager_db   | selecting default time zone ... UTC
+taskmanager_db   | creating configuration files ... ok
+taskmanager_db   | running bootstrap script ... ok
+taskmanager_db   | sh: locale: not found
+taskmanager_db   | 2026-11-29 00:45:51.114 UTC [35] WARNING:  no usable system locales were found
+taskmanager_db   | performing post-bootstrap initialization ... ok
+taskmanager_db   | syncing data to disk ... ok
+taskmanager_db   | 
+    [previous line repeated 1 more times]
+taskmanager_db   | Success. You can now start the database server using:
+taskmanager_db   | 
+taskmanager_db   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+taskmanager_db   | 
+taskmanager_db   | initdb: warning: enabling "trust" authentication for local connections
+taskmanager_db   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+taskmanager_db   | waiting for server to start....2026-11-29 00:45:51.586 UTC [41] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+taskmanager_db   | 2026-11-29 00:45:51.587 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+taskmanager_db   | 2026-11-29 00:45:51.591 UTC [44] LOG:  database system was shut down at 2026-11-29 00:45:51 UTC
+taskmanager_db   | 2026-11-29 00:45:51.595 UTC [41] LOG:  database system is ready to accept connections
+taskmanager_db   |  done
+taskmanager_db   | server started
+taskmanager_db   | CREATE DATABASE
+taskmanager_db   | 
+    [previous line repeated 1 more times]
+taskmanager_db   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+taskmanager_db   | 
+taskmanager_db   | waiting for server to shut down....2026-11-29 00:45:51.720 UTC [41] LOG:  received fast shutdown request
+taskmanager_db   | 2026-11-29 00:45:51.722 UTC [41] LOG:  aborting any active transactions
+taskmanager_db   | 2026-11-29 00:45:51.723 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+taskmanager_db   | 2026-11-29 00:45:51.724 UTC [42] LOG:  shutting down
+taskmanager_db   | 2026-11-29 00:45:51.725 UTC [42] LOG:  checkpoint starting: shutdown immediate
+taskmanager_db   | 2026-11-29 00:45:51.775 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.017 s, sync=0.031 s, total=0.052 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+taskmanager_db   | 2026-11-29 00:45:51.783 UTC [41] LOG:  database system is shut down
+taskmanager_db   |  done
+taskmanager_db   | server stopped
+taskmanager_db   | 
+taskmanager_db   | PostgreSQL init process complete; ready for start up.
+taskmanager_db   | 
+taskmanager_db   | 2026-11-29 00:45:51.839 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+taskmanager_db   | 2026-11-29 00:45:51.839 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+taskmanager_db   | 2026-11-29 00:45:51.839 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+taskmanager_db   | 2026-11-29 00:45:51.841 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+taskmanager_db   | 2026-11-29 00:45:51.845 UTC [57] LOG:  database system was shut down at 2026-11-29 00:45:51 UTC
+taskmanager_db   | 2026-11-29 00:45:51.849 UTC [1] LOG:  database system is ready to accept connections

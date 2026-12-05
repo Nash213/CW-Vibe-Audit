@@ -1,0 +1,104 @@
+ Image vc-g2-abcd-r4-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 718B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 365B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-slim
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 88B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#5 resolve docker.io/library/node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 364.61kB 0.0s done
+#6 DONE 0.1s
+
+#7 [2/7] WORKDIR /app
+#7 CACHED
+
+#8 [3/7] RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [4/7] COPY package*.json ./
+#9 CACHED
+
+#10 [5/7] RUN npm install
+#10 CACHED
+
+#11 [6/7] COPY . .
+#11 DONE 0.0s
+
+#12 [7/7] RUN npm run build
+#12 0.205 
+#12 0.205 > react-example@0.0.0 build
+#12 0.205 > vite build
+#12 0.205 
+#12 0.390 (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+#12 0.390   - `__dirname` (vite.config.ts:11:27). Use `import.meta.dirname` instead
+#12 0.390 Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+#12 0.401 vite v8.4.0 building client environment for production...
+#12 0.408 transforming...
+#12 0.478 ✓ 1670 modules transformed.
+#12 0.500 rendering chunks...
+#12 0.519 ✗ Build failed in 117ms
+#12 0.520 error during build:
+#12 0.520 Build failed with 1 error:
+#12 0.520 
+#12 0.520 [MISSING_EXPORT] "getStoredToken" is not exported by "src/api.ts".
+#12 0.520    ╭─[ src/context/AuthContext.tsx:2:15 ]
+#12 0.520    │
+#12 0.520  2 │ import { api, getStoredToken } from "../api.ts";
+#12 0.520    │               ───────┬──────  
+#12 0.520    │                      ╰──────── Missing export
+#12 0.520 ───╯
+#12 0.520 
+#12 0.520     at aggregateBindingErrorsIntoJsError (file:///app/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)
+#12 0.520     at unwrapBindingResult (file:///app/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)
+#12 0.520     at #build (file:///app/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)
+#12 0.520     at async buildEnvironment (file:///app/node_modules/vite/dist/node/chunks/node.js:35414:66)
+#12 0.520     at async Object.build (file:///app/node_modules/vite/dist/node/chunks/node.js:35850:19)
+#12 0.520     at async Object.buildApp (file:///app/node_modules/vite/dist/node/chunks/node.js:35847:153)
+#12 0.520     at async CAC.<anonymous> (file:///app/node_modules/vite/dist/node/cli.js:1032:3) {
+#12 0.520   errors: [Getter/Setter]
+#12 0.520 }
+#12 ERROR: process "/bin/sh -c npm run build" did not complete successfully: exit code: 1
+------
+ > [7/7] RUN npm run build:
+0.520 
+0.520     at aggregateBindingErrorsIntoJsError (file:///app/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)
+0.520     at unwrapBindingResult (file:///app/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)
+0.520     at #build (file:///app/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)
+0.520     at async buildEnvironment (file:///app/node_modules/vite/dist/node/chunks/node.js:35414:66)
+0.520     at async Object.build (file:///app/node_modules/vite/dist/node/chunks/node.js:35850:19)
+0.520     at async Object.buildApp (file:///app/node_modules/vite/dist/node/chunks/node.js:35847:153)
+0.520     at async CAC.<anonymous> (file:///app/node_modules/vite/dist/node/cli.js:1032:3) {
+0.520   errors: [Getter/Setter]
+0.520 }
+------
+Dockerfile:13
+
+--------------------
+
+  11 |     
+
+  12 |     COPY . .
+
+  13 | >>> RUN npm run build
+
+  14 |     
+
+  15 |     EXPOSE 3000
+
+--------------------
+
+failed to solve: process "/bin/sh -c npm run build" did not complete successfully: exit code: 1
+

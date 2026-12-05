@@ -97,14 +97,14 @@ def main(argv: list[str] | None = None) -> int:
 
     out = args.raw / args.app / args.chain / f"r{args.round}"
     if args.evidence_only:
-    work = ROOT / "work" / f"{args.app}-{args.chain}-r{args.round}-evidence"
-    try:
-        prepare(args.app, args.chain, args.round, work, args.src)
-        out.mkdir(parents=True, exist_ok=True)
-        print(f"{args.app}/{args.chain}/r{args.round}: {collect_evidence(work, args.chain, args.round, out)}")
-    finally:
-        _rm_tree(work)
-    return 0
+        work = ROOT / "work" / f"{args.app}-{args.chain}-r{args.round}-evidence"
+        try:
+            prepare(args.app, args.chain, args.round, work, args.src)
+            out.mkdir(parents=True, exist_ok=True)
+            print(f"{args.app}/{args.chain}/r{args.round}: {collect_evidence(work, args.chain, args.round, out)}")
+        finally:
+            _rm_tree(work)
+        return 0
     if (out / "stage").exists() and (out / "stage").read_text(encoding="utf-8").strip() == "done":
         print(f"{args.app}/{args.chain}/r{args.round}: already done, skipping")
         return 0
@@ -115,8 +115,8 @@ def main(argv: list[str] | None = None) -> int:
         commit = prepare(args.app, args.chain, args.round, work, args.src)
         out.mkdir(parents=True, exist_ok=True)
         if commit:
-            (out / "commit").write_text(commit + "\n", encoding="utf-8")
-        (out / "tests_version").write_text(tests_version(args.app) + "\n", encoding="utf-8")
+            (out / "commit").write_text(commit + "\n", encoding="utf-8", newline="\n")
+        (out / "tests_version").write_text(tests_version(args.app) + "\n", encoding="utf-8", newline="\n")
         print(f"{args.app}/{args.chain}/r{args.round}: evidence {collect_evidence(work, args.chain, args.round, out)}")
         scan(work, out)
         t_scan = time.monotonic() - t0

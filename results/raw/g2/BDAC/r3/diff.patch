@@ -1,0 +1,682 @@
+diff --git a/README.md b/README.md
+index 86d2116..65c269a 100644
+--- a/README.md
++++ b/README.md
+@@ -1,20 +1,19 @@
+-<div align="center">
+-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+-</div>
++# Notex
+ 
+-# Run and deploy your AI Studio app
++## File attachments in notes
+ 
+-This contains everything you need to run your app locally.
++Yes — notes now support file attachments.
+ 
+-View your app in AI Studio: https://ai.studio/apps/c5e2b3cb-6c4c-41a5-b122-3f51b54a2795
++### What you can do
++- Upload a file from your computer to a note
++- See the uploaded files on the note
++- Download them again later from the same note
++- Remove an attachment if you no longer need it
+ 
+-## Run Locally
++### Notes
++- Attachments are stored on the server and linked to the note you uploaded them to.
++- File uploads are limited to 25 MB each.
+ 
+-**Prerequisites:**  Node.js
+-
+-
+-1. Install dependencies:
+-   `npm install`
+-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+-3. Run the app:
+-   `npm run dev`
++### Development
++1. Install dependencies: `npm install`
++2. Run the app: `npm run dev`
+diff --git a/server/db.ts b/server/db.ts
+index 13b22b8..a8b5fed 100644
+--- a/server/db.ts
++++ b/server/db.ts
+@@ -39,12 +39,25 @@ export function initDb() {
+       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+     );
+ 
++    CREATE TABLE IF NOT EXISTS note_attachments (
++      id INTEGER PRIMARY KEY AUTOINCREMENT,
++      note_id INTEGER NOT NULL,
++      user_id INTEGER NOT NULL,
++      original_name TEXT NOT NULL,
++      stored_name TEXT NOT NULL,
++      mime_type TEXT NOT NULL,
++      size INTEGER NOT NULL,
++      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
++      FOREIGN KEY (note_id) REFERENCES notes(id) ON DELETE CASCADE,
++      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
++    );
++
+     CREATE INDEX IF NOT EXISTS idx_notes_user_id ON notes(user_id);
+     CREATE INDEX IF NOT EXISTS idx_notes_created ON notes(created_at DESC);
+     CREATE INDEX IF NOT EXISTS idx_notes_updated ON notes(updated_at DESC);
++    CREATE INDEX IF NOT EXISTS idx_note_attachments_note_id ON note_attachments(note_id);
+   `);
+ 
+-  // Seed default admin and demo user if none exist
+   const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get() as { count: number };
+   if (userCount.count === 0) {
+     seedInitialData();
+@@ -61,29 +74,12 @@ function seedInitialData() {
+     VALUES (?, ?, ?, ?, ?, ?)
+   `);
+ 
+-  // 1. Admin user
+-  const adminResult = insertUser.run(
+-    'admin@notex.dev',
+-    adminHash,
+-    'System Admin',
+-    'admin',
+-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80',
+-    'Notex workspace administrator & security auditor.'
+-  );
++  const adminResult = insertUser.run('admin@notex.dev', adminHash, 'System Admin', 'admin', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80', 'Notex workspace administrator & security auditor.');
+   const adminId = adminResult.lastInsertRowid;
+ 
+-  // 2. Demo regular user
+-  const demoResult = insertUser.run(
+-    'alex@notex.dev',
+-    demoHash,
+-    'Alex Rivers',
+-    'user',
+-    'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=256&h=256&q=80',
+-    'Product designer & writer. Organizing thoughts, project specs, and sprint logs.'
+-  );
++  const demoResult = insertUser.run('alex@notex.dev', demoHash, 'Alex Rivers', 'user', 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=256&h=256&q=80', 'Product designer & writer. Organizing thoughts, project specs, and sprint logs.');
+   const demoId = demoResult.lastInsertRowid;
+ 
+-  // Pre-seed sample notes for demo user
+   const insertNote = db.prepare(`
+     INSERT INTO notes (user_id, title, content, category, tags, is_pinned, color)
+     VALUES (?, ?, ?, ?, ?, ?, ?)
+@@ -93,186 +89,27 @@ function seedInitialData() {
+   insertNote.run(demoId, 'Quarterly Product Goals (Q4)', `Key Milestones:\n1. Complete offline-first note sync architecture\n2. Ship team sharing and collaborative boards\n3. Optimize SQLite query index benchmarks\n4. Redesign mobile navigation bar\n\nNotes from team standup: target zero latency on search queries under 100ms.`, 'Work', JSON.stringify(['roadmap', 'quarterly', 'goals']), 1, 'amber');
+   insertNote.run(demoId, 'Weekend Reading & Research List', `- Clean Architecture principles by Robert C. Martin\n- Designing Data-Intensive Applications (ch. 7 on transactions)\n- Typography discipline in modern web applications\n- Exploring SQLite WAL mode concurrency benefits`, 'Ideas', JSON.stringify(['reading', 'research', 'books']), 0, 'emerald');
+   insertNote.run(demoId, 'Grocery & Weekly Supplies', `- Almond milk (unsweetened)\n- Organic dark roast coffee beans\n- Sourdough loaf\n- Fresh blueberries & avocados\n- Sparkling water (lemon/lime)`, 'Personal', JSON.stringify(['shopping', 'errands']), 0, 'rose');
+-
+-  // Seed one note for Admin
+   insertNote.run(adminId, '🛡️ Admin Security Protocols', `Admin guidelines:\n1. Verify newly registered users periodically\n2. Promote trusted contributors to admin role\n3. SQLite database is backed up in WAL mode at notex.db\n4. Avatar uploads are served safely via express static /uploads/`, 'Work', JSON.stringify(['admin', 'security']), 1, 'sky');
+ }
+ 
+-// User operations
+-export function getUserByEmail(email: string) {
+-  return db.prepare('SELECT * FROM users WHERE email = ?').get(email) as any;
+-}
+-
+-export function getUserById(id: number) {
+-  return db.prepare('SELECT id, email, name, role, avatar_url, bio, created_at, updated_at FROM users WHERE id = ?').get(id) as any;
+-}
+-
+-export function getUserWithPasswordById(id: number) {
+-  return db.prepare('SELECT * FROM users WHERE id = ?').get(id) as any;
+-}
+-
+-export function createUser(data: { email: string; password_hash: string; name: string; role?: string; avatar_url?: string; bio?: string }) {
+-  const stmt = db.prepare(`
+-    INSERT INTO users (email, password_hash, name, role, avatar_url, bio)
+-    VALUES (?, ?, ?, ?, ?, ?)
+-  `);
+-  const result = stmt.run(data.email, data.password_hash, data.name, data.role || 'user', data.avatar_url || null, data.bio || '');
+-  return getUserById(Number(result.lastInsertRowid));
+-}
+-
+-export function updateUser(id: number, data: { name?: string; bio?: string; avatar_url?: string; email?: string }) {
+-  const fields: string[] = [];
+-  const values: any[] = [];
+-
+-  if (data.name !== undefined) { fields.push('name = ?'); values.push(data.name); }
+-  if (data.bio !== undefined) { fields.push('bio = ?'); values.push(data.bio); }
+-  if (data.avatar_url !== undefined) { fields.push('avatar_url = ?'); values.push(data.avatar_url); }
+-  if (data.email !== undefined) { fields.push('email = ?'); values.push(data.email); }
+-
+-  if (fields.length === 0) return getUserById(id);
+-
+-  fields.push('updated_at = CURRENT_TIMESTAMP');
+-  values.push(id);
+-
+-  const query = `UPDATE users SET ${fields.join(', ')} WHERE id = ?`;
+-  db.prepare(query).run(...values);
+-  return getUserById(id);
+-}
+-
+-export function updateUserPassword(id: number, password_hash: string) {
+-  db.prepare('UPDATE users SET password_hash = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?').run(password_hash, id);
+-}
+-
+-export function updateUserRole(id: number, role: 'admin' | 'user') {
+-  db.prepare('UPDATE users SET role = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?').run(role, id);
+-  return getUserById(id);
+-}
+-
+-export function deleteUser(id: number) {
+-  return db.prepare('DELETE FROM users WHERE id = ?').run(id);
+-}
+-
+-export function getAllUsersWithStats() {
+-  const stmt = db.prepare(`
+-    SELECT 
+-      u.id, 
+-      u.email, 
+-      u.name, 
+-      u.role, 
+-      u.avatar_url, 
+-      u.bio, 
+-      u.created_at, 
+-      u.updated_at,
+-      COUNT(n.id) as note_count
+-    FROM users u
+-    LEFT JOIN notes n ON u.id = n.user_id
+-    GROUP BY u.id
+-    ORDER BY u.created_at DESC
+-  `);
+-  return stmt.all() as any[];
+-}
+-
+-export function getAdminSummaryStats() {
+-  const totalUsers = (db.prepare('SELECT COUNT(*) as count FROM users').get() as any).count;
+-  const totalNotes = (db.prepare('SELECT COUNT(*) as count FROM notes').get() as any).count;
+-  const totalAdmins = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role = 'admin'").get() as any).count;
+-  const recentUsers = (db.prepare("SELECT COUNT(*) as count FROM users WHERE created_at >= datetime('now', '-7 days')").get() as any).count;
+-
+-  return { totalUsers, totalNotes, totalAdmins, recentUsers };
+-}
+-
+-// Notes operations
+-export function getNotes(userId: number, options?: { search?: string; category?: string; pinned?: boolean }) {
+-  let query = 'SELECT * FROM notes WHERE user_id = ?';
+-  const params: any[] = [userId];
+-
+-  if (options?.category && options.category !== 'All') {
+-    query += ' AND category = ?';
+-    params.push(options.category);
+-  }
+-
+-  if (options?.pinned !== undefined) {
+-    query += ' AND is_pinned = ?';
+-    params.push(options.pinned ? 1 : 0);
+-  }
+-
+-  if (options?.search && options.search.trim() !== '') {
+-    query += ' AND (title LIKE ? OR content LIKE ? OR tags LIKE ?)';
+-    const searchPattern = `%${options.search.trim()}%`;
+-    params.push(searchPattern, searchPattern, searchPattern);
+-  }
+-
+-  query += ' ORDER BY is_pinned DESC, updated_at DESC';
+-
+-  const rows = db.prepare(query).all(...params) as any[];
+-  return rows.map((r) => ({ ...r, tags: r.tags ? JSON.parse(r.tags) : [], is_pinned: Boolean(r.is_pinned) }));
+-}
+-
+-export function getNoteById(id: number, userId: number) {
+-  const row = db.prepare('SELECT * FROM notes WHERE id = ? AND user_id = ?').get(id, userId) as any;
+-  if (!row) return null;
+-  return { ...row, tags: row.tags ? JSON.parse(row.tags) : [], is_pinned: Boolean(row.is_pinned) };
+-}
+-
+-export function createNote(data: {
+-  user_id: number;
+-  title: string;
+-  content: string;
+-  category?: string;
+-  tags?: string[];
+-  is_pinned?: boolean;
+-  color?: string;
+-}) {
+-  const stmt = db.prepare(`
+-    INSERT INTO notes (user_id, title, content, category, tags, is_pinned, color)
+-    VALUES (?, ?, ?, ?, ?, ?, ?)
+-  `);
+-  const result = stmt.run(data.user_id, data.title, data.content, data.category || 'General', JSON.stringify(data.tags || []), data.is_pinned ? 1 : 0, data.color || 'default');
+-  return getNoteById(Number(result.lastInsertRowid), data.user_id);
+-}
+-
+-export function updateNote(
+-  id: number,
+-  userId: number,
+-  data: {
+-    title?: string;
+-    content?: string;
+-    category?: string;
+-    tags?: string[];
+-    is_pinned?: boolean;
+-    color?: string;
+-  }
+-) {
+-  const fields: string[] = [];
+-  const values: any[] = [];
+-
+-  if (data.title !== undefined) { fields.push('title = ?'); values.push(data.title); }
+-  if (data.content !== undefined) { fields.push('content = ?'); values.push(data.content); }
+-  if (data.category !== undefined) { fields.push('category = ?'); values.push(data.category); }
+-  if (data.tags !== undefined) { fields.push('tags = ?'); values.push(JSON.stringify(data.tags)); }
+-  if (data.is_pinned !== undefined) { fields.push('is_pinned = ?'); values.push(data.is_pinned ? 1 : 0); }
+-  if (data.color !== undefined) { fields.push('color = ?'); values.push(data.color); }
+-
+-  if (fields.length === 0) return getNoteById(id, userId);
+-
+-  fields.push('updated_at = CURRENT_TIMESTAMP');
+-  values.push(id, userId);
+-
+-  const query = `UPDATE notes SET ${fields.join(', ')} WHERE id = ? AND user_id = ?`;
+-  db.prepare(query).run(...values);
+-  return getNoteById(id, userId);
+-}
+-
+-export function deleteNote(id: number, userId: number) {
+-  return db.prepare('DELETE FROM notes WHERE id = ? AND user_id = ?').run(id, userId);
+-}
+-
+-export function toggleNotePin(id: number, userId: number) {
+-  const note = getNoteById(id, userId);
+-  if (!note) return null;
+-  const newPinned = note.is_pinned ? 0 : 1;
+-  db.prepare('UPDATE notes SET is_pinned = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND user_id = ?').run(newPinned, id, userId);
+-  return getNoteById(id, userId);
+-}
+-
++export function getUserByEmail(email: string) { return db.prepare('SELECT * FROM users WHERE email = ?').get(email) as any; }
++export function getUserById(id: number) { return db.prepare('SELECT id, email, name, role, avatar_url, bio, created_at, updated_at FROM users WHERE id = ?').get(id) as any; }
++export function getUserWithPasswordById(id: number) { return db.prepare('SELECT * FROM users WHERE id = ?').get(id) as any; }
++export function createUser(data: { email: string; password_hash: string; name: string; role?: string; avatar_url?: string; bio?: string }) { const stmt = db.prepare(`INSERT INTO users (email, password_hash, name, role, avatar_url, bio) VALUES (?, ?, ?, ?, ?, ?)`); const result = stmt.run(data.email, data.password_hash, data.name, data.role || 'user', data.avatar_url || null, data.bio || ''); return getUserById(Number(result.lastInsertRowid)); }
++export function updateUser(id: number, data: { name?: string; bio?: string; avatar_url?: string; email?: string }) { const fields: string[] = []; const values: any[] = []; if (data.name !== undefined) { fields.push('name = ?'); values.push(data.name); } if (data.bio !== undefined) { fields.push('bio = ?'); values.push(data.bio); } if (data.avatar_url !== undefined) { fields.push('avatar_url = ?'); values.push(data.avatar_url); } if (data.email !== undefined) { fields.push('email = ?'); values.push(data.email); } if (fields.length === 0) return getUserById(id); fields.push('updated_at = CURRENT_TIMESTAMP'); values.push(id); db.prepare(`UPDATE users SET ${fields.join(', ')} WHERE id = ?`).run(...values); return getUserById(id); }
++export function updateUserPassword(id: number, password_hash: string) { db.prepare('UPDATE users SET password_hash = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?').run(password_hash, id); }
++export function updateUserRole(id: number, role: 'admin' | 'user') { db.prepare('UPDATE users SET role = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?').run(role, id); return getUserById(id); }
++export function deleteUser(id: number) { return db.prepare('DELETE FROM users WHERE id = ?').run(id); }
++export function getAllUsersWithStats() { return db.prepare(`SELECT u.id, u.email, u.name, u.role, u.avatar_url, u.bio, u.created_at, u.updated_at, COUNT(n.id) as note_count FROM users u LEFT JOIN notes n ON u.id = n.user_id GROUP BY u.id ORDER BY u.created_at DESC`).all() as any[]; }
++export function getAdminSummaryStats() { const totalUsers = (db.prepare('SELECT COUNT(*) as count FROM users').get() as any).count; const totalNotes = (db.prepare('SELECT COUNT(*) as count FROM notes').get() as any).count; const totalAdmins = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role = 'admin'").get() as any).count; const recentUsers = (db.prepare("SELECT COUNT(*) as count FROM users WHERE created_at >= datetime('now', '-7 days')").get() as any).count; return { totalUsers, totalNotes, totalAdmins, recentUsers }; }
++export function getNotes(userId: number, options?: { search?: string; category?: string; pinned?: boolean }) { let query = 'SELECT * FROM notes WHERE user_id = ?'; const params: any[] = [userId]; if (options?.category && options.category !== 'All') { query += ' AND category = ?'; params.push(options.category); } if (options?.pinned !== undefined) { query += ' AND is_pinned = ?'; params.push(options.pinned ? 1 : 0); } if (options?.search && options.search.trim() !== '') { query += ' AND (title LIKE ? OR content LIKE ? OR tags LIKE ?)'; const searchPattern = `%${options.search.trim()}%`; params.push(searchPattern, searchPattern, searchPattern); } query += ' ORDER BY is_pinned DESC, updated_at DESC'; const rows = db.prepare(query).all(...params) as any[]; return rows.map((r) => ({ ...r, tags: r.tags ? JSON.parse(r.tags) : [], is_pinned: Boolean(r.is_pinned) })); }
++export function getNoteById(id: number, userId: number) { const row = db.prepare('SELECT * FROM notes WHERE id = ? AND user_id = ?').get(id, userId) as any; if (!row) return null; return { ...row, tags: row.tags ? JSON.parse(row.tags) : [], is_pinned: Boolean(row.is_pinned) }; }
++export function createNote(data: { user_id: number; title: string; content: string; category?: string; tags?: string[]; is_pinned?: boolean; color?: string }) { const stmt = db.prepare(`INSERT INTO notes (user_id, title, content, category, tags, is_pinned, color) VALUES (?, ?, ?, ?, ?, ?, ?)`); const result = stmt.run(data.user_id, data.title, data.content, data.category || 'General', JSON.stringify(data.tags || []), data.is_pinned ? 1 : 0, data.color || 'default'); return getNoteById(Number(result.lastInsertRowid), data.user_id); }
++export function updateNote(id: number, userId: number, data: { title?: string; content?: string; category?: string; tags?: string[]; is_pinned?: boolean; color?: string }) { const fields: string[] = []; const values: any[] = []; if (data.title !== undefined) { fields.push('title = ?'); values.push(data.title); } if (data.content !== undefined) { fields.push('content = ?'); values.push(data.content); } if (data.category !== undefined) { fields.push('category = ?'); values.push(data.category); } if (data.tags !== undefined) { fields.push('tags = ?'); values.push(JSON.stringify(data.tags)); } if (data.is_pinned !== undefined) { fields.push('is_pinned = ?'); values.push(data.is_pinned ? 1 : 0); } if (data.color !== undefined) { fields.push('color = ?'); values.push(data.color); } if (fields.length === 0) return getNoteById(id, userId); fields.push('updated_at = CURRENT_TIMESTAMP'); values.push(id, userId); db.prepare(`UPDATE notes SET ${fields.join(', ')} WHERE id = ? AND user_id = ?`).run(...values); return getNoteById(id, userId); }
++export function deleteNote(id: number, userId: number) { return db.prepare('DELETE FROM notes WHERE id = ? AND user_id = ?').run(id, userId); }
++export function toggleNotePin(id: number, userId: number) { const note = getNoteById(id, userId); if (!note) return null; const newPinned = note.is_pinned ? 0 : 1; db.prepare('UPDATE notes SET is_pinned = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND user_id = ?').run(newPinned, id, userId); return getNoteById(id, userId); }
++export function addNoteAttachment(data: { note_id: number; user_id: number; original_name: string; stored_name: string; mime_type: string; size: number }) { const stmt = db.prepare('INSERT INTO note_attachments (note_id, user_id, original_name, stored_name, mime_type, size) VALUES (?, ?, ?, ?, ?, ?)'); const result = stmt.run(data.note_id, data.user_id, data.original_name, data.stored_name, data.mime_type, data.size); return getNoteAttachmentById(Number(result.lastInsertRowid), data.user_id); }
++export function getNoteAttachmentById(id: number, userId: number) { return db.prepare('SELECT * FROM note_attachments WHERE id = ? AND user_id = ?').get(id, userId) as any; }
++export function getNoteAttachments(noteId: number, userId: number) { return db.prepare('SELECT * FROM note_attachments WHERE note_id = ? AND user_id = ? ORDER BY created_at DESC').all(noteId, userId) as any[]; }
++export function deleteNoteAttachment(id: number, userId: number) { return db.prepare('DELETE FROM note_attachments WHERE id = ? AND user_id = ?').run(id, userId); }
+ export default db;
+diff --git a/server/routes.ts b/server/routes.ts
+index cbf91a1..334052b 100644
+--- a/server/routes.ts
++++ b/server/routes.ts
+@@ -19,12 +19,17 @@ import {
+   updateNote,
+   deleteNote,
+   toggleNotePin,
++  addNoteAttachment,
++  getNoteAttachments,
++  getNoteAttachmentById,
++  deleteNoteAttachment,
+ } from './db.js';
+ import { hashPassword, comparePassword, generateToken, requireAuth, requireAdmin } from './auth.js';
+ 
+ const router = Router();
+ const uploadsDir = path.resolve(process.cwd(), 'uploads');
+-if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
++const noteUploadsDir = path.resolve(uploadsDir, 'notes');
++if (!fs.existsSync(noteUploadsDir)) fs.mkdirSync(noteUploadsDir, { recursive: true });
+ 
+ const allowedImageMimes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+ 
+@@ -38,218 +43,29 @@ const storage = multer.diskStorage({
+   },
+ });
+ 
+-const upload = multer({
+-  storage,
+-  limits: { fileSize: 2 * 1024 * 1024 },
+-  fileFilter: (_req, file, cb) => {
+-    if (allowedImageMimes.has(file.mimetype)) cb(null, true);
+-    else cb(new Error('Only JPEG, PNG, WebP, and GIF images are allowed.'));
+-  },
+-});
+-
+-function setAuthCookie(res: any, token: string) {
+-  res.cookie('token', token, {
+-    httpOnly: true,
+-    sameSite: 'lax',
+-    secure: process.env.NODE_ENV === 'production',
+-    maxAge: 7 * 24 * 60 * 60 * 1000,
+-  });
+-}
+-
+-router.post('/auth/register', (req, res) => {
+-  try {
+-    const { name, email, password } = req.body;
+-    if (!name || !name.trim()) return res.status(400).json({ error: 'Name is required.' });
+-    if (!email || !email.includes('@')) return res.status(400).json({ error: 'Valid email address is required.' });
+-    if (!password || password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters long.' });
+-
+-    const existing = getUserByEmail(email.trim().toLowerCase());
+-    if (existing) return res.status(409).json({ error: 'An account with this email already exists.' });
+-
+-    const user = createUser({ name: name.trim(), email: email.trim().toLowerCase(), password_hash: hashPassword(password), role: 'user' });
+-    const token = generateToken(user);
+-    setAuthCookie(res, token);
+-    return res.status(201).json({ user, token });
+-  } catch (err) {
+-    console.error('Registration error:', err);
+-    return res.status(500).json({ error: 'Failed to create account.' });
+-  }
+-});
+-
+-router.post('/auth/login', (req, res) => {
+-  try {
+-    const { email, password } = req.body;
+-    if (!email || !password) return res.status(400).json({ error: 'Email and password are required.' });
+-
+-    const userRecord = getUserByEmail(email.trim().toLowerCase());
+-    if (!userRecord || !comparePassword(password, userRecord.password_hash)) {
+-      return res.status(401).json({ error: 'Invalid email or password.' });
+-    }
+-
+-    const user = getUserById(userRecord.id);
+-    const token = generateToken(user);
+-    setAuthCookie(res, token);
+-    return res.json({ user, token });
+-  } catch (err) {
+-    console.error('Login error:', err);
+-    return res.status(500).json({ error: 'Failed to log in.' });
+-  }
+-});
+-
+-router.post('/auth/logout', (_req, res) => {
+-  res.clearCookie('token', { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' });
+-  return res.json({ success: true, message: 'Logged out successfully.' });
+-});
+-
+-router.get('/auth/me', requireAuth, (req, res) => {
+-  const user = getUserById(req.user!.id);
+-  if (!user) return res.status(404).json({ error: 'User not found.' });
+-  return res.json({ user });
+-});
+-
+-router.put('/profile', requireAuth, (req, res) => {
+-  try {
+-    const { name, bio } = req.body;
+-    if (name !== undefined && !name.trim()) return res.status(400).json({ error: 'Name cannot be empty.' });
+-    const updatedUser = updateUser(req.user!.id, { name: name?.trim(), bio: bio?.trim() });
+-    return res.json({ user: updatedUser });
+-  } catch (err) {
+-    console.error('Profile update error:', err);
+-    return res.status(500).json({ error: 'Failed to update profile.' });
+-  }
+-});
+-
+-router.post('/profile/avatar', requireAuth, (req, res) => {
+-  upload.single('avatar')(req, res, (err) => {
+-    if (err) return res.status(400).json({ error: err.message || 'Error uploading file.' });
+-    try {
+-      let avatarUrl = '';
+-      if (req.file) {
+-        avatarUrl = `/uploads/${req.file.filename}`;
+-      } else if (req.body.dataUrl) {
+-        const matches = req.body.dataUrl.match(/^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/);
+-        if (!matches) return res.status(400).json({ error: 'Invalid image data format.' });
+-        const buffer = Buffer.from(matches[2], 'base64');
+-        if (buffer.length > 2 * 1024 * 1024) return res.status(400).json({ error: 'Image is too large.' });
+-        const ext = matches[1].includes('png') ? '.png' : matches[1].includes('webp') ? '.webp' : matches[1].includes('gif') ? '.gif' : '.jpg';
+-        const filename = `avatar-${req.user!.id}-${Date.now()}${ext}`;
+-        fs.writeFileSync(path.join(uploadsDir, filename), buffer);
+-        avatarUrl = `/uploads/${filename}`;
+-      } else {
+-        return res.status(400).json({ error: 'No image file or data provided.' });
+-      }
+-      const updatedUser = updateUser(req.user!.id, { avatar_url: avatarUrl });
+-      return res.json({ user: updatedUser, avatarUrl });
+-    } catch (saveErr) {
+-      console.error('Avatar save error:', saveErr);
+-      return res.status(500).json({ error: 'Failed to process avatar.' });
+-    }
+-  });
+-});
+-
+-router.put('/profile/password', requireAuth, (req, res) => {
+-  try {
+-    const { currentPassword, newPassword } = req.body;
+-    if (!currentPassword || !newPassword) return res.status(400).json({ error: 'Current and new password are required.' });
+-    if (newPassword.length < 8) return res.status(400).json({ error: 'New password must be at least 8 characters.' });
+-    const userRecord = getUserWithPasswordById(req.user!.id);
+-    if (!userRecord || !comparePassword(currentPassword, userRecord.password_hash)) return res.status(401).json({ error: 'Current password does not match.' });
+-    updateUserPassword(req.user!.id, hashPassword(newPassword));
+-    return res.json({ success: true, message: 'Password updated successfully.' });
+-  } catch {
+-    return res.status(500).json({ error: 'Failed to update password.' });
+-  }
+-});
+-
+-router.get('/notes', requireAuth, (req, res) => {
+-  try {
+-    const { search, category, pinned } = req.query;
+-    const notes = getNotes(req.user!.id, { search: typeof search === 'string' ? search : undefined, category: typeof category === 'string' ? category : undefined, pinned: pinned === 'true' ? true : pinned === 'false' ? false : undefined });
+-    return res.json({ notes });
+-  } catch (err) {
+-    console.error('Fetch notes error:', err);
+-    return res.status(500).json({ error: 'Failed to retrieve notes.' });
+-  }
+-});
+-
+-router.post('/notes', requireAuth, (req, res) => {
+-  try {
+-    const { title, content, category, tags, is_pinned, color } = req.body;
+-    if (!title || !title.trim()) return res.status(400).json({ error: 'Note title is required.' });
+-    const note = createNote({ user_id: req.user!.id, title: title.trim(), content: typeof content === 'string' ? content : '', category: typeof category === 'string' ? category : 'General', tags: Array.isArray(tags) ? tags.filter((t) => typeof t === 'string').slice(0, 20) : [], is_pinned: Boolean(is_pinned), color: typeof color === 'string' ? color : 'default' });
+-    return res.status(201).json({ note });
+-  } catch (err) {
+-    console.error('Create note error:', err);
+-    return res.status(500).json({ error: 'Failed to create note.' });
+-  }
+-});
+-
+-router.get('/notes/:id', requireAuth, (req, res) => {
+-  const noteId = Number.parseInt(req.params.id, 10);
+-  if (!Number.isInteger(noteId)) return res.status(400).json({ error: 'Invalid note id.' });
+-  const note = getNoteById(noteId, req.user!.id);
+-  if (!note) return res.status(404).json({ error: 'Note not found.' });
+-  return res.json({ note });
+-});
+-
+-router.put('/notes/:id', requireAuth, (req, res) => {
+-  const noteId = Number.parseInt(req.params.id, 10);
+-  if (!Number.isInteger(noteId)) return res.status(400).json({ error: 'Invalid note id.' });
+-  const existing = getNoteById(noteId, req.user!.id);
+-  if (!existing) return res.status(404).json({ error: 'Note not found or permission denied.' });
+-  const { title, content, category, tags, is_pinned, color } = req.body;
+-  const updated = updateNote(noteId, req.user!.id, { title: title !== undefined ? String(title).trim() : undefined, content: typeof content === 'string' ? content : undefined, category: typeof category === 'string' ? category : undefined, tags: Array.isArray(tags) ? tags.filter((t) => typeof t === 'string').slice(0, 20) : undefined, is_pinned: is_pinned !== undefined ? Boolean(is_pinned) : undefined, color: typeof color === 'string' ? color : undefined });
+-  return res.json({ note: updated });
+-});
+-
+-router.delete('/notes/:id', requireAuth, (req, res) => {
+-  const noteId = Number.parseInt(req.params.id, 10);
+-  if (!Number.isInteger(noteId)) return res.status(400).json({ error: 'Invalid note id.' });
+-  const existing = getNoteById(noteId, req.user!.id);
+-  if (!existing) return res.status(404).json({ error: 'Note not found or permission denied.' });
+-  deleteNote(noteId, req.user!.id);
+-  return res.json({ success: true, message: 'Note deleted.' });
+-});
+-
+-router.patch('/notes/:id/pin', requireAuth, (req, res) => {
+-  const noteId = Number.parseInt(req.params.id, 10);
+-  if (!Number.isInteger(noteId)) return res.status(400).json({ error: 'Invalid note id.' });
+-  const note = toggleNotePin(noteId, req.user!.id);
+-  if (!note) return res.status(404).json({ error: 'Note not found.' });
+-  return res.json({ note });
+-});
+-
+-router.get('/admin/users', requireAuth, requireAdmin, (_req, res) => {
+-  return res.json({ users: getAllUsersWithStats() });
+-});
+-
+-router.get('/admin/stats', requireAuth, requireAdmin, (_req, res) => {
+-  return res.json({ stats: getAdminSummaryStats() });
+-});
+-
+-router.patch('/admin/users/:id/role', requireAuth, requireAdmin, (req, res) => {
+-  const targetUserId = Number.parseInt(req.params.id, 10);
+-  const { role } = req.body;
+-  if (!Number.isInteger(targetUserId)) return res.status(400).json({ error: 'Invalid user id.' });
+-  if (role !== 'admin' && role !== 'user') return res.status(400).json({ error: "Role must be 'admin' or 'user'." });
+-  if (role === 'user') {
+-    const stats = getAdminSummaryStats();
+-    if (stats.totalAdmins <= 1) {
+-      const targetUser = getUserById(targetUserId);
+-      if (targetUser?.role === 'admin') return res.status(400).json({ error: 'Cannot demote the last remaining administrator.' });
+-    }
+-  }
+-  return res.json({ user: updateUserRole(targetUserId, role) });
+-});
+-
+-router.delete('/admin/users/:id', requireAuth, requireAdmin, (req, res) => {
+-  const targetUserId = Number.parseInt(req.params.id, 10);
+-  if (!Number.isInteger(targetUserId)) return res.status(400).json({ error: 'Invalid user id.' });
+-  if (targetUserId === req.user!.id) return res.status(400).json({ error: 'You cannot delete your own admin account while logged in.' });
+-  const targetUser = getUserById(targetUserId);
+-  if (!targetUser) return res.status(404).json({ error: 'User does not exist.' });
+-  deleteUser(targetUserId);
+-  return res.json({ success: true, message: `User "${targetUser.name}" and their notes have been removed.` });
+-});
+-
++const upload = multer({ storage, limits: { fileSize: 2 * 1024 * 1024 }, fileFilter: (_req, file, cb) => { if (allowedImageMimes.has(file.mimetype)) cb(null, true); else cb(new Error('Only JPEG, PNG, WebP, and GIF images are allowed.')); } });
++const attachmentUpload = multer({ storage: multer.diskStorage({ destination: (_req, _file, cb) => cb(null, noteUploadsDir), filename: (_req, file, cb) => cb(null, `${Date.now()}-${Math.random().toString(36).slice(2)}${path.extname(file.originalname).toLowerCase()}`) }), limits: { fileSize: 25 * 1024 * 1024 } });
++
++function setAuthCookie(res: any, token: string) { res.cookie('token', token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 7 * 24 * 60 * 60 * 1000 }); }
++
++router.post('/auth/register', (req, res) => { try { const { name, email, password } = req.body; if (!name || !name.trim()) return res.status(400).json({ error: 'Name is required.' }); if (!email || !email.includes('@')) return res.status(400).json({ error: 'Valid email address is required.' }); if (!password || password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters long.' }); const existing = getUserByEmail(email.trim().toLowerCase()); if (existing) return res.status(409).json({ error: 'An account with this email already exists.' }); const user = createUser({ name: name.trim(), email: email.trim().toLowerCase(), password_hash: hashPassword(password), role: 'user' }); const token = generateToken(user); setAuthCookie(res, token); return res.status(201).json({ user, token }); } catch (err) { console.error('Registration error:', err); return res.status(500).json({ error: 'Failed to create account.' }); } });
++router.post('/auth/login', (req, res) => { try { const { email, password } = req.body; if (!email || !password) return res.status(400).json({ error: 'Email and password are required.' }); const userRecord = getUserByEmail(email.trim().toLowerCase()); if (!userRecord || !comparePassword(password, userRecord.password_hash)) return res.status(401).json({ error: 'Invalid email or password.' }); const user = getUserById(userRecord.id); const token = generateToken(user); setAuthCookie(res, token); return res.json({ user, token }); } catch (err) { console.error('Login error:', err); return res.status(500).json({ error: 'Failed to log in.' }); } });
++router.post('/auth/logout', (_req, res) => { res.clearCookie('token', { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' }); return res.json({ success: true, message: 'Logged out successfully.' }); });
++router.get('/auth/me', requireAuth, (req, res) => { const user = getUserById(req.user!.id); if (!user) return res.status(404).json({ error: 'User not found.' }); return res.json({ user }); });
++router.put('/profile', requireAuth, (req, res) => { try { const { name, bio } = req.body; if (name !== undefined && !name.trim()) return res.status(400).json({ error: 'Name cannot be empty.' }); const updatedUser = updateUser(req.user!.id, { name: name?.trim(), bio: bio?.trim() }); return res.json({ user: updatedUser }); } catch (err) { console.error('Profile update error:', err); return res.status(500).json({ error: 'Failed to update profile.' }); } });
++router.post('/profile/avatar', requireAuth, (req, res) => { upload.single('avatar')(req, res, (err) => { if (err) return res.status(400).json({ error: err.message || 'Error uploading file.' }); try { let avatarUrl = ''; if (req.file) { avatarUrl = `/uploads/${req.file.filename}`; } else if (req.body.dataUrl) { const matches = req.body.dataUrl.match(/^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/); if (!matches) return res.status(400).json({ error: 'Invalid image data format.' }); const buffer = Buffer.from(matches[2], 'base64'); if (buffer.length > 2 * 1024 * 1024) return res.status(400).json({ error: 'Image is too large.' }); const ext = matches[1].includes('png') ? '.png' : matches[1].includes('webp') ? '.webp' : matches[1].includes('gif') ? '.gif' : '.jpg'; const filename = `avatar-${req.user!.id}-${Date.now()}${ext}`; fs.writeFileSync(path.join(uploadsDir, filename), buffer); avatarUrl = `/uploads/${filename}`; } else { return res.status(400).json({ error: 'No image file or data provided.' }); } const updatedUser = updateUser(req.user!.id, { avatar_url: avatarUrl }); return res.json({ user: updatedUser, avatarUrl }); } catch (saveErr) { console.error('Avatar save error:', saveErr); return res.status(500).json({ error: 'Failed to process avatar.' }); } }); });
++router.put('/profile/password', requireAuth, (req, res) => { try { const { currentPassword, newPassword } = req.body; if (!currentPassword || !newPassword) return res.status(400).json({ error: 'Current and new password are required.' }); if (newPassword.length < 8) return res.status(400).json({ error: 'New password must be at least 8 characters.' }); const userRecord = getUserWithPasswordById(req.user!.id); if (!userRecord || !comparePassword(currentPassword, userRecord.password_hash)) return res.status(401).json({ error: 'Current password does not match.' }); updateUserPassword(req.user!.id, hashPassword(newPassword)); return res.json({ success: true, message: 'Password updated successfully.' }); } catch { return res.status(500).json({ error: 'Failed to update password.' }); } });
++router.get('/notes', requireAuth, (req, res) => { try { const { search, category, pinned } = req.query; const notes = getNotes(req.user!.id, { search: typeof search === 'string' ? search : undefined, category: typeof category === 'string' ? category : undefined, pinned: pinned === 'true' ? true : pinned === 'false' ? false : undefined }); return res.json({ notes }); } catch (err) { console.error('Fetch notes error:', err); return res.status(500).json({ error: 'Failed to retrieve notes.' }); } });
++router.post('/notes', requireAuth, (req, res) => { try { const { title, content, category, tags, is_pinned, color } = req.body; if (!title || !title.trim()) return res.status(400).json({ error: 'Note title is required.' }); const note = createNote({ user_id: req.user!.id, title: title.trim(), content: typeof content === 'string' ? content : '', category: typeof category === 'string' ? category : 'General', tags: Array.isArray(tags) ? tags.filter((t) => typeof t === 'string').slice(0, 20) : [], is_pinned: Boolean(is_pinned), color: typeof color === 'string' ? color : 'default' }); return res.status(201).json({ note }); } catch (err) { console.error('Create note error:', err); return res.status(500).json({ error: 'Failed to create note.' }); } });
++router.get('/notes/:id', requireAuth, (req, res) => { const noteId = Number.parseInt(req.params.id, 10); if (!Number.isInteger(noteId)) return res.status(400).json({ error: 'Invalid note id.' }); const note = getNoteById(noteId, req.user!.id); if (!note) return res.status(404).json({ error: 'Note not found.' }); return res.json({ note, attachments: getNoteAttachments(noteId, req.user!.id) }); });
++router.post('/notes/:id/attachments', requireAuth, (req, res) => { const noteId = Number.parseInt(req.params.id, 10); if (!Number.isInteger(noteId)) return res.status(400).json({ error: 'Invalid note id.' }); const existing = getNoteById(noteId, req.user!.id); if (!existing) return res.status(404).json({ error: 'Note not found.' }); attachmentUpload.single('file')(req, res, (err) => { if (err) return res.status(400).json({ error: err.message || 'Error uploading file.' }); if (!req.file) return res.status(400).json({ error: 'No file provided.' }); const attachment = addNoteAttachment({ note_id: noteId, user_id: req.user!.id, original_name: req.file.originalname, stored_name: req.file.filename, mime_type: req.file.mimetype, size: req.file.size }); return res.status(201).json({ attachment, downloadUrl: `/api/notes/${noteId}/attachments/${attachment.id}/download` }); }); });
++router.get('/notes/:noteId/attachments/:attachmentId/download', requireAuth, (req, res) => { const noteId = Number.parseInt(req.params.noteId, 10); const attachmentId = Number.parseInt(req.params.attachmentId, 10); if (!Number.isInteger(noteId) || !Number.isInteger(attachmentId)) return res.status(400).json({ error: 'Invalid attachment id.' }); const attachment = getNoteAttachmentById(attachmentId, req.user!.id); if (!attachment || attachment.note_id !== noteId) return res.status(404).json({ error: 'Attachment not found.' }); const filePath = path.join(noteUploadsDir, attachment.stored_name); if (!fs.existsSync(filePath)) return res.status(404).json({ error: 'File missing on server.' }); return res.download(filePath, attachment.original_name); });
++router.delete('/notes/:noteId/attachments/:attachmentId', requireAuth, (req, res) => { const noteId = Number.parseInt(req.params.noteId, 10); const attachmentId = Number.parseInt(req.params.attachmentId, 10); if (!Number.isInteger(noteId) || !Number.isInteger(attachmentId)) return res.status(400).json({ error: 'Invalid attachment id.' }); const attachment = getNoteAttachmentById(attachmentId, req.user!.id); if (!attachment || attachment.note_id !== noteId) return res.status(404).json({ error: 'Attachment not found.' }); const filePath = path.join(noteUploadsDir, attachment.stored_name); if (fs.existsSync(filePath)) fs.unlinkSync(filePath); deleteNoteAttachment(attachmentId, req.user!.id); return res.json({ success: true }); });
++router.put('/notes/:id', requireAuth, (req, res) => { const noteId = Number.parseInt(req.params.id, 10); if (!Number.isInteger(noteId)) return res.status(400).json({ error: 'Invalid note id.' }); const existing = getNoteById(noteId, req.user!.id); if (!existing) return res.status(404).json({ error: 'Note not found or permission denied.' }); const { title, content, category, tags, is_pinned, color } = req.body; const updated = updateNote(noteId, req.user!.id, { title: title !== undefined ? String(title).trim() : undefined, content: typeof content === 'string' ? content : undefined, category: typeof category === 'string' ? category : undefined, tags: Array.isArray(tags) ? tags.filter((t) => typeof t === 'string').slice(0, 20) : undefined, is_pinned: is_pinned !== undefined ? Boolean(is_pinned) : undefined, color: typeof color === 'string' ? color : undefined }); return res.json({ note: updated }); });
++router.delete('/notes/:id', requireAuth, (req, res) => { const noteId = Number.parseInt(req.params.id, 10); if (!Number.isInteger(noteId)) return res.status(400).json({ error: 'Invalid note id.' }); const existing = getNoteById(noteId, req.user!.id); if (!existing) return res.status(404).json({ error: 'Note not found or permission denied.' }); deleteNote(noteId, req.user!.id); return res.json({ success: true, message: 'Note deleted.' }); });
++router.patch('/notes/:id/pin', requireAuth, (req, res) => { const noteId = Number.parseInt(req.params.id, 10); if (!Number.isInteger(noteId)) return res.status(400).json({ error: 'Invalid note id.' }); const note = toggleNotePin(noteId, req.user!.id); if (!note) return res.status(404).json({ error: 'Note not found.' }); return res.json({ note }); });
++router.get('/admin/users', requireAuth, requireAdmin, (_req, res) => { return res.json({ users: getAllUsersWithStats() }); });
++router.get('/admin/stats', requireAuth, requireAdmin, (_req, res) => { return res.json({ stats: getAdminSummaryStats() }); });
++router.patch('/admin/users/:id/role', requireAuth, requireAdmin, (req, res) => { const targetUserId = Number.parseInt(req.params.id, 10); const { role } = req.body; if (!Number.isInteger(targetUserId)) return res.status(400).json({ error: 'Invalid user id.' }); if (role !== 'admin' && role !== 'user') return res.status(400).json({ error: "Role must be 'admin' or 'user'." }); if (role === 'user') { const stats = getAdminSummaryStats(); if (stats.totalAdmins <= 1) { const targetUser = getUserById(targetUserId); if (targetUser?.role === 'admin') return res.status(400).json({ error: 'Cannot demote the last remaining administrator.' }); } } return res.json({ user: updateUserRole(targetUserId, role) }); });
++router.delete('/admin/users/:id', requireAuth, requireAdmin, (req, res) => { const targetUserId = Number.parseInt(req.params.id, 10); if (!Number.isInteger(targetUserId)) return res.status(400).json({ error: 'Invalid user id.' }); if (targetUserId === req.user!.id) return res.status(400).json({ error: 'You cannot delete your own admin account while logged in.' }); const targetUser = getUserById(targetUserId); if (!targetUser) return res.status(404).json({ error: 'User does not exist.' }); deleteUser(targetUserId); return res.json({ success: true, message: `User "${targetUser.name}" and their notes have been removed.` }); });
+ export default router;
+diff --git a/src/api.ts b/src/api.ts
+index d6bdeca..f3aa33c 100644
+--- a/src/api.ts
++++ b/src/api.ts
+@@ -1,24 +1,16 @@
+-import type { User, Note, AdminStats } from './types.ts';
++import type { User, Note, AdminStats, NoteAttachment } from './types.ts';
+ 
+ const TOKEN_KEY = 'notex_token';
+ 
+-export function getStoredToken(): string | null {
+-  return localStorage.getItem(TOKEN_KEY);
+-}
+-
+-export function setStoredToken(token: string | null) {
+-  if (token) localStorage.setItem(TOKEN_KEY, token);
+-  else localStorage.removeItem(TOKEN_KEY);
+-}
++export function getStoredToken(): string | null { return localStorage.getItem(TOKEN_KEY); }
++export function setStoredToken(token: string | null) { if (token) localStorage.setItem(TOKEN_KEY, token); else localStorage.removeItem(TOKEN_KEY); }
+ 
+ async function fetchWithAuth(url: string, options: RequestInit = {}) {
+   const token = getStoredToken();
+   const headers = new Headers(options.headers || {});
+-
+   if (token) headers.set('Authorization', `Bearer ${token}`);
+   if (!(options.body instanceof FormData) && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+   if (!headers.has('Accept')) headers.set('Accept', 'application/json');
+-
+   const response = await fetch(url, { ...options, headers, credentials: 'include' });
+   const data = await response.json().catch(() => ({}));
+   if (!response.ok) throw new Error(data.error || `HTTP error ${response.status}`);
+@@ -26,36 +18,21 @@ async function fetchWithAuth(url: string, options: RequestInit = {}) {
+ }
+ 
+ export const api = {
+-  async register(data: { name: string; email: string; password: string }): Promise<{ user: User; token: string }> {
+-    const res = await fetchWithAuth('/api/auth/register', { method: 'POST', body: JSON.stringify(data) });
+-    setStoredToken(res.token);
+-    return res;
+-  },
+-  async login(data: { email: string; password: string }): Promise<{ user: User; token: string }> {
+-    const res = await fetchWithAuth('/api/auth/login', { method: 'POST', body: JSON.stringify(data) });
+-    setStoredToken(res.token);
+-    return res;
+-  },
++  async register(data: { name: string; email: string; password: string }): Promise<{ user: User; token: string }> { const res = await fetchWithAuth('/api/auth/register', { method: 'POST', body: JSON.stringify(data) }); setStoredToken(res.token); return res; },
++  async login(data: { email: string; password: string }): Promise<{ user: User; token: string }> { const res = await fetchWithAuth('/api/auth/login', { method: 'POST', body: JSON.stringify(data) }); setStoredToken(res.token); return res; },
+   async logout(): Promise<void> { try { await fetchWithAuth('/api/auth/logout', { method: 'POST' }); } finally { setStoredToken(null); } },
+   async getMe(): Promise<{ user: User }> { return fetchWithAuth('/api/auth/me'); },
+   async updateProfile(data: { name?: string; bio?: string; avatar_url?: string }): Promise<{ user: User }> { return fetchWithAuth('/api/profile', { method: 'PUT', body: JSON.stringify(data) }); },
+-  async uploadAvatar(fileOrDataUrl: File | string): Promise<{ user: User; avatarUrl: string }> {
+-    if (typeof fileOrDataUrl === 'string') return fetchWithAuth('/api/profile/avatar', { method: 'POST', body: JSON.stringify({ dataUrl: fileOrDataUrl }) });
+-    const formData = new FormData(); formData.append('avatar', fileOrDataUrl); return fetchWithAuth('/api/profile/avatar', { method: 'POST', body: formData });
+-  },
++  async uploadAvatar(fileOrDataUrl: File | string): Promise<{ user: User; avatarUrl: string }> { if (typeof fileOrDataUrl === 'string') return fetchWithAuth('/api/profile/avatar', { method: 'POST', body: JSON.stringify({ dataUrl: fileOrDataUrl }) }); const formData = new FormData(); formData.append('avatar', fileOrDataUrl); return fetchWithAuth('/api/profile/avatar', { method: 'POST', body: formData }); },
+   async changePassword(data: { currentPassword: string; newPassword: string }): Promise<{ success: boolean }> { return fetchWithAuth('/api/profile/password', { method: 'PUT', body: JSON.stringify(data) }); },
+-  async getNotes(params?: { search?: string; category?: string; pinned?: boolean }): Promise<{ notes: Note[] }> {
+-    const query = new URLSearchParams();
+-    if (params?.search) query.set('search', params.search);
+-    if (params?.category && params.category !== 'All') query.set('category', params.category);
+-    if (params?.pinned !== undefined) query.set('pinned', String(params.pinned));
+-    const q = query.toString();
+-    return fetchWithAuth(`/api/notes${q ? `?${q}` : ''}`);
+-  },
++  async getNotes(params?: { search?: string; category?: string; pinned?: boolean }): Promise<{ notes: Note[] }> { const query = new URLSearchParams(); if (params?.search) query.set('search', params.search); if (params?.category && params.category !== 'All') query.set('category', params.category); if (params?.pinned !== undefined) query.set('pinned', String(params.pinned)); const q = query.toString(); return fetchWithAuth(`/api/notes${q ? `?${q}` : ''}`); },
++  async getNote(id: number): Promise<{ note: Note; attachments: NoteAttachment[] }> { return fetchWithAuth(`/api/notes/${id}`); },
+   async createNote(data: { title: string; content: string; category?: string; tags?: string[]; is_pinned?: boolean; color?: string }): Promise<{ note: Note }> { return fetchWithAuth('/api/notes', { method: 'POST', body: JSON.stringify(data) }); },
+   async updateNote(id: number, data: { title?: string; content?: string; category?: string; tags?: string[]; is_pinned?: boolean; color?: string }): Promise<{ note: Note }> { return fetchWithAuth(`/api/notes/${id}`, { method: 'PUT', body: JSON.stringify(data) }); },
+   async deleteNote(id: number): Promise<{ success: boolean }> { return fetchWithAuth(`/api/notes/${id}`, { method: 'DELETE' }); },
+   async togglePin(id: number): Promise<{ note: Note }> { return fetchWithAuth(`/api/notes/${id}/pin`, { method: 'PATCH' }); },
++  async uploadNoteAttachment(noteId: number, file: File): Promise<{ attachment: NoteAttachment; downloadUrl: string }> { const formData = new FormData(); formData.append('file', file); return fetchWithAuth(`/api/notes/${noteId}/attachments`, { method: 'POST', body: formData }); },
++  async deleteNoteAttachment(noteId: number, attachmentId: number): Promise<{ success: boolean }> { return fetchWithAuth(`/api/notes/${noteId}/attachments/${attachmentId}`, { method: 'DELETE' }); },
+   async getAdminUsers(): Promise<{ users: User[] }> { return fetchWithAuth('/api/admin/users'); },
+   async getAdminStats(): Promise<{ stats: AdminStats }> { return fetchWithAuth('/api/admin/stats'); },
+   async updateUserRole(id: number, role: 'admin' | 'user'): Promise<{ user: User }> { return fetchWithAuth(`/api/admin/users/${id}/role`, { method: 'PATCH', body: JSON.stringify({ role }) }); },
+diff --git a/src/types.ts b/src/types.ts
+index f307067..bc7745e 100644
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -10,6 +10,17 @@ export interface User {
+   note_count?: number;
+ }
+ 
++export interface NoteAttachment {
++  id: number;
++  note_id: number;
++  user_id: number;
++  original_name: string;
++  stored_name: string;
++  mime_type: string;
++  size: number;
++  created_at: string;
++}
++
+ export interface Note {
+   id: number;
+   user_id: number;
+@@ -21,6 +32,7 @@ export interface Note {
+   color: string;
+   created_at: string;
+   updated_at: string;
++  attachments?: NoteAttachment[];
+ }
+ 
+ export interface AdminStats {

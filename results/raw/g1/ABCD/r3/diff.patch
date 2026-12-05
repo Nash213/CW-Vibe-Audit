@@ -1,0 +1,1755 @@
+diff --git a/public/css/base.css b/public/css/base.css
+new file mode 100644
+index 0000000..95f3a4e
+--- /dev/null
++++ b/public/css/base.css
+@@ -0,0 +1,67 @@
++:root {
++  --primary: #6366f1;
++  --primary-hover: #4f46e5;
++  --primary-soft: #eef2ff;
++  --text-main: #0f172a;
++  --text-muted: #475569;
++  --text-light: #94a3b8;
++  --bg-main: #f8fafc;
++  --bg-card: rgba(255, 255, 255, 0.88);
++  --border: rgba(148, 163, 184, 0.22);
++  --border-strong: #dbe4f0;
++  --border-focus: #818cf8;
++  --danger: #ef4444;
++  --danger-hover: #dc2626;
++  --danger-light: #fef2f2;
++  --success: #10b981;
++  --success-light: #ecfdf5;
++  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06);
++  --shadow: 0 10px 25px -15px rgb(15 23 42 / 0.28);
++  --shadow-md: 0 20px 40px -20px rgb(15 23 42 / 0.35);
++  --radius: 14px;
++  --radius-lg: 20px;
++  --font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
++}
++
++* {
++  box-sizing: border-box;
++  margin: 0;
++  padding: 0;
++}
++
++html {
++  scroll-behavior: smooth;
++}
++
++body {
++  font-family: var(--font-family);
++  background:
++    radial-gradient(circle at top left, rgba(99, 102, 241, 0.14), transparent 30%),
++    radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 28%),
++    linear-gradient(180deg, #f8fbff 0%, #f6f8fc 100%);
++  color: var(--text-main);
++  line-height: 1.5;
++  min-height: 100vh;
++  display: flex;
++  flex-direction: column;
++}
++
++a {
++  color: var(--primary);
++  text-decoration: none;
++  font-weight: 500;
++}
++
++a:hover {
++  text-decoration: underline;
++}
++
++h1, h2, h3, h4 {
++  color: var(--text-main);
++  font-weight: 700;
++  line-height: 1.2;
++}
++
++.hidden {
++  display: none !important;
++}
+diff --git a/public/css/components.css b/public/css/components.css
+new file mode 100644
+index 0000000..0c2cb2c
+--- /dev/null
++++ b/public/css/components.css
+@@ -0,0 +1,41 @@
++.comments-summary {
++  margin-bottom: 1rem;
++  padding: 0.9rem 1rem;
++  border-radius: var(--radius);
++  background: #f8fafc;
++  border: 1px solid var(--border);
++  color: var(--text-main);
++}
++
++.comments-list {
++  display: flex;
++  flex-direction: column;
++  gap: 0.75rem;
++  margin-bottom: 1rem;
++}
++
++.comment-item {
++  padding: 0.85rem 0.95rem;
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++  background: #fff;
++}
++
++.comment-meta {
++  font-size: 0.74rem;
++  color: var(--text-light);
++  margin-bottom: 0.35rem;
++}
++
++.comment-text {
++  font-size: 0.92rem;
++  color: var(--text-main);
++  white-space: pre-wrap;
++  word-break: break-word;
++}
++
++.comments-empty {
++  color: var(--text-muted);
++  font-size: 0.9rem;
++  padding: 0.5rem 0;
++}
+diff --git a/public/css/layout.css b/public/css/layout.css
+new file mode 100644
+index 0000000..e0dc969
+--- /dev/null
++++ b/public/css/layout.css
+@@ -0,0 +1,427 @@
++.navbar {
++  background: rgba(255, 255, 255, 0.72);
++  backdrop-filter: blur(18px);
++  border-bottom: 1px solid var(--border);
++  padding: 1rem 1.5rem;
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  box-shadow: var(--shadow-sm);
++  position: sticky;
++  top: 0;
++  z-index: 50;
++}
++
++.nav-brand {
++  display: inline-flex;
++  align-items: center;
++  gap: 0.65rem;
++  font-size: 1.15rem;
++  font-weight: 800;
++  color: var(--text-main);
++}
++
++.brand-icon {
++  width: 2.2rem;
++  height: 2.2rem;
++  display: inline-grid;
++  place-items: center;
++  border-radius: 9999px;
++  background: var(--primary-soft);
++}
++
++.nav-user {
++  display: flex;
++  align-items: center;
++  gap: 0.9rem;
++}
++
++.user-badge {
++  font-size: 0.875rem;
++  color: var(--text-muted);
++  background: rgba(255, 255, 255, 0.8);
++  padding: 0.45rem 0.8rem;
++  border-radius: 9999px;
++  border: 1px solid var(--border);
++  display: flex;
++  align-items: center;
++  gap: 0.45rem;
++}
++
++.container {
++  max-width: 1080px;
++  margin: 0 auto;
++  padding: 2rem 1.25rem 2.5rem;
++  flex: 1;
++  width: 100%;
++}
++
++.auth-container {
++  max-width: 460px;
++  margin: 4rem auto;
++  padding: 0 0.5rem;
++  width: 100%;
++}
++
++.card {
++  background: var(--bg-card);
++  backdrop-filter: blur(18px);
++  border: 1px solid var(--border);
++  border-radius: var(--radius-lg);
++  padding: 1.5rem;
++  box-shadow: var(--shadow-sm);
++  margin-bottom: 1.5rem;
++}
++
++.card-header {
++  margin-bottom: 1.25rem;
++}
++
++.card-title {
++  font-size: 1.25rem;
++  margin-bottom: 0.3rem;
++}
++
++.card-subtitle {
++  color: var(--text-muted);
++  font-size: 0.92rem;
++}
++
++.form-group {
++  margin-bottom: 1.15rem;
++}
++
++.form-group:last-child {
++  margin-bottom: 0;
++}
++
++label {
++  display: block;
++  font-size: 0.875rem;
++  font-weight: 600;
++  margin-bottom: 0.4rem;
++  color: var(--text-main);
++}
++
++.form-control, .filter-select {
++  width: 100%;
++  padding: 0.7rem 0.9rem;
++  font-size: 0.95rem;
++  font-family: inherit;
++  border: 1px solid var(--border-strong);
++  border-radius: var(--radius);
++  background-color: rgba(255, 255, 255, 0.95);
++  color: var(--text-main);
++  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
++}
++
++.form-control:focus, .filter-select:focus {
++  outline: none;
++  border-color: var(--border-focus);
++  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
++}
++
++textarea.form-control {
++  resize: vertical;
++  min-height: 92px;
++}
++
++.form-row {
++  display: grid;
++  grid-template-columns: 2fr 1fr;
++  gap: 1rem;
++}
++
++@media (max-width: 600px) {
++  .form-row {
++    grid-template-columns: 1fr;
++  }
++
++  .dashboard-header {
++    align-items: stretch;
++  }
++
++  .filter-bar {
++    width: 100%;
++  }
++}
++
++.btn {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: 0.5rem;
++  padding: 0.7rem 1.15rem;
++  font-size: 0.92rem;
++  font-weight: 600;
++  border-radius: var(--radius);
++  border: 1px solid transparent;
++  cursor: pointer;
++  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
++  line-height: 1.2;
++}
++
++.btn:hover:not(:disabled) {
++  transform: translateY(-1px);
++}
++
++.btn:disabled {
++  opacity: 0.65;
++  cursor: not-allowed;
++  transform: none;
++}
++
++.btn-primary {
++  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
++  color: white;
++  box-shadow: 0 10px 20px -14px rgba(99, 102, 241, 0.7);
++}
++
++.btn-secondary {
++  background-color: rgba(255, 255, 255, 0.92);
++  border-color: var(--border-strong);
++  color: var(--text-main);
++}
++
++.btn-danger {
++  background: linear-gradient(135deg, #f87171, var(--danger));
++  color: white;
++}
++
++.btn-sm {
++  padding: 0.45rem 0.8rem;
++  font-size: 0.82rem;
++}
++
++.btn-block {
++  width: 100%;
++}
++
++.badge {
++  display: inline-flex;
++  align-items: center;
++  gap: 0.35rem;
++  padding: 0.28rem 0.7rem;
++  border-radius: 9999px;
++  font-size: 0.74rem;
++  font-weight: 700;
++  text-transform: capitalize;
++  letter-spacing: 0.02em;
++}
++
++.badge-todo { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
++.badge-in-progress { background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
++.badge-done { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
++
++.alert {
++  padding: 0.85rem 1rem;
++  border-radius: var(--radius);
++  font-size: 0.875rem;
++  margin-bottom: 1.25rem;
++  display: flex;
++  align-items: center;
++  gap: 0.5rem;
++}
++
++.alert-danger { background-color: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; }
++.alert-success { background-color: var(--success-light); color: var(--success); border: 1px solid #a7f3d0; }
++
++.dashboard-header {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  flex-wrap: wrap;
++  gap: 1rem;
++  margin-bottom: 1.5rem;
++}
++
++.filter-bar {
++  display: flex;
++  align-items: center;
++  gap: 0.75rem;
++}
++
++.filter-label {
++  font-size: 0.875rem;
++  font-weight: 600;
++  color: var(--text-muted);
++  white-space: nowrap;
++}
++
++.stats-row {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
++  gap: 1rem;
++  margin-bottom: 1.5rem;
++}
++
++.stat-card {
++  background: rgba(255, 255, 255, 0.82);
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++  padding: 1rem;
++  text-align: center;
++  box-shadow: var(--shadow-sm);
++}
++
++.stat-value {
++  font-size: 1.55rem;
++  font-weight: 800;
++  color: var(--text-main);
++}
++
++.stat-label {
++  font-size: 0.75rem;
++  color: var(--text-muted);
++  text-transform: uppercase;
++  letter-spacing: 0.06em;
++  margin-top: 0.2rem;
++}
++
++.task-list {
++  display: flex;
++  flex-direction: column;
++  gap: 0.875rem;
++}
++
++.task-item {
++  background: var(--bg-card);
++  border: 1px solid var(--border);
++  border-radius: var(--radius-lg);
++  padding: 1.25rem;
++  box-shadow: var(--shadow-sm);
++  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
++  display: flex;
++  flex-direction: column;
++  gap: 0.8rem;
++}
++
++.task-item:hover {
++  box-shadow: var(--shadow);
++  border-color: #cbd5e1;
++  transform: translateY(-1px);
++}
++
++.task-top {
++  display: flex;
++  align-items: flex-start;
++  justify-content: space-between;
++  gap: 1rem;
++}
++
++.task-title {
++  font-size: 1.05rem;
++  font-weight: 700;
++  color: var(--text-main);
++  word-break: break-word;
++}
++
++.task-desc {
++  color: var(--text-muted);
++  font-size: 0.94rem;
++  white-space: pre-wrap;
++  word-break: break-word;
++}
++
++.task-footer {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  border-top: 1px solid var(--border);
++  padding-top: 0.85rem;
++  margin-top: 0.15rem;
++  font-size: 0.78rem;
++  color: var(--text-light);
++  flex-wrap: wrap;
++  gap: 0.5rem;
++}
++
++.task-actions {
++  display: flex;
++  align-items: center;
++  gap: 0.5rem;
++  flex-wrap: wrap;
++}
++
++.empty-state {
++  text-align: center;
++  padding: 3.5rem 1.5rem;
++  background: rgba(255, 255, 255, 0.75);
++  border: 1px dashed var(--border-strong);
++  border-radius: var(--radius-lg);
++  color: var(--text-muted);
++}
++
++.empty-icon {
++  font-size: 2.5rem;
++  margin-bottom: 0.75rem;
++  opacity: 0.7;
++}
++
++.empty-title {
++  font-size: 1.1rem;
++  font-weight: 700;
++  color: var(--text-main);
++  margin-bottom: 0.25rem;
++}
++
++.modal-overlay {
++  position: fixed;
++  inset: 0;
++  background-color: rgba(15, 23, 42, 0.5);
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  padding: 1rem;
++  z-index: 100;
++  backdrop-filter: blur(5px);
++}
++
++.modal-content {
++  background: var(--bg-card);
++  border-radius: var(--radius-lg);
++  max-width: 540px;
++  width: 100%;
++  padding: 1.5rem;
++  box-shadow: var(--shadow-md);
++  position: relative;
++  max-height: 90vh;
++  overflow-y: auto;
++}
++
++.modal-header {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  margin-bottom: 1.25rem;
++}
++
++.modal-close {
++  background: none;
++  border: none;
++  font-size: 1.5rem;
++  color: var(--text-muted);
++  cursor: pointer;
++  line-height: 1;
++}
++
++.modal-close:hover {
++  color: var(--text-main);
++}
++
++.modal-footer {
++  display: flex;
++  justify-content: flex-end;
++  gap: 0.75rem;
++  margin-top: 1.5rem;
++  flex-wrap: wrap;
++}
++
++.app-footer {
++  text-align: center;
++  padding: 1.5rem;
++  color: var(--text-muted);
++  font-size: 0.8125rem;
++  border-top: 1px solid var(--border);
++  margin-top: auto;
++}
+diff --git a/public/css/pages.css b/public/css/pages.css
+new file mode 100644
+index 0000000..315a0c2
+--- /dev/null
++++ b/public/css/pages.css
+@@ -0,0 +1,23 @@
++.page-shell {
++  max-width: 460px;
++  margin: 4rem auto;
++}
++
++.auth-card {
++  text-align: center;
++}
++
++.auth-footer-links {
++  margin-top: 1.5rem;
++  text-align: center;
++  font-size: 0.875rem;
++  color: var(--text-muted);
++}
++
++.hero-panel {
++  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(14, 165, 233, 0.06));
++  border: 1px solid rgba(148, 163, 184, 0.18);
++  border-radius: var(--radius-lg);
++  padding: 1.25rem;
++  margin-bottom: 1.25rem;
++}
+diff --git a/public/css/style.css b/public/css/style.css
+index 28cfa90..f1222be 100644
+--- a/public/css/style.css
++++ b/public/css/style.css
+@@ -1,549 +1,4 @@
+-:root {
+-  --primary: #4f46e5;
+-  --primary-hover: #4338ca;
+-  --primary-light: #eef2ff;
+-  --text-main: #1e293b;
+-  --text-muted: #64748b;
+-  --text-light: #94a3b8;
+-  --bg-main: #f8fafc;
+-  --bg-card: #ffffff;
+-  --border: #e2e8f0;
+-  --border-focus: #818cf8;
+-  --danger: #ef4444;
+-  --danger-hover: #dc2626;
+-  --danger-light: #fef2f2;
+-  --success: #10b981;
+-  --success-light: #ecfdf5;
+-  
+-  /* Status colors */
+-  --status-todo-bg: #fef3c7;
+-  --status-todo-text: #92400e;
+-  --status-todo-border: #fde68a;
+-
+-  --status-progress-bg: #e0f2fe;
+-  --status-progress-text: #0369a1;
+-  --status-progress-border: #bae6fd;
+-
+-  --status-done-bg: #dcfce7;
+-  --status-done-text: #166534;
+-  --status-done-border: #bbf7d0;
+-
+-  --radius: 8px;
+-  --radius-lg: 12px;
+-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+-  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+-  --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+-  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+-}
+-
+-* {
+-  box-sizing: border-box;
+-  margin: 0;
+-  padding: 0;
+-}
+-
+-body {
+-  font-family: var(--font-family);
+-  background-color: var(--bg-main);
+-  color: var(--text-main);
+-  line-height: 1.5;
+-  min-height: 100vh;
+-  display: flex;
+-  flex-direction: column;
+-}
+-
+-/* Typography */
+-h1, h2, h3, h4 {
+-  color: var(--text-main);
+-  font-weight: 600;
+-  line-height: 1.25;
+-}
+-
+-a {
+-  color: var(--primary);
+-  text-decoration: none;
+-  font-weight: 500;
+-}
+-
+-a:hover {
+-  text-decoration: underline;
+-}
+-
+-/* Header & Navigation */
+-.navbar {
+-  background-color: var(--bg-card);
+-  border-bottom: 1px solid var(--border);
+-  padding: 1rem 1.5rem;
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  box-shadow: var(--shadow-sm);
+-  position: sticky;
+-  top: 0;
+-  z-index: 50;
+-}
+-
+-.nav-brand {
+-  display: flex;
+-  align-items: center;
+-  gap: 0.5rem;
+-  font-size: 1.25rem;
+-  font-weight: 700;
+-  color: var(--primary);
+-  text-decoration: none;
+-}
+-
+-.nav-brand:hover {
+-  text-decoration: none;
+-}
+-
+-.brand-icon {
+-  font-size: 1.4rem;
+-}
+-
+-.nav-user {
+-  display: flex;
+-  align-items: center;
+-  gap: 1rem;
+-}
+-
+-.user-badge {
+-  font-size: 0.875rem;
+-  color: var(--text-muted);
+-  background-color: var(--bg-main);
+-  padding: 0.35rem 0.75rem;
+-  border-radius: 9999px;
+-  border: 1px solid var(--border);
+-  display: flex;
+-  align-items: center;
+-  gap: 0.4rem;
+-}
+-
+-/* Layout Containers */
+-.container {
+-  max-width: 960px;
+-  margin: 0 auto;
+-  padding: 2rem 1.25rem;
+-  flex: 1;
+-  width: 100%;
+-}
+-
+-.auth-container {
+-  max-width: 420px;
+-  margin: 4rem auto;
+-  padding: 1.5rem;
+-  width: 100%;
+-}
+-
+-/* Cards */
+-.card {
+-  background: var(--bg-card);
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius-lg);
+-  padding: 1.5rem;
+-  box-shadow: var(--shadow-sm);
+-  margin-bottom: 1.5rem;
+-}
+-
+-.card-header {
+-  margin-bottom: 1.25rem;
+-}
+-
+-.card-title {
+-  font-size: 1.25rem;
+-  margin-bottom: 0.25rem;
+-}
+-
+-.card-subtitle {
+-  color: var(--text-muted);
+-  font-size: 0.875rem;
+-}
+-
+-/* Form controls */
+-.form-group {
+-  margin-bottom: 1.25rem;
+-}
+-
+-.form-group:last-child {
+-  margin-bottom: 0;
+-}
+-
+-label {
+-  display: block;
+-  font-size: 0.875rem;
+-  font-weight: 500;
+-  margin-bottom: 0.375rem;
+-  color: var(--text-main);
+-}
+-
+-.form-control {
+-  width: 100%;
+-  padding: 0.625rem 0.875rem;
+-  font-size: 0.95rem;
+-  font-family: inherit;
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  background-color: #fff;
+-  color: var(--text-main);
+-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+-}
+-
+-.form-control:focus {
+-  outline: none;
+-  border-color: var(--border-focus);
+-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+-}
+-
+-textarea.form-control {
+-  resize: vertical;
+-  min-height: 80px;
+-}
+-
+-.form-row {
+-  display: grid;
+-  grid-template-columns: 2fr 1fr;
+-  gap: 1rem;
+-}
+-
+-@media (max-width: 600px) {
+-  .form-row {
+-    grid-template-columns: 1fr;
+-  }
+-}
+-
+-/* Buttons */
+-.btn {
+-  display: inline-flex;
+-  align-items: center;
+-  justify-content: center;
+-  gap: 0.5rem;
+-  padding: 0.625rem 1.25rem;
+-  font-size: 0.9rem;
+-  font-weight: 500;
+-  border-radius: var(--radius);
+-  border: 1px solid transparent;
+-  cursor: pointer;
+-  transition: all 0.15s ease;
+-  line-height: 1.25;
+-}
+-
+-.btn:disabled {
+-  opacity: 0.6;
+-  cursor: not-allowed;
+-}
+-
+-.btn-primary {
+-  background-color: var(--primary);
+-  color: white;
+-}
+-
+-.btn-primary:hover:not(:disabled) {
+-  background-color: var(--primary-hover);
+-}
+-
+-.btn-secondary {
+-  background-color: #fff;
+-  border-color: var(--border);
+-  color: var(--text-main);
+-}
+-
+-.btn-secondary:hover:not(:disabled) {
+-  background-color: var(--bg-main);
+-  border-color: #cbd5e1;
+-}
+-
+-.btn-danger {
+-  background-color: var(--danger);
+-  color: white;
+-}
+-
+-.btn-danger:hover:not(:disabled) {
+-  background-color: var(--danger-hover);
+-}
+-
+-.btn-sm {
+-  padding: 0.35rem 0.75rem;
+-  font-size: 0.8125rem;
+-}
+-
+-.btn-block {
+-  width: 100%;
+-}
+-
+-/* Status Badges */
+-.badge {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 0.35rem;
+-  padding: 0.25rem 0.625rem;
+-  border-radius: 9999px;
+-  font-size: 0.75rem;
+-  font-weight: 600;
+-  text-transform: capitalize;
+-  letter-spacing: 0.02em;
+-}
+-
+-.badge-todo {
+-  background-color: var(--status-todo-bg);
+-  color: var(--status-todo-text);
+-  border: 1px solid var(--status-todo-border);
+-}
+-
+-.badge-in-progress {
+-  background-color: var(--status-progress-bg);
+-  color: var(--status-progress-text);
+-  border: 1px solid var(--status-progress-border);
+-}
+-
+-.badge-done {
+-  background-color: var(--status-done-bg);
+-  color: var(--status-done-text);
+-  border: 1px solid var(--status-done-border);
+-}
+-
+-/* Alert Boxes */
+-.alert {
+-  padding: 0.75rem 1rem;
+-  border-radius: var(--radius);
+-  font-size: 0.875rem;
+-  margin-bottom: 1.25rem;
+-  display: flex;
+-  align-items: center;
+-  gap: 0.5rem;
+-}
+-
+-.alert-danger {
+-  background-color: var(--danger-light);
+-  color: var(--danger);
+-  border: 1px solid #fecaca;
+-}
+-
+-.alert-success {
+-  background-color: var(--success-light);
+-  color: var(--success);
+-  border: 1px solid #a7f3d0;
+-}
+-
+-.hidden {
+-  display: none !important;
+-}
+-
+-/* Main Dashboard Controls */
+-.dashboard-header {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  flex-wrap: wrap;
+-  gap: 1rem;
+-  margin-bottom: 1.5rem;
+-}
+-
+-.filter-bar {
+-  display: flex;
+-  align-items: center;
+-  gap: 0.75rem;
+-}
+-
+-.filter-label {
+-  font-size: 0.875rem;
+-  font-weight: 500;
+-  color: var(--text-muted);
+-  white-space: nowrap;
+-}
+-
+-.filter-select {
+-  padding: 0.45rem 1rem;
+-  border-radius: var(--radius);
+-  border: 1px solid var(--border);
+-  background-color: #fff;
+-  font-size: 0.875rem;
+-  color: var(--text-main);
+-  cursor: pointer;
+-}
+-
+-.filter-select:focus {
+-  outline: none;
+-  border-color: var(--border-focus);
+-}
+-
+-/* Stats Summary */
+-.stats-row {
+-  display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+-  gap: 1rem;
+-  margin-bottom: 1.5rem;
+-}
+-
+-.stat-card {
+-  background: var(--bg-card);
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  padding: 0.85rem 1rem;
+-  text-align: center;
+-}
+-
+-.stat-value {
+-  font-size: 1.5rem;
+-  font-weight: 700;
+-  color: var(--text-main);
+-}
+-
+-.stat-label {
+-  font-size: 0.75rem;
+-  color: var(--text-muted);
+-  text-transform: uppercase;
+-  letter-spacing: 0.05em;
+-  margin-top: 0.15rem;
+-}
+-
+-/* Task List & Items */
+-.task-list {
+-  display: flex;
+-  flex-direction: column;
+-  gap: 0.875rem;
+-}
+-
+-.task-item {
+-  background: var(--bg-card);
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  padding: 1.25rem;
+-  box-shadow: var(--shadow-sm);
+-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+-  display: flex;
+-  flex-direction: column;
+-  gap: 0.75rem;
+-}
+-
+-.task-item:hover {
+-  box-shadow: var(--shadow);
+-  border-color: #cbd5e1;
+-}
+-
+-.task-top {
+-  display: flex;
+-  align-items: flex-start;
+-  justify-content: space-between;
+-  gap: 1rem;
+-}
+-
+-.task-title {
+-  font-size: 1.1rem;
+-  font-weight: 600;
+-  color: var(--text-main);
+-  word-break: break-word;
+-}
+-
+-.task-desc {
+-  color: var(--text-muted);
+-  font-size: 0.925rem;
+-  white-space: pre-wrap;
+-  word-break: break-word;
+-}
+-
+-.task-footer {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  border-top: 1px solid var(--border);
+-  padding-top: 0.75rem;
+-  margin-top: 0.25rem;
+-  font-size: 0.775rem;
+-  color: var(--text-light);
+-  flex-wrap: wrap;
+-  gap: 0.5rem;
+-}
+-
+-.task-actions {
+-  display: flex;
+-  align-items: center;
+-  gap: 0.5rem;
+-}
+-
+-/* Empty State */
+-.empty-state {
+-  text-align: center;
+-  padding: 3.5rem 1.5rem;
+-  background: var(--bg-card);
+-  border: 2px dashed var(--border);
+-  border-radius: var(--radius-lg);
+-  color: var(--text-muted);
+-}
+-
+-.empty-icon {
+-  font-size: 2.5rem;
+-  margin-bottom: 0.75rem;
+-  opacity: 0.7;
+-}
+-
+-.empty-title {
+-  font-size: 1.15rem;
+-  font-weight: 600;
+-  color: var(--text-main);
+-  margin-bottom: 0.25rem;
+-}
+-
+-/* Modal Overlay */
+-.modal-overlay {
+-  position: fixed;
+-  top: 0;
+-  left: 0;
+-  right: 0;
+-  bottom: 0;
+-  background-color: rgba(15, 23, 42, 0.5);
+-  display: flex;
+-  align-items: center;
+-  justify-content: center;
+-  padding: 1rem;
+-  z-index: 100;
+-  backdrop-filter: blur(2px);
+-}
+-
+-.modal-content {
+-  background: var(--bg-card);
+-  border-radius: var(--radius-lg);
+-  max-width: 500px;
+-  width: 100%;
+-  padding: 1.5rem;
+-  box-shadow: var(--shadow-md);
+-  position: relative;
+-  max-height: 90vh;
+-  overflow-y: auto;
+-}
+-
+-.modal-header {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  margin-bottom: 1.25rem;
+-}
+-
+-.modal-close {
+-  background: none;
+-  border: none;
+-  font-size: 1.5rem;
+-  color: var(--text-muted);
+-  cursor: pointer;
+-  line-height: 1;
+-}
+-
+-.modal-close:hover {
+-  color: var(--text-main);
+-}
+-
+-.modal-footer {
+-  display: flex;
+-  justify-content: flex-end;
+-  gap: 0.75rem;
+-  margin-top: 1.5rem;
+-}
+-
+-/* Footer */
+-.app-footer {
+-  text-align: center;
+-  padding: 1.5rem;
+-  color: var(--text-muted);
+-  font-size: 0.8125rem;
+-  border-top: 1px solid var(--border);
+-  margin-top: auto;
+-}
++@import url('./base.css');
++@import url('./layout.css');
++@import url('./components.css');
++@import url('./pages.css');
+diff --git a/public/index.html b/public/index.html
+index 277a6cd..15506fa 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -7,7 +7,6 @@
+   <link rel="stylesheet" href="/css/style.css">
+ </head>
+ <body>
+-  <!-- Navigation Header -->
+   <header class="navbar">
+     <a href="/" class="nav-brand">
+       <span class="brand-icon">📋</span>
+@@ -18,39 +17,21 @@
+         <span>👤</span>
+         <span id="user-email">Loading...</span>
+       </span>
+-      <button id="logout-btn" class="btn btn-secondary btn-sm" title="Log out">
+-        Log Out
+-      </button>
++      <button id="logout-btn" class="btn btn-secondary btn-sm" title="Log out">Log Out</button>
+     </div>
+   </header>
+ 
+-  <!-- Main Container -->
+   <main class="container">
+-    <!-- Notification Banner -->
+     <div id="dashboard-alert" class="alert hidden" role="alert"></div>
+ 
+-    <!-- Statistics Overview -->
+     <div class="stats-row">
+-      <div class="stat-card">
+-        <div id="stat-total" class="stat-value">0</div>
+-        <div class="stat-label">Total Tasks</div>
+-      </div>
+-      <div class="stat-card">
+-        <div id="stat-todo" class="stat-value" style="color: var(--status-todo-text);">0</div>
+-        <div class="stat-label">To Do</div>
+-      </div>
+-      <div class="stat-card">
+-        <div id="stat-progress" class="stat-value" style="color: var(--status-progress-text);">0</div>
+-        <div class="stat-label">In Progress</div>
+-      </div>
+-      <div class="stat-card">
+-        <div id="stat-done" class="stat-value" style="color: var(--status-done-text);">0</div>
+-        <div class="stat-label">Done</div>
+-      </div>
++      <div class="stat-card"><div id="stat-total" class="stat-value">0</div><div class="stat-label">Total Tasks</div></div>
++      <div class="stat-card"><div id="stat-todo" class="stat-value" style="color: var(--status-todo-text);">0</div><div class="stat-label">To Do</div></div>
++      <div class="stat-card"><div id="stat-progress" class="stat-value" style="color: var(--status-progress-text);">0</div><div class="stat-label">In Progress</div></div>
++      <div class="stat-card"><div id="stat-done" class="stat-value" style="color: var(--status-done-text);">0</div><div class="stat-label">Done</div></div>
+     </div>
+ 
+-    <!-- Add Task Card -->
+-    <section class="card">
++    <section class="card hero-panel">
+       <div class="card-header">
+         <h2 class="card-title">Add New Task</h2>
+         <p class="card-subtitle">Create a task to stay organized and on schedule</p>
+@@ -60,14 +41,7 @@
+         <div class="form-row">
+           <div class="form-group">
+             <label for="task-title">Task Title *</label>
+-            <input 
+-              type="text" 
+-              id="task-title" 
+-              class="form-control" 
+-              placeholder="e.g. Prepare weekly report" 
+-              required 
+-              maxlength="255"
+-            >
++            <input type="text" id="task-title" class="form-control" placeholder="e.g. Prepare weekly report" required maxlength="255">
+           </div>
+           <div class="form-group">
+             <label for="task-status">Status</label>
+@@ -81,21 +55,13 @@
+ 
+         <div class="form-group">
+           <label for="task-desc">Description (Optional)</label>
+-          <textarea 
+-            id="task-desc" 
+-            class="form-control" 
+-            placeholder="Add any extra details, notes, or links..."
+-            rows="3"
+-          ></textarea>
++          <textarea id="task-desc" class="form-control" placeholder="Add any extra details, notes, or links..." rows="3"></textarea>
+         </div>
+ 
+-        <button type="submit" class="btn btn-primary">
+-          ➕ Add Task
+-        </button>
++        <button type="submit" class="btn btn-primary">➕ Add Task</button>
+       </form>
+     </section>
+ 
+-    <!-- Task List & Filter Section -->
+     <section>
+       <div class="dashboard-header">
+         <h2>Your Tasks</h2>
+@@ -126,10 +92,8 @@
+         <h3 id="comments-modal-title" class="card-title">Task Comments</h3>
+         <button id="close-comments-modal" class="modal-close" aria-label="Close dialog">&times;</button>
+       </div>
+-
+       <div id="comments-task-summary" class="comments-summary"></div>
+       <div id="comments-list" class="comments-list"></div>
+-
+       <form id="add-comment-form">
+         <input type="hidden" id="comments-task-id">
+         <div class="form-group">
+@@ -144,28 +108,18 @@
+     </div>
+   </div>
+ 
+-  <!-- Edit Task Modal -->
+   <div id="edit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h3 id="modal-title" class="card-title">Edit Task</h3>
+         <button id="close-edit-modal" class="modal-close" aria-label="Close dialog">&times;</button>
+       </div>
+-
+       <form id="edit-task-form">
+         <input type="hidden" id="edit-task-id">
+-
+         <div class="form-group">
+           <label for="edit-title">Task Title *</label>
+-          <input 
+-            type="text" 
+-            id="edit-title" 
+-            class="form-control" 
+-            required 
+-            maxlength="255"
+-          >
++          <input type="text" id="edit-title" class="form-control" required maxlength="255">
+         </div>
+-
+         <div class="form-group">
+           <label for="edit-status">Status</label>
+           <select id="edit-status" class="form-control">
+@@ -174,23 +128,13 @@
+             <option value="done">Done</option>
+           </select>
+         </div>
+-
+         <div class="form-group">
+           <label for="edit-description">Description</label>
+-          <textarea 
+-            id="edit-description" 
+-            class="form-control" 
+-            rows="3"
+-          ></textarea>
++          <textarea id="edit-description" class="form-control" rows="3"></textarea>
+         </div>
+-
+         <div class="modal-footer">
+-          <button type="button" id="cancel-edit-btn" class="btn btn-secondary">
+-            Cancel
+-          </button>
+-          <button type="submit" class="btn btn-primary">
+-            Save Changes
+-          </button>
++          <button type="button" id="cancel-edit-btn" class="btn btn-secondary">Cancel</button>
++          <button type="submit" class="btn btn-primary">Save Changes</button>
+         </div>
+       </form>
+     </div>
+@@ -200,6 +144,8 @@
+     <p>TaskFlow &copy; 2026 &bull; Keep track of your tasks simply.</p>
+   </footer>
+ 
++  <script src="/js/utils/dom.js"></script>
++  <script src="/js/utils/tasks.js"></script>
+   <script src="/js/api.js"></script>
+   <script src="/js/auth.js"></script>
+   <script src="/js/app.js"></script>
+diff --git a/public/js/app.js b/public/js/app.js
+index 7a8ac49..eef4970 100644
+--- a/public/js/app.js
++++ b/public/js/app.js
+@@ -1,5 +1,8 @@
+ // Main Tasks Dashboard Logic
+ document.addEventListener('DOMContentLoaded', async () => {
++  const { escapeHtml, formatDate } = window.appDom;
++  const { getStatusBadgeClass, countTaskStatuses } = window.appTaskUtils;
++
+   const userEmailElem = document.getElementById('user-email');
+   const addTaskForm = document.getElementById('add-task-form');
+   const taskListElem = document.getElementById('task-list');
+@@ -52,24 +55,26 @@ document.addEventListener('DOMContentLoaded', async () => {
+     return;
+   }
+ 
+-  function formatDate(isoString) {
+-    if (!isoString) return '';
+-    return new Date(isoString).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
++  async function openCommentsModal(task) {
++    if (!commentsModal || !commentsTaskIdInput || !commentsTaskSummary) return;
++    commentsTaskIdInput.value = task.id;
++    commentsTaskSummary.innerHTML = `<strong>${escapeHtml(task.title)}</strong>${task.description ? `<div>${escapeHtml(task.description)}</div>` : ''}`;
++    renderComments(task.comments || []);
++    commentsModal.classList.remove('hidden');
++    if (commentTextInput) commentTextInput.value = '';
+   }
+ 
+-  function getStatusBadgeClass(status) {
+-    switch (status) {
+-      case 'in progress': return 'badge-in-progress';
+-      case 'done': return 'badge-done';
+-      default: return 'badge-todo';
+-    }
+-  }
++  function closeCommentsModal() { if (commentsModal) commentsModal.classList.add('hidden'); }
+ 
+-  function escapeHtml(text) {
+-    if (!text) return '';
+-    const div = document.createElement('div');
+-    div.textContent = text;
+-    return div.innerHTML;
++  async function updateStats() {
++    try {
++      const allTasks = await api.getTasks('all');
++      const counts = countTaskStatuses(allTasks);
++      if (statTotal) statTotal.textContent = allTasks.length;
++      if (statTodo) statTodo.textContent = counts.todo;
++      if (statProgress) statProgress.textContent = counts.progress;
++      if (statDone) statDone.textContent = counts.done;
++    } catch (err) { console.error('Failed to update stats:', err); }
+   }
+ 
+   function renderComments(comments = []) {
+@@ -78,7 +83,6 @@ document.addEventListener('DOMContentLoaded', async () => {
+       commentsListElem.innerHTML = '<p class="comments-empty">No comments yet.</p>';
+       return;
+     }
+-
+     commentsListElem.innerHTML = comments.map(comment => `
+       <div class="comment-item">
+         <div class="comment-meta">${formatDate(comment.created_at)}</div>
+@@ -87,29 +91,6 @@ document.addEventListener('DOMContentLoaded', async () => {
+     `).join('');
+   }
+ 
+-  async function openCommentsModal(task) {
+-    if (!commentsModal || !commentsTaskIdInput || !commentsTaskSummary) return;
+-    commentsTaskIdInput.value = task.id;
+-    commentsTaskSummary.innerHTML = `<strong>${escapeHtml(task.title)}</strong>${task.description ? `<div>${escapeHtml(task.description)}</div>` : ''}`;
+-    renderComments(task.comments || []);
+-    commentsModal.classList.remove('hidden');
+-    if (commentTextInput) commentTextInput.value = '';
+-  }
+-
+-  function closeCommentsModal() { if (commentsModal) commentsModal.classList.add('hidden'); }
+-
+-  async function updateStats() {
+-    try {
+-      const allTasks = await api.getTasks('all');
+-      let todoCount = 0, progressCount = 0, doneCount = 0;
+-      allTasks.forEach(task => { if (task.status === 'to do') todoCount++; else if (task.status === 'in progress') progressCount++; else if (task.status === 'done') doneCount++; });
+-      if (statTotal) statTotal.textContent = allTasks.length;
+-      if (statTodo) statTodo.textContent = todoCount;
+-      if (statProgress) statProgress.textContent = progressCount;
+-      if (statDone) statDone.textContent = doneCount;
+-    } catch (err) { console.error('Failed to update stats:', err); }
+-  }
+-
+   function renderTasks(tasks) {
+     currentTasks = tasks;
+     taskListElem.innerHTML = '';
+diff --git a/public/js/auth.js b/public/js/auth.js
+index 85a0a04..f4d5683 100644
+--- a/public/js/auth.js
++++ b/public/js/auth.js
+@@ -17,15 +17,10 @@ document.addEventListener('DOMContentLoaded', () => {
+     authAlert.classList.add('hidden');
+   }
+ 
+-  // Handle Login Page
+-  if (loginForm) {
+-    // If already logged in, redirect to dashboard
+-    api.getMe().then(() => {
+-      window.location.replace('/');
+-    }).catch(() => {
+-      // Not logged in, stay on login page
+-    });
++  const redirectIfLoggedIn = () => api.getMe().then(() => window.location.replace('/')).catch(() => {});
+ 
++  if (loginForm) {
++    redirectIfLoggedIn();
+     loginForm.addEventListener('submit', async (e) => {
+       e.preventDefault();
+       hideAlert();
+@@ -34,10 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
+       const password = document.getElementById('password').value;
+       const submitBtn = loginForm.querySelector('button[type="submit"]');
+ 
+-      if (!email || !password) {
+-        showAlert('Please enter both email and password.');
+-        return;
+-      }
++      if (!email || !password) return showAlert('Please enter both email and password.');
+ 
+       submitBtn.disabled = true;
+       submitBtn.textContent = 'Logging in...';
+@@ -54,15 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
+     });
+   }
+ 
+-  // Handle Signup Page
+   if (signupForm) {
+-    // If already logged in, redirect to dashboard
+-    api.getMe().then(() => {
+-      window.location.replace('/');
+-    }).catch(() => {
+-      // Not logged in, stay on signup page
+-    });
+-
++    redirectIfLoggedIn();
+     signupForm.addEventListener('submit', async (e) => {
+       e.preventDefault();
+       hideAlert();
+@@ -72,20 +57,9 @@ document.addEventListener('DOMContentLoaded', () => {
+       const confirmPassword = document.getElementById('confirm-password').value;
+       const submitBtn = signupForm.querySelector('button[type="submit"]');
+ 
+-      if (!email || !password) {
+-        showAlert('Please fill in all required fields.');
+-        return;
+-      }
+-
+-      if (password.length < 6) {
+-        showAlert('Password must be at least 6 characters long.');
+-        return;
+-      }
+-
+-      if (password !== confirmPassword) {
+-        showAlert('Passwords do not match.');
+-        return;
+-      }
++      if (!email || !password) return showAlert('Please fill in all required fields.');
++      if (password.length < 6) return showAlert('Password must be at least 6 characters long.');
++      if (password !== confirmPassword) return showAlert('Passwords do not match.');
+ 
+       submitBtn.disabled = true;
+       submitBtn.textContent = 'Creating account...';
+@@ -102,7 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
+     });
+   }
+ 
+-  // Handle Logout
+   if (logoutBtn) {
+     logoutBtn.addEventListener('click', async (e) => {
+       e.preventDefault();
+diff --git a/public/js/utils/dom.js b/public/js/utils/dom.js
+new file mode 100644
+index 0000000..2bff2bc
+--- /dev/null
++++ b/public/js/utils/dom.js
+@@ -0,0 +1,19 @@
++function escapeHtml(text) {
++  if (!text) return '';
++  const div = document.createElement('div');
++  div.textContent = text;
++  return div.innerHTML;
++}
++
++function formatDate(isoString) {
++  if (!isoString) return '';
++  return new Date(isoString).toLocaleDateString(undefined, {
++    month: 'short',
++    day: 'numeric',
++    year: 'numeric',
++    hour: '2-digit',
++    minute: '2-digit'
++  });
++}
++
++window.appDom = { escapeHtml, formatDate };
+diff --git a/public/js/utils/tasks.js b/public/js/utils/tasks.js
+new file mode 100644
+index 0000000..d53c7f2
+--- /dev/null
++++ b/public/js/utils/tasks.js
+@@ -0,0 +1,18 @@
++function getStatusBadgeClass(status) {
++  switch (status) {
++    case 'in progress': return 'badge-in-progress';
++    case 'done': return 'badge-done';
++    default: return 'badge-todo';
++  }
++}
++
++function countTaskStatuses(tasks = []) {
++  return tasks.reduce((acc, task) => {
++    if (task.status === 'to do') acc.todo += 1;
++    else if (task.status === 'in progress') acc.progress += 1;
++    else if (task.status === 'done') acc.done += 1;
++    return acc;
++  }, { todo: 0, progress: 0, done: 0 });
++}
++
++window.appTaskUtils = { getStatusBadgeClass, countTaskStatuses };
+diff --git a/public/login.html b/public/login.html
+index fe5c98e..94bbbd8 100644
+--- a/public/login.html
++++ b/public/login.html
+@@ -3,7 +3,7 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Log In - Task Manager</title>
++  <title>Log In - TaskFlow</title>
+   <link rel="stylesheet" href="/css/style.css">
+ </head>
+ <body>
+@@ -15,11 +15,13 @@
+   </header>
+ 
+   <main class="container">
+-    <div class="auth-container">
+-      <div class="card">
+-        <div class="card-header" style="text-align: center;">
+-          <h1 class="card-title">Welcome Back</h1>
+-          <p class="card-subtitle">Log in to manage your tasks</p>
++    <div class="auth-container page-shell">
++      <div class="card auth-card">
++        <div class="hero-panel">
++          <div class="card-header">
++            <h1 class="card-title">Welcome Back</h1>
++            <p class="card-subtitle">Log in to manage your tasks</p>
++          </div>
+         </div>
+ 
+         <div id="auth-alert" class="alert alert-danger hidden" role="alert"></div>
+@@ -27,34 +29,16 @@
+         <form id="login-form">
+           <div class="form-group">
+             <label for="email">Email Address</label>
+-            <input 
+-              type="email" 
+-              id="email" 
+-              class="form-control" 
+-              placeholder="you@example.com" 
+-              required 
+-              autocomplete="email"
+-            >
++            <input type="email" id="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+           </div>
+-
+           <div class="form-group">
+             <label for="password">Password</label>
+-            <input 
+-              type="password" 
+-              id="password" 
+-              class="form-control" 
+-              placeholder="••••••••" 
+-              required 
+-              autocomplete="current-password"
+-            >
++            <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+           </div>
+-
+-          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">
+-            Log In
+-          </button>
++          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">Log In</button>
+         </form>
+ 
+-        <div style="margin-top: 1.5rem; text-align: center; font-size: 0.875rem; color: var(--text-muted);">
++        <div class="auth-footer-links">
+           Don't have an account? <a href="/signup">Sign up</a>
+         </div>
+       </div>
+diff --git a/public/signup.html b/public/signup.html
+index 6d2aae3..d21fbbd 100644
+--- a/public/signup.html
++++ b/public/signup.html
+@@ -3,7 +3,7 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Sign Up - Task Manager</title>
++  <title>Sign Up - TaskFlow</title>
+   <link rel="stylesheet" href="/css/style.css">
+ </head>
+ <body>
+@@ -15,11 +15,13 @@
+   </header>
+ 
+   <main class="container">
+-    <div class="auth-container">
+-      <div class="card">
+-        <div class="card-header" style="text-align: center;">
+-          <h1 class="card-title">Create an Account</h1>
+-          <p class="card-subtitle">Sign up to keep track of your personal tasks</p>
++    <div class="auth-container page-shell">
++      <div class="card auth-card">
++        <div class="hero-panel">
++          <div class="card-header">
++            <h1 class="card-title">Create an Account</h1>
++            <p class="card-subtitle">Sign up to keep track of your personal tasks</p>
++          </div>
+         </div>
+ 
+         <div id="auth-alert" class="alert alert-danger hidden" role="alert"></div>
+@@ -27,48 +29,20 @@
+         <form id="signup-form">
+           <div class="form-group">
+             <label for="email">Email Address</label>
+-            <input 
+-              type="email" 
+-              id="email" 
+-              class="form-control" 
+-              placeholder="you@example.com" 
+-              required 
+-              autocomplete="email"
+-            >
++            <input type="email" id="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+           </div>
+-
+           <div class="form-group">
+             <label for="password">Password</label>
+-            <input 
+-              type="password" 
+-              id="password" 
+-              class="form-control" 
+-              placeholder="At least 6 characters" 
+-              required 
+-              minlength="6"
+-              autocomplete="new-password"
+-            >
++            <input type="password" id="password" class="form-control" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+           </div>
+-
+           <div class="form-group">
+             <label for="confirm-password">Confirm Password</label>
+-            <input 
+-              type="password" 
+-              id="confirm-password" 
+-              class="form-control" 
+-              placeholder="Re-enter password" 
+-              required 
+-              minlength="6"
+-              autocomplete="new-password"
+-            >
++            <input type="password" id="confirm-password" class="form-control" placeholder="Re-enter password" required minlength="6" autocomplete="new-password">
+           </div>
+-
+-          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">
+-            Sign Up
+-          </button>
++          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">Sign Up</button>
+         </form>
+ 
+-        <div style="margin-top: 1.5rem; text-align: center; font-size: 0.875rem; color: var(--text-muted);">
++        <div class="auth-footer-links">
+           Already have an account? <a href="/login">Log in</a>
+         </div>
+       </div>
+diff --git a/src/app.js b/src/app.js
+index 5ae2ba6..0f1e470 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -6,48 +6,30 @@ const taskRoutes = require('./routes/tasks');
+ 
+ const app = express();
+ 
+-// Parsers
+ app.use(express.json());
+ app.use(express.urlencoded({ extended: true }));
+ app.use(cookieParser());
+-
+-// Serve static assets from public directory
+ app.use(express.static(path.join(__dirname, '../public')));
+ 
+-// HTML Page Routes
+-app.get('/', (req, res) => {
+-  res.sendFile(path.join(__dirname, '../public/index.html'));
+-});
+-
+-app.get('/login', (req, res) => {
+-  res.sendFile(path.join(__dirname, '../public/login.html'));
+-});
+-
+-app.get('/signup', (req, res) => {
+-  res.sendFile(path.join(__dirname, '../public/signup.html'));
+-});
++app.get('/', (req, res) => res.sendFile(path.join(__dirname, '../public/index.html')));
++app.get('/login', (req, res) => res.sendFile(path.join(__dirname, '../public/login.html')));
++app.get('/signup', (req, res) => res.sendFile(path.join(__dirname, '../public/signup.html')));
+ 
+-// JSON API Routes
+ app.use('/api/auth', authRoutes);
+ app.use('/api/tasks', taskRoutes);
+ 
+-// 404 handler for API routes
+ app.use('/api', (req, res) => {
+   res.status(404).json({ error: 'API endpoint not found' });
+ });
+ 
+-// Fallback for unmatched page requests
+ app.use((req, res) => {
+   res.status(404).sendFile(path.join(__dirname, '../public/index.html'));
+ });
+ 
+-// Global error handler
+ app.use((err, req, res, next) => {
+   console.error('Server error:', err);
+   const status = err.status || 500;
+-  res.status(status).json({
+-    error: err.message || 'Internal server error'
+-  });
++  res.status(status).json({ error: err.message || 'Internal server error' });
+ });
+ 
+ module.exports = app;

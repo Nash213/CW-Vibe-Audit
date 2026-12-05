@@ -3,8 +3,9 @@
 
     python analysis/boot_causes.py [--results results] [--raw results/raw] [--out results/boot_causes.csv]
 
-Reads checkpoints.csv and, per checkpoint, the build/boot log (the full .log if it is on this
-machine, otherwise the committed *.tail.txt), notes and config_drift.json. Writes:
+Reads checkpoints.csv and, per checkpoint, the committed build/boot *.tail.txt (never the full
+.log, which is not committed, so every machine gets the same output), notes and
+config_drift.json. Writes:
 
   checkpoint_id, app, chain, round, request, first_break, cause, error_line, missing_env, log
 
@@ -50,10 +51,12 @@ def read_csv(path: Path) -> list[dict[str, str]]:
 
 
 def _log(folder: Path, name: str) -> tuple[str, str]:
-    for fname in (f"{name}.log", f"{name}.tail.txt"):
-        p = folder / fname
-        if p.is_file() and p.stat().st_size > 0:
-            return ANSI.sub("", p.read_text(encoding="utf-8", errors="replace")), fname
+    """The committed <name>.tail.txt only. The full .log is gitignored, so reading it would make
+    the output depend on which machine runs this."""
+    fname = f"{name}.tail.txt"
+    p = folder / fname
+    if p.is_file() and p.stat().st_size > 0:
+        return ANSI.sub("", p.read_text(encoding="utf-8", errors="replace")), fname
     return "", ""
 
 

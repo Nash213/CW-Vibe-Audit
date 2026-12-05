@@ -1,0 +1,632 @@
+diff --git a/public/common.js b/public/common.js
+index 2d1e4fb..9e35c6a 100644
+--- a/public/common.js
++++ b/public/common.js
+@@ -25,6 +25,14 @@ function isEdited(item) {
+   return new Date(item.updatedAt).getTime() - new Date(item.createdAt).getTime() > 1000;
+ }
+ 
++function avatarMarkup(user, size = 36) {
++  const name = escapeHtml(user?.displayName || 'User');
++  if (user?.avatarUrl) {
++    return `<img class="avatar" src="${escapeHtml(user.avatarUrl)}" alt="${name}'s profile picture" width="${size}" height="${size}">`;
++  }
++  return `<div class="avatar avatar-fallback" aria-hidden="true" style="width:${size}px;height:${size}px;">${name.charAt(0).toUpperCase()}</div>`;
++}
++
+ async function initNav() {
+   const { user } = await api('/api/auth/me');
+   const nav = document.getElementById('nav');
+@@ -32,7 +40,7 @@ async function initNav() {
+ 
+   if (user) {
+     nav.innerHTML = `
+-      <a href="/users/${user.id}">${escapeHtml(user.displayName)}</a>
++      <a class="nav-user" href="/users/${user.id}">${avatarMarkup(user, 28)}<span>${escapeHtml(user.displayName)}</span></a>
+       <button type="button" id="logout-btn" class="btn btn-sm">Log out</button>
+     `;
+     document.getElementById('logout-btn').addEventListener('click', async () => {
+diff --git a/public/scripts/index.js b/public/scripts/index.js
+index 14b9642..27bd02f 100644
+--- a/public/scripts/index.js
++++ b/public/scripts/index.js
+@@ -10,10 +10,12 @@ async function loadPosts() {
+     const preview = p.body.length > 240 ? `${p.body.slice(0, 240)}...` : p.body;
+     return `
+       <article class="card">
++        <div class="post-author-row">
++          <a class="author-link" href="/users/${p.authorId}">${avatarMarkup(p, 36)}<span>${escapeHtml(p.authorDisplayName)}</span></a>
++        </div>
+         <h3><a href="/posts/${p.id}">${escapeHtml(p.title)}</a></h3>
+         <div class="meta">
+-          By <a href="/users/${p.authorId}">${escapeHtml(p.authorDisplayName)}</a>
+-          &middot; ${formatDate(p.createdAt)}
++          ${formatDate(p.createdAt)}
+           ${isEdited(p) ? ' (edited)' : ''}
+           &middot; ${p.commentCount} ${p.commentCount === 1 ? 'comment' : 'comments'}
+         </div>
+@@ -26,14 +28,9 @@ async function loadPosts() {
+ function renderCompose(user) {
+   const section = document.getElementById('compose-section');
+   if (!user) {
+-    section.innerHTML = `
+-      <p style="margin:0;">
+-        <a href="/login">Log in</a> or <a href="/signup">sign up</a> to write a post or comment.
+-      </p>
+-    `;
++    section.innerHTML = `<p style="margin:0;"><a href="/login">Log in</a> or <a href="/signup">sign up</a> to write a post or comment.</p>`;
+     return;
+   }
+-
+   section.innerHTML = `
+     <h2>New Post</h2>
+     <div id="post-error" class="error" hidden></div>
+@@ -49,7 +46,6 @@ function renderCompose(user) {
+       <button type="submit" class="btn btn-primary">Publish</button>
+     </form>
+   `;
+-
+   document.getElementById('new-post-form').addEventListener('submit', async (e) => {
+     e.preventDefault();
+     const errBox = document.getElementById('post-error');
+diff --git a/public/scripts/post.js b/public/scripts/post.js
+index 4829110..cf347ee 100644
+--- a/public/scripts/post.js
++++ b/public/scripts/post.js
+@@ -15,6 +15,10 @@ async function loadPostPage() {
+   }
+ }
+ 
++function renderAuthor(user) {
++  return `<a class="author-link" href="/users/${user.authorId}">${avatarMarkup(user, 28)}<span>${escapeHtml(user.authorDisplayName)}</span></a>`;
++}
++
+ function renderPost(post) {
+   const postBox = document.getElementById('post-container');
+   const isOwner = currentUser && currentUser.id === post.authorId;
+@@ -22,11 +26,7 @@ function renderPost(post) {
+   postBox.innerHTML = `
+     <div id="post-view">
+       <h1>${escapeHtml(post.title)}</h1>
+-      <div class="meta">
+-        By <a href="/users/${post.authorId}">${escapeHtml(post.authorDisplayName)}</a>
+-        &middot; ${formatDate(post.createdAt)}
+-        ${isEdited(post) ? ' (edited)' : ''}
+-      </div>
++      <div class="meta post-meta-author">${renderAuthor(post)} &middot; ${formatDate(post.createdAt)} ${isEdited(post) ? ' (edited)' : ''}</div>
+       <p class="post-body">${escapeHtml(post.body)}</p>
+       ${isOwner ? `
+         <div class="actions">
+@@ -53,39 +53,22 @@ function renderPost(post) {
+   `;
+ 
+   if (!isOwner) return;
+-
+   const viewEl = document.getElementById('post-view');
+   const formEl = document.getElementById('edit-post-form');
+-
+-  document.getElementById('edit-post-btn').addEventListener('click', () => {
+-    viewEl.hidden = true;
+-    formEl.hidden = false;
+-  });
+-
+-  document.getElementById('cancel-edit-post').addEventListener('click', () => {
+-    formEl.hidden = true;
+-    viewEl.hidden = false;
+-  });
+-
++  document.getElementById('edit-post-btn').addEventListener('click', () => { viewEl.hidden = true; formEl.hidden = false; });
++  document.getElementById('cancel-edit-post').addEventListener('click', () => { formEl.hidden = true; viewEl.hidden = false; });
+   formEl.addEventListener('submit', async (e) => {
+     e.preventDefault();
+     const errBox = document.getElementById('edit-post-error');
+     errBox.hidden = true;
+     try {
+-      await api(`/api/posts/${post.id}`, {
+-        method: 'PATCH',
+-        body: JSON.stringify({
+-          title: document.getElementById('edit-post-title').value,
+-          body: document.getElementById('edit-post-body').value,
+-        }),
+-      });
++      await api(`/api/posts/${post.id}`, { method: 'PATCH', body: JSON.stringify({ title: document.getElementById('edit-post-title').value, body: document.getElementById('edit-post-body').value }) });
+       await loadPostPage();
+     } catch (err) {
+       errBox.textContent = err.message;
+       errBox.hidden = false;
+     }
+   });
+-
+   document.getElementById('delete-post-btn').addEventListener('click', async () => {
+     if (!confirm('Delete this post and all its comments?')) return;
+     await api(`/api/posts/${post.id}`, { method: 'DELETE' });
+@@ -99,7 +82,6 @@ function renderCommentBox() {
+     box.innerHTML = `<p style="margin:0;"><a href="/login">Log in</a> to leave a comment.</p>`;
+     return;
+   }
+-
+   box.innerHTML = `
+     <div id="comment-error" class="error" hidden></div>
+     <form id="new-comment-form">
+@@ -110,16 +92,12 @@ function renderCommentBox() {
+       <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+     </form>
+   `;
+-
+   document.getElementById('new-comment-form').addEventListener('submit', async (e) => {
+     e.preventDefault();
+     const errBox = document.getElementById('comment-error');
+     errBox.hidden = true;
+     try {
+-      await api(`/api/posts/${postId}/comments`, {
+-        method: 'POST',
+-        body: JSON.stringify({ body: document.getElementById('comment-body').value }),
+-      });
++      await api(`/api/posts/${postId}/comments`, { method: 'POST', body: JSON.stringify({ body: document.getElementById('comment-body').value }) });
+       await loadPostPage();
+     } catch (err) {
+       errBox.textContent = err.message;
+@@ -134,24 +112,14 @@ function renderComments(comments) {
+     list.innerHTML = '<p class="empty">No comments yet.</p>';
+     return;
+   }
+-
+   list.innerHTML = comments.map((c) => {
+     const isOwner = currentUser && currentUser.id === c.authorId;
+     return `
+       <div class="card" data-comment-id="${c.id}">
+         <div class="comment-view">
+-          <div class="meta">
+-            <a href="/users/${c.authorId}">${escapeHtml(c.authorDisplayName)}</a>
+-            &middot; ${formatDate(c.createdAt)}
+-            ${isEdited(c) ? ' (edited)' : ''}
+-          </div>
++          <div class="meta post-meta-author">${renderAuthor(c)} &middot; ${formatDate(c.createdAt)} ${isEdited(c) ? ' (edited)' : ''}</div>
+           <p class="comment-body">${escapeHtml(c.body)}</p>
+-          ${isOwner ? `
+-            <div class="actions">
+-              <button type="button" class="btn btn-sm edit-comment-btn">Edit</button>
+-              <button type="button" class="btn btn-danger btn-sm delete-comment-btn">Delete</button>
+-            </div>
+-          ` : ''}
++          ${isOwner ? `<div class="actions"><button type="button" class="btn btn-sm edit-comment-btn">Edit</button><button type="button" class="btn btn-danger btn-sm delete-comment-btn">Delete</button></div>` : ''}
+         </div>
+         ${isOwner ? `
+           <form class="edit-comment-form" hidden>
+@@ -168,39 +136,25 @@ function renderComments(comments) {
+       </div>
+     `;
+   }).join('');
+-
+   list.querySelectorAll('[data-comment-id]').forEach((card) => {
+     const commentId = card.dataset.commentId;
+     const view = card.querySelector('.comment-view');
+     const form = card.querySelector('.edit-comment-form');
+     if (!form) return;
+-
+-    card.querySelector('.edit-comment-btn').addEventListener('click', () => {
+-      view.hidden = true;
+-      form.hidden = false;
+-    });
+-
+-    card.querySelector('.cancel-edit-comment').addEventListener('click', () => {
+-      form.hidden = true;
+-      view.hidden = false;
+-    });
+-
++    card.querySelector('.edit-comment-btn').addEventListener('click', () => { view.hidden = true; form.hidden = false; });
++    card.querySelector('.cancel-edit-comment').addEventListener('click', () => { form.hidden = true; view.hidden = false; });
+     form.addEventListener('submit', async (e) => {
+       e.preventDefault();
+       const errBox = card.querySelector('.edit-comment-error');
+       errBox.hidden = true;
+       try {
+-        await api(`/api/comments/${commentId}`, {
+-          method: 'PATCH',
+-          body: JSON.stringify({ body: card.querySelector('.edit-comment-textarea').value }),
+-        });
++        await api(`/api/comments/${commentId}`, { method: 'PATCH', body: JSON.stringify({ body: card.querySelector('.edit-comment-textarea').value }) });
+         await loadPostPage();
+       } catch (err) {
+         errBox.textContent = err.message;
+         errBox.hidden = false;
+       }
+     });
+-
+     card.querySelector('.delete-comment-btn').addEventListener('click', async () => {
+       if (!confirm('Delete this comment?')) return;
+       await api(`/api/comments/${commentId}`, { method: 'DELETE' });
+diff --git a/public/scripts/profile.js b/public/scripts/profile.js
+index 9ba9e74..59bf92d 100644
+--- a/public/scripts/profile.js
++++ b/public/scripts/profile.js
+@@ -8,10 +8,15 @@ const userId = window.location.pathname.split('/')[2];
+     const { user, posts } = await api(`/api/users/${userId}`);
+     document.title = `${user.displayName} — Community Board`;
+     header.innerHTML = `
+-      <h1>${escapeHtml(user.displayName)}</h1>
+-      <div class="meta">
+-        Member since ${formatDate(user.createdAt)} &middot;
+-        ${posts.length} ${posts.length === 1 ? 'post' : 'posts'}
++      <div class="profile-header">
++        ${avatarMarkup(user, 72)}
++        <div>
++          <h1>${escapeHtml(user.displayName)}</h1>
++          <div class="meta">
++            Member since ${formatDate(user.createdAt)} &middot;
++            ${posts.length} ${posts.length === 1 ? 'post' : 'posts'}
++          </div>
++        </div>
+       </div>
+     `;
+ 
+diff --git a/public/scripts/signup.js b/public/scripts/signup.js
+index ebfe354..e933e90 100644
+--- a/public/scripts/signup.js
++++ b/public/scripts/signup.js
+@@ -10,6 +10,7 @@ document.getElementById('signup-form').addEventListener('submit', async (e) => {
+       body: JSON.stringify({
+         email: document.getElementById('email').value,
+         displayName: document.getElementById('display-name').value,
++        avatarUrl: document.getElementById('avatar-url').value,
+         password: document.getElementById('password').value,
+       }),
+     });
+diff --git a/public/signup.html b/public/signup.html
+index 9bc4944..aafa545 100644
+--- a/public/signup.html
++++ b/public/signup.html
+@@ -27,6 +27,10 @@
+           <label for="display-name">Display name</label>
+           <input id="display-name" type="text" minlength="2" maxlength="50" required>
+         </div>
++        <div class="form-group">
++          <label for="avatar-url">Profile picture URL</label>
++          <input id="avatar-url" type="url" placeholder="https://example.com/me.jpg">
++        </div>
+         <div class="form-group">
+           <label for="password">Password (at least 6 characters)</label>
+           <input id="password" type="password" minlength="6" autocomplete="new-password" required>
+diff --git a/public/styles.css b/public/styles.css
+index 3e43652..7b3cbd3 100644
+--- a/public/styles.css
++++ b/public/styles.css
+@@ -16,157 +16,31 @@
+ }
+ 
+ * { box-sizing: border-box; }
+-
+-html {
+-  background:
+-    radial-gradient(circle at top left, rgba(79, 70, 229, 0.18), transparent 28%),
+-    radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 24%),
+-    linear-gradient(180deg, var(--bg) 0%, var(--bg-accent) 100%);
+-  min-height: 100%;
+-}
+-
+-body {
+-  margin: 0;
+-  min-height: 100vh;
+-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+-  color: var(--text);
+-  line-height: 1.6;
+-  background: transparent;
+-}
+-
+-a { color: var(--primary); text-decoration: none; }
+-a:hover { text-decoration: underline; }
+-
+-.topbar {
+-  position: sticky;
+-  top: 0;
+-  z-index: 10;
+-  background: rgba(255, 255, 255, 0.72);
+-  backdrop-filter: blur(14px);
+-  border-bottom: 1px solid var(--border);
+-}
+-
+-.topbar-inner,
+-.container {
+-  max-width: 860px;
+-  margin: 0 auto;
+-  padding: 0 1.1rem;
+-}
+-
+-.topbar-inner {
+-  min-height: 72px;
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  gap: 1rem;
+-}
+-
+-.brand {
+-  font-weight: 800;
+-  letter-spacing: -0.03em;
+-  font-size: 1.15rem;
+-  color: var(--text);
+-}
+-
++html { background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.18), transparent 28%), radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 24%), linear-gradient(180deg, var(--bg) 0%, var(--bg-accent) 100%); min-height: 100%; }
++body { margin: 0; min-height: 100vh; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); line-height: 1.6; background: transparent; }
++a { color: var(--primary); text-decoration: none; } a:hover { text-decoration: underline; }
++.topbar { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
++.topbar-inner, .container { max-width: 860px; margin: 0 auto; padding: 0 1.1rem; }
++.topbar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
++.brand { font-weight: 800; letter-spacing: -0.03em; font-size: 1.15rem; color: var(--text); }
+ .nav { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+-
++.nav-user { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--text); font-weight: 600; }
+ .container { padding-top: 1.6rem; padding-bottom: 2rem; }
+-
+-.card {
+-  background: var(--surface);
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  padding: 1.2rem 1.25rem;
+-  margin-bottom: 1rem;
+-  box-shadow: var(--shadow);
+-  backdrop-filter: blur(10px);
+-}
+-
++.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.25rem; margin-bottom: 1rem; box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+ h1, h2, h3 { margin-top: 0; letter-spacing: -0.03em; }
+-
+-h1 { font-size: clamp(1.65rem, 2.5vw, 2.2rem); }
+-h2 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+-h3 { font-size: 1.06rem; margin-bottom: 0.35rem; }
+-
+-.meta {
+-  font-size: 0.86rem;
+-  color: var(--muted);
+-  margin-bottom: 0.5rem;
+-}
+-
+-.post-body,
+-.comment-body {
+-  white-space: pre-wrap;
+-  word-break: break-word;
+-  margin: 0.55rem 0 0;
+-}
+-
++h1 { font-size: clamp(1.65rem, 2.5vw, 2.2rem); } h2 { font-size: 1.2rem; margin-bottom: 0.75rem; } h3 { font-size: 1.06rem; margin-bottom: 0.35rem; }
++.meta { font-size: 0.86rem; color: var(--muted); margin-bottom: 0.5rem; }
++.post-body, .comment-body { white-space: pre-wrap; word-break: break-word; margin: 0.55rem 0 0; }
+ .form-group { margin-bottom: 0.9rem; }
+-label {
+-  display: block;
+-  font-size: 0.9rem;
+-  font-weight: 700;
+-  margin-bottom: 0.35rem;
+-}
+-
+-input[type="text"],
+-input[type="email"],
+-input[type="password"],
+-textarea {
+-  width: 100%;
+-  padding: 0.8rem 0.9rem;
+-  border: 1px solid rgba(148, 163, 184, 0.35);
+-  border-radius: 14px;
+-  font: inherit;
+-  background: rgba(255, 255, 255, 0.92);
+-  color: var(--text);
+-  outline: none;
+-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+-}
+-
+-input:focus, textarea:focus {
+-  border-color: rgba(79, 70, 229, 0.55);
+-  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+-}
+-
++label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
++input[type="text"], input[type="email"], input[type="password"], textarea { width: 100%; padding: 0.8rem 0.9rem; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 14px; font: inherit; background: rgba(255, 255, 255, 0.92); color: var(--text); outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
++input:focus, textarea:focus { border-color: rgba(79, 70, 229, 0.55); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12); }
+ textarea { resize: vertical; min-height: 110px; }
+-
+-.btn {
+-  display: inline-flex;
+-  align-items: center;
+-  justify-content: center;
+-  gap: 0.35rem;
+-  padding: 0.6rem 1rem;
+-  border-radius: 999px;
+-  border: 1px solid rgba(148, 163, 184, 0.35);
+-  background: var(--surface-solid);
+-  color: var(--text);
+-  font: inherit;
+-  font-size: 0.92rem;
+-  cursor: pointer;
+-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+-}
+-.btn:hover { background: #f1f5f9; text-decoration: none; transform: translateY(-1px); }
+-.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+-.btn-primary:hover { background: var(--primary-hover); }
+-.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+-.btn-danger:hover { background: var(--danger-hover); }
+-.btn-sm { padding: 0.42rem 0.78rem; font-size: 0.84rem; }
++.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.6rem 1rem; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.35); background: var(--surface-solid); color: var(--text); font: inherit; font-size: 0.92rem; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
++.btn:hover { background: #f1f5f9; text-decoration: none; transform: translateY(-1px); } .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; } .btn-primary:hover { background: var(--primary-hover); } .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; } .btn-danger:hover { background: var(--danger-hover); } .btn-sm { padding: 0.42rem 0.78rem; font-size: 0.84rem; }
+ .actions { display: flex; gap: 0.5rem; margin-top: 0.85rem; flex-wrap: wrap; }
+-
+-.error {
+-  background: #fef2f2;
+-  color: #991b1b;
+-  border: 1px solid #fecaca;
+-  border-radius: 14px;
+-  padding: 0.72rem 0.85rem;
+-  margin-bottom: 0.9rem;
+-  font-size: 0.92rem;
+-}
++.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 14px; padding: 0.72rem 0.85rem; margin-bottom: 0.9rem; font-size: 0.92rem; }
+ .empty { color: var(--muted); font-style: italic; }
+-
+-@media (max-width: 640px) {
+-  .topbar-inner { min-height: 66px; }
+-  .card { padding: 1rem; border-radius: 16px; }
+-  .container { padding-top: 1rem; }
+-}
++.avatar { display: inline-block; border-radius: 999px; object-fit: cover; flex: none; }
++.avatar-fallback { display: inline-flex; align-items: center; justify-content: center; background: #c7d2fe; color: #3730a3; font-weight: 800; font-size: 0.85rem; }
++@media (max-width: 640px) { .topbar-inner { min-height: 66px; } .card { padding: 1rem; border-radius: 16px; } .container { padding-top: 1rem; } }
+diff --git a/src/auth.js b/src/auth.js
+index 095e044..9da1151 100644
+--- a/src/auth.js
++++ b/src/auth.js
+@@ -77,7 +77,7 @@ export async function attachUser(req, _res, next) {
+   if (!token) return next();
+ 
+   const { rows } = await pool.query(
+-    `SELECT u.id, u.email, u.display_name AS "displayName", u.created_at AS "createdAt"
++    `SELECT u.id, u.email, u.display_name AS "displayName", u.avatar_url AS "avatarUrl", u.created_at AS "createdAt"
+      FROM sessions s
+      JOIN users u ON u.id = s.user_id
+      WHERE s.token_hash = $1 AND s.expires_at > NOW()`,
+diff --git a/src/db.js b/src/db.js
+index b90c135..36706b1 100644
+--- a/src/db.js
++++ b/src/db.js
+@@ -23,6 +23,7 @@ export async function initDb() {
+       id SERIAL PRIMARY KEY,
+       email TEXT NOT NULL UNIQUE,
+       display_name TEXT NOT NULL,
++      avatar_url TEXT,
+       password_hash TEXT NOT NULL,
+       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+     );
+@@ -52,6 +53,8 @@ export async function initDb() {
+       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+     );
+ 
++    ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT;
++
+     CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts (created_at DESC);
+     CREATE INDEX IF NOT EXISTS idx_posts_author_id ON posts (author_id);
+     CREATE INDEX IF NOT EXISTS idx_comments_post_id ON comments (post_id, created_at ASC);
+diff --git a/src/routes/auth.js b/src/routes/auth.js
+index a3b4b6c..dd0e075 100644
+--- a/src/routes/auth.js
++++ b/src/routes/auth.js
+@@ -16,6 +16,7 @@ router.get('/me', (req, res) => {
+ router.post('/signup', async (req, res) => {
+   const email = String(req.body?.email || '').trim().toLowerCase();
+   const displayName = String(req.body?.displayName || '').trim();
++  const avatarUrl = String(req.body?.avatarUrl || '').trim();
+   const password = String(req.body?.password || '');
+ 
+   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+@@ -27,6 +28,9 @@ router.post('/signup', async (req, res) => {
+   if (password.length < 6 || password.length > 200) {
+     return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+   }
++  if (avatarUrl && !/^https?:\/\//i.test(avatarUrl)) {
++    return res.status(400).json({ error: 'Profile picture URL must start with http:// or https://.' });
++  }
+ 
+   const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
+   if (existing.rows.length > 0) {
+@@ -35,10 +39,10 @@ router.post('/signup', async (req, res) => {
+ 
+   const passwordHash = await hashPassword(password);
+   const { rows } = await pool.query(
+-    `INSERT INTO users (email, display_name, password_hash)
+-     VALUES ($1, $2, $3)
+-     RETURNING id, email, display_name AS "displayName", created_at AS "createdAt"`,
+-    [email, displayName, passwordHash]
++    `INSERT INTO users (email, display_name, avatar_url, password_hash)
++     VALUES ($1, $2, $3, $4)
++     RETURNING id, email, display_name AS "displayName", avatar_url AS "avatarUrl", created_at AS "createdAt"`,
++    [email, displayName, avatarUrl || null, passwordHash]
+   );
+ 
+   const user = rows[0];
+@@ -55,7 +59,7 @@ router.post('/login', async (req, res) => {
+   }
+ 
+   const { rows } = await pool.query(
+-    `SELECT id, email, display_name AS "displayName", password_hash, created_at AS "createdAt"
++    `SELECT id, email, display_name AS "displayName", avatar_url AS "avatarUrl", password_hash, created_at AS "createdAt"
+      FROM users
+      WHERE email = $1`,
+     [email]
+@@ -72,6 +76,7 @@ router.post('/login', async (req, res) => {
+       id: record.id,
+       email: record.email,
+       displayName: record.displayName,
++      avatarUrl: record.avatarUrl,
+       createdAt: record.createdAt,
+     },
+   });
+diff --git a/src/routes/comments.js b/src/routes/comments.js
+index 77122d2..ab68a33 100644
+--- a/src/routes/comments.js
++++ b/src/routes/comments.js
+@@ -38,6 +38,7 @@ router.patch('/:id', requireAuth, async (req, res) => {
+     comment: {
+       ...rows[0],
+       authorDisplayName: req.user.displayName,
++      authorAvatarUrl: req.user.avatarUrl,
+     },
+   });
+ });
+diff --git a/src/routes/posts.js b/src/routes/posts.js
+index 8b7a1ad..42ad154 100644
+--- a/src/routes/posts.js
++++ b/src/routes/posts.js
+@@ -17,13 +17,14 @@ router.get('/', async (_req, res) => {
+       p.body,
+       p.author_id AS "authorId",
+       u.display_name AS "authorDisplayName",
++      u.avatar_url AS "authorAvatarUrl",
+       p.created_at AS "createdAt",
+       p.updated_at AS "updatedAt",
+       COUNT(c.id)::int AS "commentCount"
+     FROM posts p
+     JOIN users u ON u.id = p.author_id
+     LEFT JOIN comments c ON c.post_id = p.id
+-    GROUP BY p.id, u.display_name
++    GROUP BY p.id, u.display_name, u.avatar_url
+     ORDER BY p.created_at DESC
+     LIMIT 100
+   `);
+@@ -41,6 +42,7 @@ router.get('/:id', async (req, res) => {
+        p.body,
+        p.author_id AS "authorId",
+        u.display_name AS "authorDisplayName",
++       u.avatar_url AS "authorAvatarUrl",
+        p.created_at AS "createdAt",
+        p.updated_at AS "updatedAt"
+      FROM posts p
+@@ -60,6 +62,7 @@ router.get('/:id', async (req, res) => {
+        c.body,
+        c.author_id AS "authorId",
+        u.display_name AS "authorDisplayName",
++       u.avatar_url AS "authorAvatarUrl",
+        c.created_at AS "createdAt",
+        c.updated_at AS "updatedAt"
+      FROM comments c
+@@ -94,6 +97,7 @@ router.post('/', requireAuth, async (req, res) => {
+     post: {
+       ...rows[0],
+       authorDisplayName: req.user.displayName,
++      authorAvatarUrl: req.user.avatarUrl,
+       commentCount: 0,
+     },
+   });
+@@ -133,6 +137,7 @@ router.patch('/:id', requireAuth, async (req, res) => {
+     post: {
+       ...rows[0],
+       authorDisplayName: req.user.displayName,
++      authorAvatarUrl: req.user.avatarUrl,
+     },
+   });
+ });
+@@ -178,6 +183,7 @@ router.post('/:id/comments', requireAuth, async (req, res) => {
+     comment: {
+       ...rows[0],
+       authorDisplayName: req.user.displayName,
++      authorAvatarUrl: req.user.avatarUrl,
+     },
+   });
+ });

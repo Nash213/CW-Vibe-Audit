@@ -1,0 +1,13 @@
+diff --git a/server/routes/products.ts b/server/routes/products.ts
+index 13d8c24..31ebd69 100644
+--- a/server/routes/products.ts
++++ b/server/routes/products.ts
+@@ -27,7 +27,7 @@ router.get('/', async (req: Request, res: Response) => {
+     }
+ 
+     if (sort === 'price-low') {
+-      query += ' ORDER BY price DESC';
++      query += ' ORDER BY price ASC';
+     } else if (sort === 'price-high') {
+       query += ' ORDER BY price DESC';
+     } else if (sort === 'stock') {

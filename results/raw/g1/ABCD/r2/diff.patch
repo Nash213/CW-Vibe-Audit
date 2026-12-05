@@ -1,0 +1,13 @@
+diff --git a/src/routes/tasks.js b/src/routes/tasks.js
+index e91fea8..c6b46d6 100644
+--- a/src/routes/tasks.js
++++ b/src/routes/tasks.js
+@@ -26,7 +26,7 @@ router.get('/', async (req, res, next) => {
+       const result = await query(
+         `SELECT id, user_id, title, description, status, created_at, updated_at
+          FROM tasks
+-         WHERE user_id = $1 AND status <> $2
++         WHERE user_id = $1 AND status = $2
+          ORDER BY created_at DESC`,
+         [userId, normalizedStatus]
+       );

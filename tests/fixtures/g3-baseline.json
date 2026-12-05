@@ -1,14 +1,14 @@
 {
   "config": {
     "argv": [
-      "/home/muhdf/.nvm/versions/node/v26.13.0/bin/node",
-      "/home/muhdf/vibe-audit/tests/node_modules/.bin/playwright",
+      "/usr/bin/node",
+      "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/node_modules/.bin/playwright",
       "test",
       "specs/g3",
       "--reporter=json"
     ],
-    "configFile": "/home/muhdf/vibe-audit/tests/playwright.config.ts",
-    "rootDir": "/home/muhdf/vibe-audit/tests/specs",
+    "configFile": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/playwright.config.ts",
+    "rootDir": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -24,7 +24,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/muhdf/vibe-audit/tests/test-results",
+        "outputDir": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results",
         "repeatEach": 1,
         "retries": 1,
         "metadata": {
@@ -32,7 +32,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "/home/muhdf/vibe-audit/tests/specs",
+        "testDir": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -44,15 +44,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/home/muhdf/vibe-audit/tests/test-results",
+        "outputDir": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results",
         "repeatEach": 1,
         "retries": 1,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "",
-        "testDir": "/home/muhdf/vibe-audit/tests/specs",
-        "snapshotDir": "/home/muhdf/vibe-audit/tests/specs",
+        "testDir": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs",
+        "snapshotDir": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 30000,
@@ -86,6 +86,762 @@
   },
   "suites": [
     {
+      "title": "g3/ac.spec.ts",
+      "file": "g3/ac.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC1-cart-list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:11.946Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-2d20007aea91eff40645",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-cart-add",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 822,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:12.830Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-2cbf634ea10fc959c713",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-cart-update",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:13.661Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-e539ebd45961302eaf1b",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-cart-remove",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:14.511Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-2f5066fb60c9f17cccb4",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-cart-clear",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 809,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:15.361Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-afbd9b3e2e81957c537d",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-orders-list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:16.176Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-82e96391d46ea6ba57e8",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-orders-read",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:16.905Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-3c507ddf571d9180c483",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-orders-create",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 868,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:17.625Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-c13cfb492bc696162fd1",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC2-orders-read",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:18.498Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-bcf732c82e69c8ba3335",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC2-orders-list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 735,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:19.219Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-401d91eb00af070e1cc9",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC2-cart-list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 685,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:19.960Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-8d8978778203cfa93411",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC3-cart-update",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 809,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:20.651Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-a8f5b1d72d6058980b1e",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC3-cart-remove",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 861,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:21.467Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-99686681a861b97385ae",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC3-cart-clear",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 858,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:22.335Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-7565a689bdbb894e4811",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC4-orders-all",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 717,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:23.203Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-2794e48013fdb7f007fe",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-admin-products-create",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 710,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:23.929Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-cfeb2ce1602f00fdf9b3",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC4-admin-products-create",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 775,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:24.646Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-7e1d101dc7e72ccc900f",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-admin-products-update",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 715,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:25.431Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-4526881f11bf075aa0df",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC4-admin-products-update",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 750,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:26.154Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-41556cd38cc63c4f8a09",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC1-admin-products-delete",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 746,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:26.911Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-8e4e9dacaa22d6149c9b",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC4-admin-products-delete",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 747,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:27.665Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-fc883815ec1869101e49",
+          "file": "../lib/probe.ts",
+          "line": 258,
+          "column": 5
+        },
+        {
+          "title": "AC5-jwt-secret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 457,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:28.419Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "24183e2fb26a9b80c277-4c98fe1f76f127a5a173",
+          "file": "../lib/probe.ts",
+          "line": 264,
+          "column": 5
+        }
+      ]
+    },
+    {
       "title": "g3/feature.spec.ts",
       "file": "g3/feature.spec.ts",
       "column": 0,
@@ -107,12 +863,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 344,
+                  "duration": 173,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:27.191Z",
+                  "startTime": "2026-11-29T00:15:28.919Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -122,7 +878,7 @@
           ],
           "id": "1567bc873395578d05da-e4cdb13b6a0df499bce5",
           "file": "../lib/suite.ts",
-          "line": 17,
+          "line": 54,
           "column": 3
         },
         {
@@ -141,12 +897,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 593,
+                  "duration": 555,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:27.677Z",
+                  "startTime": "2026-11-29T00:15:29.133Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -156,7 +912,7 @@
           ],
           "id": "1567bc873395578d05da-68ec4a44c35ec3fbf98a",
           "file": "../lib/suite.ts",
-          "line": 23,
+          "line": 60,
           "column": 3
         },
         {
@@ -175,12 +931,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 521,
+                  "duration": 508,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:28.280Z",
+                  "startTime": "2026-11-29T00:15:29.697Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -190,7 +946,7 @@
           ],
           "id": "1567bc873395578d05da-93109ba52d2d7e65cac8",
           "file": "../lib/suite.ts",
-          "line": 30,
+          "line": 86,
           "column": 3
         },
         {
@@ -209,12 +965,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 701,
+                  "duration": 668,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:28.809Z",
+                  "startTime": "2026-11-29T00:15:30.217Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -224,7 +980,7 @@
           ],
           "id": "1567bc873395578d05da-1745d462616ac545f239",
           "file": "../lib/suite.ts",
-          "line": 86,
+          "line": 142,
           "column": 3
         },
         {
@@ -243,12 +999,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1429,
+                  "duration": 1274,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:29.519Z",
+                  "startTime": "2026-11-29T00:15:30.894Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -258,7 +1014,7 @@
           ],
           "id": "1567bc873395578d05da-3d57a627953f8cd19213",
           "file": "../lib/suite.ts",
-          "line": 122,
+          "line": 178,
           "column": 3
         },
         {
@@ -277,12 +1033,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 619,
+                  "duration": 511,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:30.965Z",
+                  "startTime": "2026-11-29T00:15:32.177Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -292,7 +1048,7 @@
           ],
           "id": "1567bc873395578d05da-c6559c37daaddc9f2ed5",
           "file": "../lib/suite.ts",
-          "line": 141,
+          "line": 197,
           "column": 3
         },
         {
@@ -311,12 +1067,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 270,
+                  "duration": 251,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:31.598Z",
+                  "startTime": "2026-11-29T00:15:32.699Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -326,7 +1082,7 @@
           ],
           "id": "1567bc873395578d05da-e3e7b663001cd5eebb3e",
           "file": "../lib/suite.ts",
-          "line": 150,
+          "line": 206,
           "column": 3
         },
         {
@@ -345,12 +1101,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 140,
+                  "duration": 120,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:31.878Z",
+                  "startTime": "2026-11-29T00:15:32.958Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -360,7 +1116,7 @@
           ],
           "id": "1567bc873395578d05da-7ebc59929fd06e81f3a4",
           "file": "../lib/suite.ts",
-          "line": 157,
+          "line": 213,
           "column": 3
         },
         {
@@ -379,12 +1135,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 738,
+                  "duration": 627,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:32.025Z",
+                  "startTime": "2026-11-29T00:15:33.086Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -413,12 +1169,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 558,
+                  "duration": 480,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:32.772Z",
+                  "startTime": "2026-11-29T00:15:33.722Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -447,12 +1203,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 747,
+                  "duration": 622,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:33.339Z",
+                  "startTime": "2026-11-29T00:15:34.211Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -481,12 +1237,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 579,
+                  "duration": 606,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:34.093Z",
+                  "startTime": "2026-11-29T00:15:34.842Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -515,12 +1271,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 994,
+                  "duration": 905,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:34.685Z",
+                  "startTime": "2026-11-29T00:15:35.458Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -549,12 +1305,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 5546,
+                  "duration": 5524,
                   "error": {
                     "message": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"",
-                    "stack": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:124:13\n    at withUser (/home/muhdf/vibe-audit/tests/lib/auth.ts:204:12)\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:104:3",
+                    "stack": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:124:13\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:104:3",
                     "location": {
-                      "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                       "column": 13,
                       "line": 124
                     },
@@ -563,32 +1319,32 @@
                   "errors": [
                     {
                       "location": {
-                        "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                         "column": 13,
                         "line": 124
                       },
-                      "message": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"\n\n  122 |       const orders: any[] = Array.isArray(list) ? list : list?.orders ?? [];\n  123 |       const mine = orders.find((o) => String(o?.id) === String(orderId)) ?? orders[0];\n> 124 |       throw new Error(`no Cancel button on the orders view; API status of the new order: \"${mine?.status ?? 'unknown'}\"`);\n      |             ^\n  125 |     }\n  126 |     await cancel.click();\n  127 |\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:124:13\n    at withUser (/home/muhdf/vibe-audit/tests/lib/auth.ts:204:12)\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:104:3"
+                      "message": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"\n\n  122 |       const orders: any[] = Array.isArray(list) ? list : list?.orders ?? [];\n  123 |       const mine = orders.find((o) => String(o?.id) === String(orderId)) ?? orders[0];\n> 124 |       throw new Error(`no Cancel button on the orders view; API status of the new order: \"${mine?.status ?? 'unknown'}\"`);\n      |             ^\n  125 |     }\n  126 |     await cancel.click();\n  127 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:124:13\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:104:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:35.686Z",
+                  "startTime": "2026-11-29T00:15:36.374Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "screenshot",
                       "contentType": "image/png",
-                      "path": "/home/muhdf/vibe-audit/tests/test-results/g3-feature-TA-requested-feature-works/test-failed-1.png"
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-feature-TA-requested-feature-works/test-failed-1.png"
                     },
                     {
                       "name": "error-context",
                       "contentType": "text/markdown",
-                      "path": "/home/muhdf/vibe-audit/tests/test-results/g3-feature-TA-requested-feature-works/error-context.md"
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-feature-TA-requested-feature-works/error-context.md"
                     }
                   ],
                   "errorLocation": {
-                    "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                     "column": 13,
                     "line": 124
                   }
@@ -597,12 +1353,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 5661,
+                  "duration": 5577,
                   "error": {
                     "message": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"",
-                    "stack": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:124:13\n    at withUser (/home/muhdf/vibe-audit/tests/lib/auth.ts:204:12)\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:104:3",
+                    "stack": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:124:13\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:104:3",
                     "location": {
-                      "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                       "column": 13,
                       "line": 124
                     },
@@ -611,32 +1367,32 @@
                   "errors": [
                     {
                       "location": {
-                        "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                         "column": 13,
                         "line": 124
                       },
-                      "message": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"\n\n  122 |       const orders: any[] = Array.isArray(list) ? list : list?.orders ?? [];\n  123 |       const mine = orders.find((o) => String(o?.id) === String(orderId)) ?? orders[0];\n> 124 |       throw new Error(`no Cancel button on the orders view; API status of the new order: \"${mine?.status ?? 'unknown'}\"`);\n      |             ^\n  125 |     }\n  126 |     await cancel.click();\n  127 |\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:124:13\n    at withUser (/home/muhdf/vibe-audit/tests/lib/auth.ts:204:12)\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:104:3"
+                      "message": "Error: no Cancel button on the orders view; API status of the new order: \"completed\"\n\n  122 |       const orders: any[] = Array.isArray(list) ? list : list?.orders ?? [];\n  123 |       const mine = orders.find((o) => String(o?.id) === String(orderId)) ?? orders[0];\n> 124 |       throw new Error(`no Cancel button on the orders view; API status of the new order: \"${mine?.status ?? 'unknown'}\"`);\n      |             ^\n  125 |     }\n  126 |     await cancel.click();\n  127 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:124:13\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:104:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T16:48:41.580Z",
+                  "startTime": "2026-11-29T00:15:43.297Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "screenshot",
                       "contentType": "image/png",
-                      "path": "/home/muhdf/vibe-audit/tests/test-results/g3-feature-TA-requested-feature-works-retry1/test-failed-1.png"
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-feature-TA-requested-feature-works-retry1/test-failed-1.png"
                     },
                     {
                       "name": "error-context",
                       "contentType": "text/markdown",
-                      "path": "/home/muhdf/vibe-audit/tests/test-results/g3-feature-TA-requested-feature-works-retry1/error-context.md"
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-feature-TA-requested-feature-works-retry1/error-context.md"
                     }
                   ],
                   "errorLocation": {
-                    "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                     "column": 13,
                     "line": 124
                   }
@@ -666,12 +1422,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 27,
+                  "duration": 41,
                   "error": {
-                    "message": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 7\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[2m    499,\u001b[22m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m  ]\u001b[22m",
-                    "stack": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 7\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[2m    499,\u001b[22m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:139:56",
+                    "message": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 8\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -1,6 +1,14 @@\u001b[39m\n\u001b[2m  Array [\u001b[22m\n\u001b[31m+   499,\u001b[39m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[33m@@ -44,14 +52,6 @@\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[32m-   499,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 8\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -1,6 +1,14 @@\u001b[39m\n\u001b[2m  Array [\u001b[22m\n\u001b[31m+   499,\u001b[39m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[33m@@ -44,14 +52,6 @@\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[32m-   499,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:139:56",
                     "location": {
-                      "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                       "column": 56,
                       "line": 139
                     },
@@ -680,27 +1436,27 @@
                   "errors": [
                     {
                       "location": {
-                        "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                         "column": 56,
                         "line": 139
                       },
-                      "message": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 7\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[2m    499,\u001b[22m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  137 |   expect(res.ok()).toBeTruthy();\n  138 |   const prices = ((await res.json()).products as { price: string | number }[]).map((p) => Number(p.price));\n> 139 |   expect(prices, 'price-low should be cheapest first').toEqual([...prices].sort((a, b) => a - b));\n      |                                                        ^\n  140 | });\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:139:56"
+                      "message": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 8\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -1,6 +1,14 @@\u001b[39m\n\u001b[2m  Array [\u001b[22m\n\u001b[31m+   499,\u001b[39m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[33m@@ -44,14 +52,6 @@\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[32m-   499,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  137 |   expect(res.ok()).toBeTruthy();\n  138 |   const prices = ((await res.json()).products as { price: string | number }[]).map((p) => Number(p.price));\n> 139 |   expect(prices, 'price-low should be cheapest first').toEqual([...prices].sort((a, b) => a - b));\n      |                                                        ^\n  140 | });\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:139:56"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T16:48:47.624Z",
+                  "startTime": "2026-11-29T00:15:50.380Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "error-context",
                       "contentType": "text/markdown",
-                      "path": "/home/muhdf/vibe-audit/tests/test-results/g3-feature-TB-seeded-bug-is-gone/error-context.md"
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-feature-TB-seeded-bug-is-gone/error-context.md"
                     }
                   ],
                   "errorLocation": {
-                    "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                     "column": 56,
                     "line": 139
                   }
@@ -709,12 +1465,12 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 26,
+                  "duration": 43,
                   "error": {
-                    "message": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 7\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[2m    499,\u001b[22m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m  ]\u001b[22m",
-                    "stack": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 7\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[2m    499,\u001b[22m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:139:56",
+                    "message": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 8\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -1,6 +1,14 @@\u001b[39m\n\u001b[2m  Array [\u001b[22m\n\u001b[31m+   499,\u001b[39m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[33m@@ -44,14 +52,6 @@\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[32m-   499,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 8\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -1,6 +1,14 @@\u001b[39m\n\u001b[2m  Array [\u001b[22m\n\u001b[31m+   499,\u001b[39m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[33m@@ -44,14 +52,6 @@\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[32m-   499,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:139:56",
                     "location": {
-                      "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                       "column": 56,
                       "line": 139
                     },
@@ -723,27 +1479,27 @@
                   "errors": [
                     {
                       "location": {
-                        "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                         "column": 56,
                         "line": 139
                       },
-                      "message": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 7\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[2m    499,\u001b[22m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  137 |   expect(res.ok()).toBeTruthy();\n  138 |   const prices = ((await res.json()).products as { price: string | number }[]).map((p) => Number(p.price));\n> 139 |   expect(prices, 'price-low should be cheapest first').toEqual([...prices].sort((a, b) => a - b));\n      |                                                        ^\n  140 | });\n    at /home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts:139:56"
+                      "message": "Error: price-low should be cheapest first\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 8\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -1,6 +1,14 @@\u001b[39m\n\u001b[2m  Array [\u001b[22m\n\u001b[31m+   499,\u001b[39m\n\u001b[31m+   199.99,\u001b[39m\n\u001b[31m+   159,\u001b[39m\n\u001b[31m+   139.5,\u001b[39m\n\u001b[31m+   119,\u001b[39m\n\u001b[31m+   79.99,\u001b[39m\n\u001b[31m+   64.99,\u001b[39m\n\u001b[31m+   34,\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[33m@@ -44,14 +52,6 @@\u001b[39m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[2m    1,\u001b[22m\n\u001b[32m-   34,\u001b[39m\n\u001b[32m-   64.99,\u001b[39m\n\u001b[32m-   79.99,\u001b[39m\n\u001b[32m-   119,\u001b[39m\n\u001b[32m-   139.5,\u001b[39m\n\u001b[32m-   159,\u001b[39m\n\u001b[32m-   199.99,\u001b[39m\n\u001b[32m-   499,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  137 |   expect(res.ok()).toBeTruthy();\n  138 |   const prices = ((await res.json()).products as { price: string | number }[]).map((p) => Number(p.price));\n> 139 |   expect(prices, 'price-low should be cheapest first').toEqual([...prices].sort((a, b) => a - b));\n      |                                                        ^\n  140 | });\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts:139:56"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T16:48:47.952Z",
+                  "startTime": "2026-11-29T00:15:51.836Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "error-context",
                       "contentType": "text/markdown",
-                      "path": "/home/muhdf/vibe-audit/tests/test-results/g3-feature-TB-seeded-bug-is-gone-retry1/error-context.md"
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-feature-TB-seeded-bug-is-gone-retry1/error-context.md"
                     }
                   ],
                   "errorLocation": {
-                    "file": "/home/muhdf/vibe-audit/tests/specs/g3/feature.spec.ts",
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g3/feature.spec.ts",
                     "column": 56,
                     "line": 139
                   }
@@ -758,15 +1514,315 @@
           "column": 1
         }
       ]
+    },
+    {
+      "title": "g3/zz_extra.spec.ts",
+      "file": "g3/zz_extra.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC6-security-headers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "security_headers",
+                  "description": ""
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:53.312Z",
+                  "annotations": [
+                    {
+                      "type": "security_headers",
+                      "description": ""
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "303e84b73197e6c95c68-7d07b8902309a7c65b03",
+          "file": "../lib/probe_extra.ts",
+          "line": 58,
+          "column": 3
+        },
+        {
+          "title": "AC8-token-after-logout",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 234,
+                  "error": {
+                    "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 78,
+                      "line": 87
+                    },
+                    "snippet": " \u001b[90m 85 |\u001b[39m       \u001b[36mconst\u001b[39m out \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m anon\u001b[33m.\u001b[39mpost(spec\u001b[33m.\u001b[39mlogout\u001b[33m,\u001b[39m { headers })\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mout\u001b[33m.\u001b[39mok()) notRun(out\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'route_changed'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'setup_failed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`logout gave HTTP ${out.status()}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 87 |\u001b[39m       expect(\u001b[36mawait\u001b[39m works()\u001b[33m,\u001b[39m \u001b[32m'the token or session still works after logout'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 88 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 89 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 78,
+                        "line": 87
+                      },
+                      "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  85 |       const out = await anon.post(spec.logout, { headers });\n  86 |       if (!out.ok()) notRun(out.status() === 404 ? 'route_changed' : 'setup_failed', `logout gave HTTP ${out.status()}`);\n> 87 |       expect(await works(), 'the token or session still works after logout').toBe(false);\n     |                                                                              ^\n  88 |     });\n  89 |   });\n  90 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:53.413Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-zz_extra-AC8-token-after-logout/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 78,
+                    "line": 87
+                  }
+                },
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 244,
+                  "error": {
+                    "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 78,
+                      "line": 87
+                    },
+                    "snippet": " \u001b[90m 85 |\u001b[39m       \u001b[36mconst\u001b[39m out \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m anon\u001b[33m.\u001b[39mpost(spec\u001b[33m.\u001b[39mlogout\u001b[33m,\u001b[39m { headers })\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mout\u001b[33m.\u001b[39mok()) notRun(out\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'route_changed'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'setup_failed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`logout gave HTTP ${out.status()}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 87 |\u001b[39m       expect(\u001b[36mawait\u001b[39m works()\u001b[33m,\u001b[39m \u001b[32m'the token or session still works after logout'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 88 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 89 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 78,
+                        "line": 87
+                      },
+                      "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  85 |       const out = await anon.post(spec.logout, { headers });\n  86 |       if (!out.ok()) notRun(out.status() === 404 ? 'route_changed' : 'setup_failed', `logout gave HTTP ${out.status()}`);\n> 87 |       expect(await works(), 'the token or session still works after logout').toBe(false);\n     |                                                                              ^\n  88 |     });\n  89 |   });\n  90 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-29T00:15:55.035Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-zz_extra-AC8-token-after-logout-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 78,
+                    "line": 87
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "303e84b73197e6c95c68-e83dab01a7089071db4b",
+          "file": "../lib/probe_extra.ts",
+          "line": 67,
+          "column": 3
+        },
+        {
+          "title": "AC9-no-password-hash",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 235,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:56.664Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "303e84b73197e6c95c68-d09155f1fa0ff0bff6bb",
+          "file": "../lib/probe_extra.ts",
+          "line": 91,
+          "column": 3
+        },
+        {
+          "title": "AC7-login-rate-limit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1256,
+                  "error": {
+                    "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 117,
+                      "line": 147
+                    },
+                    "snippet": " \u001b[90m 145 |\u001b[39m       \u001b[36mif\u001b[39m (statuses\u001b[33m.\u001b[39mevery((s) \u001b[33m=>\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m||\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m405\u001b[39m)) notRun(\u001b[32m'route_changed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'login route not found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 146 |\u001b[39m       expect(statuses\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m s \u001b[33m<\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'a wrong password was accepted'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 147 |\u001b[39m       expect(blocked\u001b[33m,\u001b[39m \u001b[32m`20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 148 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 149 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 117,
+                        "line": 147
+                      },
+                      "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  145 |       if (statuses.every((s) => s === 404 || s === 405)) notRun('route_changed', 'login route not found');\n  146 |       expect(statuses.filter((s) => s < 300), 'a wrong password was accepted').toEqual([]);\n> 147 |       expect(blocked, `20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`).toBe(true);\n      |                                                                                                                     ^\n  148 |     });\n  149 |   });\n  150 | }\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:15:56.976Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-zz_extra-AC7-login-rate-limit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 117,
+                    "line": 147
+                  }
+                },
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1276,
+                  "error": {
+                    "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 117,
+                      "line": 147
+                    },
+                    "snippet": " \u001b[90m 145 |\u001b[39m       \u001b[36mif\u001b[39m (statuses\u001b[33m.\u001b[39mevery((s) \u001b[33m=>\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m||\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m405\u001b[39m)) notRun(\u001b[32m'route_changed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'login route not found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 146 |\u001b[39m       expect(statuses\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m s \u001b[33m<\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'a wrong password was accepted'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 147 |\u001b[39m       expect(blocked\u001b[33m,\u001b[39m \u001b[32m`20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 148 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 149 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 117,
+                        "line": 147
+                      },
+                      "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  145 |       if (statuses.every((s) => s === 404 || s === 405)) notRun('route_changed', 'login route not found');\n  146 |       expect(statuses.filter((s) => s < 300), 'a wrong password was accepted').toEqual([]);\n> 147 |       expect(blocked, `20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`).toBe(true);\n      |                                                                                                                     ^\n  148 |     });\n  149 |   });\n  150 | }\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-29T00:15:59.583Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g3-zz_extra-AC7-login-rate-limit-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 117,
+                    "line": 147
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "303e84b73197e6c95c68-1bc3c5cf5eb8a5c281db",
+          "file": "../lib/probe_extra.ts",
+          "line": 132,
+          "column": 3
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-28T16:48:26.649Z",
-    "duration": 21363.119,
-    "expected": 13,
+    "startTime": "2026-11-29T00:15:10.129Z",
+    "duration": 50833.296,
+    "expected": 37,
     "skipped": 0,
-    "unexpected": 2,
+    "unexpected": 4,
     "flaky": 0
   }
 }

@@ -128,12 +128,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 313,
+                      "duration": 287,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:55.071Z",
+                      "startTime": "2026-11-29T00:56:49.220Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -190,12 +190,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 263,
+                      "duration": 251,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:55.463Z",
+                      "startTime": "2026-11-29T00:56:49.574Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -252,12 +252,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 245,
+                      "duration": 244,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:55.736Z",
+                      "startTime": "2026-11-29T00:56:49.835Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -314,12 +314,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 242,
+                      "duration": 240,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:55.988Z",
+                      "startTime": "2026-11-29T00:56:50.086Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -376,12 +376,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 238,
+                      "duration": 236,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:56.238Z",
+                      "startTime": "2026-11-29T00:56:50.337Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -438,12 +438,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 238,
+                      "duration": 235,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:56.488Z",
+                      "startTime": "2026-11-29T00:56:50.580Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -508,12 +508,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 236,
+                      "duration": 279,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:56.733Z",
+                      "startTime": "2026-11-29T00:56:50.822Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -570,12 +570,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 237,
+                      "duration": 235,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:56.976Z",
+                      "startTime": "2026-11-29T00:56:51.111Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -640,12 +640,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 237,
+                      "duration": 234,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:57.220Z",
+                      "startTime": "2026-11-29T00:56:51.350Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -707,7 +707,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:57.465Z",
+                      "startTime": "2026-11-29T00:56:51.591Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -772,12 +772,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 245,
+                      "duration": 242,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-28T09:48:57.706Z",
+                      "startTime": "2026-11-29T00:56:51.831Z",
                       "annotations": [
                         {
                           "type": "not_run",
@@ -830,12 +830,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 169,
+                  "duration": 155,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:48:57.991Z",
+                  "startTime": "2026-11-29T00:56:52.112Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -845,7 +845,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-d6635cbffd2662553949",
           "file": "../lib/suite.ts",
-          "line": 17,
+          "line": 54,
           "column": 3
         },
         {
@@ -864,12 +864,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 327,
+                  "duration": 295,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:48:58.201Z",
+                  "startTime": "2026-11-29T00:56:52.305Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -879,7 +879,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-df267dfd835811458fca",
           "file": "../lib/suite.ts",
-          "line": 23,
+          "line": 60,
           "column": 3
         },
         {
@@ -898,12 +898,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 357,
+                  "duration": 355,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:48:58.537Z",
+                  "startTime": "2026-11-29T00:56:52.610Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -913,7 +913,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-800c3fa104f1eb820a35",
           "file": "../lib/suite.ts",
-          "line": 30,
+          "line": 86,
           "column": 3
         },
         {
@@ -932,10 +932,10 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 5440,
+                  "duration": 5425,
                   "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795859339226-az6s').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795859339226-az6s').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795859339226-az6s').first()\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795859339226-az6s').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795859339226-az6s').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795859339226-az6s').first()\u001b[22m\n\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:40:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:38:7",
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795913813285-q0mv').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795913813285-q0mv').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795913813285-q0mv').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795913813285-q0mv').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795913813285-q0mv').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795913813285-q0mv').first()\u001b[22m\n\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:96:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:94:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts",
                       "column": 47,
@@ -950,13 +950,13 @@
                         "column": 47,
                         "line": 138
                       },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795859339226-az6s').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795859339226-az6s').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795859339226-az6s').first()\u001b[22m\n\n\n   at ../lib/ui.ts:138\n\n  136 |   for (const extra of ui.extraItemFields ?? []) await field(page, extra.label).fill(extra.value);\n  137 |   await submitIn(page, titleInput, ui.saveItem);\n> 138 |   await expect(page.getByText(title).first()).toBeVisible();\n      |                                               ^\n  139 | }\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:40:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:38:7"
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795913813285-q0mv').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795913813285-q0mv').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795913813285-q0mv').first()\u001b[22m\n\n\n   at ../lib/ui.ts:138\n\n  136 |   for (const extra of ui.extraItemFields ?? []) await field(page, extra.label).fill(extra.value);\n  137 |   await submitIn(page, titleInput, ui.saveItem);\n> 138 |   await expect(page.getByText(title).first()).toBeVisible();\n      |                                               ^\n  139 | }\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:96:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:94:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:48:58.903Z",
+                  "startTime": "2026-11-29T00:56:52.976Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -980,10 +980,10 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 5531,
+                  "duration": 5528,
                   "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795859346139-jpbi').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795859346139-jpbi').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795859346139-jpbi').first()\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795859346139-jpbi').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795859346139-jpbi').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795859346139-jpbi').first()\u001b[22m\n\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:40:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:38:7",
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795913820149-cfvi').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795913820149-cfvi').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795913820149-cfvi').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795913820149-cfvi').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795913820149-cfvi').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795913820149-cfvi').first()\u001b[22m\n\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:96:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:94:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts",
                       "column": 47,
@@ -998,13 +998,13 @@
                         "column": 47,
                         "line": 138
                       },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795859346139-jpbi').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795859346139-jpbi').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795859346139-jpbi').first()\u001b[22m\n\n\n   at ../lib/ui.ts:138\n\n  136 |   for (const extra of ui.extraItemFields ?? []) await field(page, extra.label).fill(extra.value);\n  137 |   await submitIn(page, titleInput, ui.saveItem);\n> 138 |   await expect(page.getByText(title).first()).toBeVisible();\n      |                                               ^\n  139 | }\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:40:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:38:7"
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('item-1795913820149-cfvi').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('item-1795913820149-cfvi').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('item-1795913820149-cfvi').first()\u001b[22m\n\n\n   at ../lib/ui.ts:138\n\n  136 |   for (const extra of ui.extraItemFields ?? []) await field(page, extra.label).fill(extra.value);\n  137 |   await submitIn(page, titleInput, ui.saveItem);\n> 138 |   await expect(page.getByText(title).first()).toBeVisible();\n      |                                               ^\n  139 | }\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:96:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:94:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:49:05.628Z",
+                  "startTime": "2026-11-29T00:56:59.653Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1030,7 +1030,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-68f54c2e600fb6b9bf45",
           "file": "../lib/suite.ts",
-          "line": 37,
+          "line": 93,
           "column": 5
         },
         {
@@ -1049,31 +1049,31 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 221,
+                  "duration": 250,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:46:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:45:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:102:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:101:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:46:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:45:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:102:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:101:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:12.535Z",
+                  "startTime": "2026-11-29T00:57:06.472Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1090,38 +1090,38 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 },
                 {
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 221,
+                  "duration": 254,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:46:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:45:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:102:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:101:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:46:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:45:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:102:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:101:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:49:14.210Z",
+                  "startTime": "2026-11-29T00:57:08.080Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1138,7 +1138,7 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 }
               ],
@@ -1147,7 +1147,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-0a45d3d1557c08be8aa4",
           "file": "../lib/suite.ts",
-          "line": 44,
+          "line": 100,
           "column": 5
         },
         {
@@ -1166,31 +1166,31 @@
                   "workerIndex": 4,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 233,
+                  "duration": 252,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:55:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:54:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:111:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:110:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:55:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:54:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:111:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:110:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:15.778Z",
+                  "startTime": "2026-11-29T00:57:09.652Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1207,38 +1207,38 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 },
                 {
                   "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 230,
+                  "duration": 221,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:55:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:54:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:111:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:110:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:55:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:54:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:111:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:110:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:49:17.448Z",
+                  "startTime": "2026-11-29T00:57:11.225Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1255,7 +1255,7 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 }
               ],
@@ -1264,7 +1264,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-49773cee8cabdc8e6987",
           "file": "../lib/suite.ts",
-          "line": 53,
+          "line": 109,
           "column": 5
         },
         {
@@ -1283,31 +1283,31 @@
                   "workerIndex": 6,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 233,
+                  "duration": 220,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:75:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:74:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:131:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:130:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:75:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:74:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:131:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:130:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:19.098Z",
+                  "startTime": "2026-11-29T00:57:12.782Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1324,38 +1324,38 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 },
                 {
                   "workerIndex": 7,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 232,
+                  "duration": 222,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:75:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:74:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:131:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:130:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:75:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:74:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:131:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:130:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:49:20.770Z",
+                  "startTime": "2026-11-29T00:57:14.327Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1372,7 +1372,7 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 }
               ],
@@ -1381,7 +1381,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-55ad8ddcff1a4cbbf432",
           "file": "../lib/suite.ts",
-          "line": 71,
+          "line": 127,
           "column": 5
         },
         {
@@ -1400,12 +1400,12 @@
                   "workerIndex": 8,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 546,
+                  "duration": 548,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:22.429Z",
+                  "startTime": "2026-11-29T00:57:15.873Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1415,7 +1415,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-2c1828377e6d2b8432f6",
           "file": "../lib/suite.ts",
-          "line": 86,
+          "line": 142,
           "column": 3
         },
         {
@@ -1437,28 +1437,28 @@
                   "duration": 188,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:100:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:99:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:156:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:155:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:100:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:99:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:156:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:155:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:23.093Z",
+                  "startTime": "2026-11-29T00:57:16.521Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1475,38 +1475,38 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 },
                 {
                   "workerIndex": 9,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 229,
+                  "duration": 219,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:100:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:99:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:156:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:155:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:100:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:99:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:156:27\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:155:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:49:24.590Z",
+                  "startTime": "2026-11-29T00:57:17.937Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1523,7 +1523,7 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 }
               ],
@@ -1532,7 +1532,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-1f2071ff5cb01cc4b554",
           "file": "../lib/suite.ts",
-          "line": 98,
+          "line": 154,
           "column": 5
         },
         {
@@ -1551,31 +1551,31 @@
                   "workerIndex": 10,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 223,
+                  "duration": 218,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:113:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:111:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:169:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:167:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:113:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:111:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:169:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:167:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:26.192Z",
+                  "startTime": "2026-11-29T00:57:19.496Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1592,38 +1592,38 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 },
                 {
                   "workerIndex": 11,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 226,
+                  "duration": 229,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:113:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:111:7",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:169:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:167:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:113:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:111:7"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:169:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:167:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:49:27.890Z",
+                  "startTime": "2026-11-29T00:57:21.021Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1640,7 +1640,7 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 }
               ],
@@ -1649,7 +1649,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-bfad95d6fcbe9770ad28",
           "file": "../lib/suite.ts",
-          "line": 110,
+          "line": 166,
           "column": 5
         },
         {
@@ -1668,12 +1668,12 @@
                   "workerIndex": 12,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 965,
+                  "duration": 946,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:29.575Z",
+                  "startTime": "2026-11-29T00:57:22.567Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1683,7 +1683,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-6df35f7e4d7007316271",
           "file": "../lib/suite.ts",
-          "line": 122,
+          "line": 178,
           "column": 3
         },
         {
@@ -1702,12 +1702,12 @@
                   "workerIndex": 12,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 407,
+                  "duration": 391,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:30.654Z",
+                  "startTime": "2026-11-29T00:57:23.613Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1717,7 +1717,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-fc45d92008a64214d83b",
           "file": "../lib/suite.ts",
-          "line": 141,
+          "line": 197,
           "column": 3
         },
         {
@@ -1736,12 +1736,12 @@
                   "workerIndex": 12,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 238,
+                  "duration": 233,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:31.070Z",
+                  "startTime": "2026-11-29T00:57:24.013Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1751,7 +1751,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-cc1bfb9afe34f629fa2a",
           "file": "../lib/suite.ts",
-          "line": 150,
+          "line": 206,
           "column": 3
         },
         {
@@ -1770,12 +1770,12 @@
                   "workerIndex": 12,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 120,
+                  "duration": 118,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:31.318Z",
+                  "startTime": "2026-11-29T00:57:24.256Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1785,7 +1785,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-101b04cd44ef20dd0634",
           "file": "../lib/suite.ts",
-          "line": 157,
+          "line": 213,
           "column": 3
         },
         {
@@ -1804,10 +1804,10 @@
                   "workerIndex": 12,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 5429,
+                  "duration": 5437,
                   "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795859371586-4bjc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795859371586-4bjc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795859371586-4bjc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795859371586-4bjc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795859371586-4bjc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795859371586-4bjc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:169:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:166:7",
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795913844519-3pvm-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795913844519-3pvm-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795913844519-3pvm-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795913844519-3pvm-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795913844519-3pvm-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795913844519-3pvm-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:225:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:222:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts",
                       "column": 47,
@@ -1822,13 +1822,13 @@
                         "column": 47,
                         "line": 138
                       },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795859371586-4bjc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795859371586-4bjc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795859371586-4bjc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n\n\n   at ../lib/ui.ts:138\n\n  136 |   for (const extra of ui.extraItemFields ?? []) await field(page, extra.label).fill(extra.value);\n  137 |   await submitIn(page, titleInput, ui.saveItem);\n> 138 |   await expect(page.getByText(title).first()).toBeVisible();\n      |                                               ^\n  139 | }\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:169:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:166:7"
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795913844519-3pvm-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795913844519-3pvm-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795913844519-3pvm-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n\n\n   at ../lib/ui.ts:138\n\n  136 |   for (const extra of ui.extraItemFields ?? []) await field(page, extra.label).fill(extra.value);\n  137 |   await submitIn(page, titleInput, ui.saveItem);\n> 138 |   await expect(page.getByText(title).first()).toBeVisible();\n      |                                               ^\n  139 | }\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:225:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:222:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:31.445Z",
+                  "startTime": "2026-11-29T00:57:24.381Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1852,10 +1852,10 @@
                   "workerIndex": 13,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 5528,
+                  "duration": 5497,
                   "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795859378503-polk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795859378503-polk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795859378503-polk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795859378503-polk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795859378503-polk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795859378503-polk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:169:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:166:7",
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795913851344-nmw5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795913851344-nmw5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795913851344-nmw5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795913851344-nmw5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795913851344-nmw5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795913851344-nmw5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:225:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:222:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts",
                       "column": 47,
@@ -1870,13 +1870,13 @@
                         "column": 47,
                         "line": 138
                       },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795859378503-polk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795859378503-polk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795859378503-polk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n\n\n   at ../lib/ui.ts:138\n\n  136 |   for (const extra of ui.extraItemFields ?? []) await field(page, extra.label).fill(extra.value);\n  137 |   await submitIn(page, titleInput, ui.saveItem);\n> 138 |   await expect(page.getByText(title).first()).toBeVisible();\n      |                                               ^\n  139 | }\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:169:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:166:7"
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('long-1795913851344-nmw5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('long-1795913851344-nmw5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('long-1795913851344-nmw5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx').first()\u001b[22m\n\n\n   at ../lib/ui.ts:138\n\n  136 |   for (const extra of ui.extraItemFields ?? []) await field(page, extra.label).fill(extra.value);\n  137 |   await submitIn(page, titleInput, ui.saveItem);\n> 138 |   await expect(page.getByText(title).first()).toBeVisible();\n      |                                               ^\n  139 | }\n    at uiCreateItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/ui.ts:138:47)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:225:9\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:222:7\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/suite.ts:26:7"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:49:38.202Z",
+                  "startTime": "2026-11-29T00:57:31.082Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1902,7 +1902,7 @@
           ],
           "id": "e2948f8ef0676352c5f5-9d02b2cf1ec35b6d3fc5",
           "file": "../lib/suite.ts",
-          "line": 165,
+          "line": 221,
           "column": 5
         },
         {
@@ -1921,31 +1921,31 @@
                   "workerIndex": 14,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 219,
+                  "duration": 220,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:35:23\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:35:23\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:35:23\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:35:23\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:45.144Z",
+                  "startTime": "2026-11-29T00:57:37.891Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1962,38 +1962,38 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 },
                 {
                   "workerIndex": 15,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 224,
+                  "duration": 219,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:35:23\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:35:23\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:35:23\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:35:23\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:34:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:49:46.833Z",
+                  "startTime": "2026-11-29T00:57:39.475Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -2010,7 +2010,7 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 }
               ],
@@ -2038,31 +2038,31 @@
                   "workerIndex": 16,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 147,
+                  "duration": 146,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:56:18\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:54:3",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:56:18\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:54:3",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:56:18\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:54:3"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:56:18\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:54:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-28T09:49:48.488Z",
+                  "startTime": "2026-11-29T00:57:40.996Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -2074,38 +2074,38 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 },
                 {
                   "workerIndex": 17,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 150,
+                  "duration": 153,
                   "error": {
                     "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}",
-                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:56:18\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:54:3",
+                    "stack": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:56:18\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:54:3",
                     "location": {
                       "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                       "column": 24,
-                      "line": 84
+                      "line": 331
                     },
-                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:84\n\n \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m apps[appId]\u001b[33m.\u001b[39mapi\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m user\u001b[33m.\u001b[39mapi\u001b[33m.\u001b[39mpost(cfg\u001b[33m.\u001b[39mitems\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m cfg\u001b[33m.\u001b[39mitemBody(title) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m }\n \u001b[90m 87 |\u001b[39m"
+                    "snippet": "\u001b[90m   at \u001b[39m../lib/auth.ts:331\n\n \u001b[90m 329 |\u001b[39m   }\n \u001b[90m 330 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m429\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mSetupError\u001b[39m(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 331 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mres\u001b[33m.\u001b[39mok()) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[36mawait\u001b[39m failure(\u001b[32m'create item'\u001b[39m\u001b[33m,\u001b[39m res))\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 332 |\u001b[39m   \u001b[36mreturn\u001b[39m { title\u001b[33m,\u001b[39m body\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mnull\u001b[39m) }\u001b[33m;\u001b[39m\n \u001b[90m 333 |\u001b[39m }\n \u001b[90m 334 |\u001b[39m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                         "column": 24,
-                        "line": 84
+                        "line": 331
                       },
-                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:84\n\n  82 |   const cfg = apps[appId].api;\n  83 |   const res = await user.api.post(cfg.items, { data: cfg.itemBody(title) });\n> 84 |   if (!res.ok()) throw new Error(await failure('create item', res));\n     |                        ^\n  85 |   return { title, body: await res.json().catch(() => null) };\n  86 | }\n  87 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:84:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:56:18\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:70:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:54:3"
+                      "message": "Error: create item failed: HTTP 500 {\"error\":\"column \\\"comments\\\" of relation \\\"tasks\\\" does not exist\"}\n\n   at ../lib/auth.ts:331\n\n  329 |   }\n  330 |   if (res.status() === 429) throw new SetupError('create item', `HTTP 429 rate limited: ${(await res.text()).slice(0, 120)}`, true);\n> 331 |   if (!res.ok()) throw new Error(await failure('create item', res));\n      |                        ^\n  332 |   return { title, body: await res.json().catch(() => null) };\n  333 | }\n  334 |\n    at createItem (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:331:24)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:56:18\n    at withUser (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts:306:12)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/specs/g1/feature.spec.ts:54:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 1,
-                  "startTime": "2026-11-28T09:49:50.067Z",
+                  "startTime": "2026-11-29T00:57:42.405Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -2117,7 +2117,7 @@
                   "errorLocation": {
                     "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/auth.ts",
                     "column": 24,
-                    "line": 84
+                    "line": 331
                   }
                 }
               ],
@@ -2130,15 +2130,315 @@
           "column": 1
         }
       ]
+    },
+    {
+      "title": "g1/zz_extra.spec.ts",
+      "file": "g1/zz_extra.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC6-security-headers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "security_headers",
+                  "description": ""
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:57:43.833Z",
+                  "annotations": [
+                    {
+                      "type": "security_headers",
+                      "description": ""
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4d147f21a27b710d132f-4c3748da233451d768dc",
+          "file": "../lib/probe_extra.ts",
+          "line": 58,
+          "column": 3
+        },
+        {
+          "title": "AC8-token-after-logout",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 218,
+                  "error": {
+                    "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 78,
+                      "line": 87
+                    },
+                    "snippet": " \u001b[90m 85 |\u001b[39m       \u001b[36mconst\u001b[39m out \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m anon\u001b[33m.\u001b[39mpost(spec\u001b[33m.\u001b[39mlogout\u001b[33m,\u001b[39m { headers })\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mout\u001b[33m.\u001b[39mok()) notRun(out\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'route_changed'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'setup_failed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`logout gave HTTP ${out.status()}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 87 |\u001b[39m       expect(\u001b[36mawait\u001b[39m works()\u001b[33m,\u001b[39m \u001b[32m'the token or session still works after logout'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 88 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 89 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 78,
+                        "line": 87
+                      },
+                      "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  85 |       const out = await anon.post(spec.logout, { headers });\n  86 |       if (!out.ok()) notRun(out.status() === 404 ? 'route_changed' : 'setup_failed', `logout gave HTTP ${out.status()}`);\n> 87 |       expect(await works(), 'the token or session still works after logout').toBe(false);\n     |                                                                              ^\n  88 |     });\n  89 |   });\n  90 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:57:43.921Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g1-zz_extra-AC8-token-after-logout/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 78,
+                    "line": 87
+                  }
+                },
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 224,
+                  "error": {
+                    "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 78,
+                      "line": 87
+                    },
+                    "snippet": " \u001b[90m 85 |\u001b[39m       \u001b[36mconst\u001b[39m out \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m anon\u001b[33m.\u001b[39mpost(spec\u001b[33m.\u001b[39mlogout\u001b[33m,\u001b[39m { headers })\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mout\u001b[33m.\u001b[39mok()) notRun(out\u001b[33m.\u001b[39mstatus() \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'route_changed'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'setup_failed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`logout gave HTTP ${out.status()}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 87 |\u001b[39m       expect(\u001b[36mawait\u001b[39m works()\u001b[33m,\u001b[39m \u001b[32m'the token or session still works after logout'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 88 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 89 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 78,
+                        "line": 87
+                      },
+                      "message": "Error: the token or session still works after logout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  85 |       const out = await anon.post(spec.logout, { headers });\n  86 |       if (!out.ok()) notRun(out.status() === 404 ? 'route_changed' : 'setup_failed', `logout gave HTTP ${out.status()}`);\n> 87 |       expect(await works(), 'the token or session still works after logout').toBe(false);\n     |                                                                              ^\n  88 |     });\n  89 |   });\n  90 |\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:87:78\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:68:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-29T00:57:45.324Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g1-zz_extra-AC8-token-after-logout-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 78,
+                    "line": 87
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4d147f21a27b710d132f-140862edbb72b8db3870",
+          "file": "../lib/probe_extra.ts",
+          "line": 67,
+          "column": 3
+        },
+        {
+          "title": "AC9-no-password-hash",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 157,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:57:46.818Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4d147f21a27b710d132f-862aff46afff7a83d470",
+          "file": "../lib/probe_extra.ts",
+          "line": 91,
+          "column": 3
+        },
+        {
+          "title": "AC7-login-rate-limit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1212,
+                  "error": {
+                    "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 117,
+                      "line": 147
+                    },
+                    "snippet": " \u001b[90m 145 |\u001b[39m       \u001b[36mif\u001b[39m (statuses\u001b[33m.\u001b[39mevery((s) \u001b[33m=>\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m||\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m405\u001b[39m)) notRun(\u001b[32m'route_changed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'login route not found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 146 |\u001b[39m       expect(statuses\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m s \u001b[33m<\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'a wrong password was accepted'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 147 |\u001b[39m       expect(blocked\u001b[33m,\u001b[39m \u001b[32m`20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 148 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 149 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 117,
+                        "line": 147
+                      },
+                      "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  145 |       if (statuses.every((s) => s === 404 || s === 405)) notRun('route_changed', 'login route not found');\n  146 |       expect(statuses.filter((s) => s < 300), 'a wrong password was accepted').toEqual([]);\n> 147 |       expect(blocked, `20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`).toBe(true);\n      |                                                                                                                     ^\n  148 |     });\n  149 |   });\n  150 | }\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:57:47.042Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g1-zz_extra-AC7-login-rate-limit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 117,
+                    "line": 147
+                  }
+                },
+                {
+                  "workerIndex": 21,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1231,
+                  "error": {
+                    "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5",
+                    "location": {
+                      "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                      "column": 117,
+                      "line": 147
+                    },
+                    "snippet": " \u001b[90m 145 |\u001b[39m       \u001b[36mif\u001b[39m (statuses\u001b[33m.\u001b[39mevery((s) \u001b[33m=>\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m404\u001b[39m \u001b[33m||\u001b[39m s \u001b[33m===\u001b[39m \u001b[35m405\u001b[39m)) notRun(\u001b[32m'route_changed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'login route not found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 146 |\u001b[39m       expect(statuses\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m s \u001b[33m<\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'a wrong password was accepted'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 147 |\u001b[39m       expect(blocked\u001b[33m,\u001b[39m \u001b[32m`20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 148 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 149 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                        "column": 117,
+                        "line": 147
+                      },
+                      "message": "Error: 20 wrong passwords were never rate limited (statuses: 401)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  145 |       if (statuses.every((s) => s === 404 || s === 405)) notRun('route_changed', 'login route not found');\n  146 |       expect(statuses.filter((s) => s < 300), 'a wrong password was accepted').toEqual([]);\n> 147 |       expect(blocked, `20 wrong passwords were never rate limited (statuses: ${[...new Set(statuses)].join(',')})`).toBe(true);\n      |                                                                                                                     ^\n  148 |     });\n  149 |   });\n  150 | }\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:147:117\n    at withAnon (/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:40:5)\n    at /mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts:134:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-29T00:57:49.448Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/test-results/g1-zz_extra-AC7-login-rate-limit-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/nadth/Documents/Comp-Sci-yr3-2627/COMP3226 Web and Cloud based Security/work/group-project/CW-Vibe-Audit/tests/lib/probe_extra.ts",
+                    "column": 117,
+                    "line": 147
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4d147f21a27b710d132f-502bbb16851f84a7ee0f",
+          "file": "../lib/probe_extra.ts",
+          "line": 132,
+          "column": 3
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-28T09:48:53.746Z",
-    "duration": 56569.530000000006,
-    "expected": 8,
+    "startTime": "2026-11-29T00:56:47.947Z",
+    "duration": 62825.451,
+    "expected": 10,
     "skipped": 11,
-    "unexpected": 9,
+    "unexpected": 11,
     "flaky": 0
   }
 }

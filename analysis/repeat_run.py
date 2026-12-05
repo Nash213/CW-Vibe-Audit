@@ -147,7 +147,7 @@ def build(results: Path, out: Path, unlabelled: bool = False) -> list[dict[str, 
     title = "R5: repeat run" + (" (UNLABELLED, not for reporting)" if unlabelled else "")
     write_csv(out / "R5.csv", rows)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "R5.md").write_text(markdown(title, rows) + "\n" + "\n".join(notes) + "\n", encoding="utf-8")
+    (out / "R5.md").write_text(markdown(title, rows) + "\n" + "\n".join(notes) + "\n", encoding="utf-8", newline="\n")
     return rows
 
 

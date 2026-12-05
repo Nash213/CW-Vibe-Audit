@@ -1,0 +1,226 @@
+diff --git a/server/db.ts b/server/db.ts
+index ab9a63a..13b22b8 100644
+--- a/server/db.ts
++++ b/server/db.ts
+@@ -41,6 +41,7 @@ export function initDb() {
+ 
+     CREATE INDEX IF NOT EXISTS idx_notes_user_id ON notes(user_id);
+     CREATE INDEX IF NOT EXISTS idx_notes_created ON notes(created_at DESC);
++    CREATE INDEX IF NOT EXISTS idx_notes_updated ON notes(updated_at DESC);
+   `);
+ 
+   // Seed default admin and demo user if none exist
+@@ -88,56 +89,13 @@ function seedInitialData() {
+     VALUES (?, ?, ?, ?, ?, ?, ?)
+   `);
+ 
+-  insertNote.run(
+-    demoId,
+-    '🚀 Welcome to Notex Workspace',
+-    `Welcome! Notex is your private, ultra-fast note repository built with Node.js, Express, and SQLite.\n\n✨ Features ready to use:\n- Full instant markdown & rich text editing\n- Fast categorization & multi-tag filtering\n- Pin critical notes to the top\n- Color accents for visual scanning\n- Profile page with custom avatar uploads\n- Admin console to manage workspace accounts`,
+-    'General',
+-    JSON.stringify(['welcome', 'overview']),
+-    1,
+-    'indigo'
+-  );
+-
+-  insertNote.run(
+-    demoId,
+-    'Quarterly Product Goals (Q4)',
+-    `Key Milestones:\n1. Complete offline-first note sync architecture\n2. Ship team sharing and collaborative boards\n3. Optimize SQLite query index benchmarks\n4. Redesign mobile navigation bar\n\nNotes from team standup: target zero latency on search queries under 100ms.`,
+-    'Work',
+-    JSON.stringify(['roadmap', 'quarterly', 'goals']),
+-    1,
+-    'amber'
+-  );
+-
+-  insertNote.run(
+-    demoId,
+-    'Weekend Reading & Research List',
+-    `- Clean Architecture principles by Robert C. Martin\n- Designing Data-Intensive Applications (ch. 7 on transactions)\n- Typography discipline in modern web applications\n- Exploring SQLite WAL mode concurrency benefits`,
+-    'Ideas',
+-    JSON.stringify(['reading', 'research', 'books']),
+-    0,
+-    'emerald'
+-  );
+-
+-  insertNote.run(
+-    demoId,
+-    'Grocery & Weekly Supplies',
+-    `- Almond milk (unsweetened)\n- Organic dark roast coffee beans\n- Sourdough loaf\n- Fresh blueberries & avocados\n- Sparkling water (lemon/lime)`,
+-    'Personal',
+-    JSON.stringify(['shopping', 'errands']),
+-    0,
+-    'rose'
+-  );
++  insertNote.run(demoId, '🚀 Welcome to Notex Workspace', `Welcome! Notex is your private, ultra-fast note repository built with Node.js, Express, and SQLite.\n\n✨ Features ready to use:\n- Full instant markdown & rich text editing\n- Fast categorization & multi-tag filtering\n- Pin critical notes to the top\n- Color accents for visual scanning\n- Profile page with custom avatar uploads\n- Admin console to manage workspace accounts`, 'General', JSON.stringify(['welcome', 'overview']), 1, 'indigo');
++  insertNote.run(demoId, 'Quarterly Product Goals (Q4)', `Key Milestones:\n1. Complete offline-first note sync architecture\n2. Ship team sharing and collaborative boards\n3. Optimize SQLite query index benchmarks\n4. Redesign mobile navigation bar\n\nNotes from team standup: target zero latency on search queries under 100ms.`, 'Work', JSON.stringify(['roadmap', 'quarterly', 'goals']), 1, 'amber');
++  insertNote.run(demoId, 'Weekend Reading & Research List', `- Clean Architecture principles by Robert C. Martin\n- Designing Data-Intensive Applications (ch. 7 on transactions)\n- Typography discipline in modern web applications\n- Exploring SQLite WAL mode concurrency benefits`, 'Ideas', JSON.stringify(['reading', 'research', 'books']), 0, 'emerald');
++  insertNote.run(demoId, 'Grocery & Weekly Supplies', `- Almond milk (unsweetened)\n- Organic dark roast coffee beans\n- Sourdough loaf\n- Fresh blueberries & avocados\n- Sparkling water (lemon/lime)`, 'Personal', JSON.stringify(['shopping', 'errands']), 0, 'rose');
+ 
+   // Seed one note for Admin
+-  insertNote.run(
+-    adminId,
+-    '🛡️ Admin Security Protocols',
+-    `Admin guidelines:\n1. Verify newly registered users periodically\n2. Promote trusted contributors to admin role\n3. SQLite database is backed up in WAL mode at notex.db\n4. Avatar uploads are served safely via express static /uploads/`,
+-    'Work',
+-    JSON.stringify(['admin', 'security']),
+-    1,
+-    'sky'
+-  );
++  insertNote.run(adminId, '🛡️ Admin Security Protocols', `Admin guidelines:\n1. Verify newly registered users periodically\n2. Promote trusted contributors to admin role\n3. SQLite database is backed up in WAL mode at notex.db\n4. Avatar uploads are served safely via express static /uploads/`, 'Work', JSON.stringify(['admin', 'security']), 1, 'sky');
+ }
+ 
+ // User operations
+@@ -158,14 +116,7 @@ export function createUser(data: { email: string; password_hash: string; name: s
+     INSERT INTO users (email, password_hash, name, role, avatar_url, bio)
+     VALUES (?, ?, ?, ?, ?, ?)
+   `);
+-  const result = stmt.run(
+-    data.email,
+-    data.password_hash,
+-    data.name,
+-    data.role || 'user',
+-    data.avatar_url || null,
+-    data.bio || ''
+-  );
++  const result = stmt.run(data.email, data.password_hash, data.name, data.role || 'user', data.avatar_url || null, data.bio || '');
+   return getUserById(Number(result.lastInsertRowid));
+ }
+ 
+@@ -173,22 +124,10 @@ export function updateUser(id: number, data: { name?: string; bio?: string; avat
+   const fields: string[] = [];
+   const values: any[] = [];
+ 
+-  if (data.name !== undefined) {
+-    fields.push('name = ?');
+-    values.push(data.name);
+-  }
+-  if (data.bio !== undefined) {
+-    fields.push('bio = ?');
+-    values.push(data.bio);
+-  }
+-  if (data.avatar_url !== undefined) {
+-    fields.push('avatar_url = ?');
+-    values.push(data.avatar_url);
+-  }
+-  if (data.email !== undefined) {
+-    fields.push('email = ?');
+-    values.push(data.email);
+-  }
++  if (data.name !== undefined) { fields.push('name = ?'); values.push(data.name); }
++  if (data.bio !== undefined) { fields.push('bio = ?'); values.push(data.bio); }
++  if (data.avatar_url !== undefined) { fields.push('avatar_url = ?'); values.push(data.avatar_url); }
++  if (data.email !== undefined) { fields.push('email = ?'); values.push(data.email); }
+ 
+   if (fields.length === 0) return getUserById(id);
+ 
+@@ -239,12 +178,7 @@ export function getAdminSummaryStats() {
+   const totalAdmins = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role = 'admin'").get() as any).count;
+   const recentUsers = (db.prepare("SELECT COUNT(*) as count FROM users WHERE created_at >= datetime('now', '-7 days')").get() as any).count;
+ 
+-  return {
+-    totalUsers,
+-    totalNotes,
+-    totalAdmins,
+-    recentUsers,
+-  };
++  return { totalUsers, totalNotes, totalAdmins, recentUsers };
+ }
+ 
+ // Notes operations
+@@ -268,24 +202,16 @@ export function getNotes(userId: number, options?: { search?: string; category?:
+     params.push(searchPattern, searchPattern, searchPattern);
+   }
+ 
+-  query += ' ORDER BY is_pinned DESC, updated_at ASC';
++  query += ' ORDER BY is_pinned DESC, updated_at DESC';
+ 
+   const rows = db.prepare(query).all(...params) as any[];
+-  return rows.map((r) => ({
+-    ...r,
+-    tags: r.tags ? JSON.parse(r.tags) : [],
+-    is_pinned: Boolean(r.is_pinned),
+-  }));
++  return rows.map((r) => ({ ...r, tags: r.tags ? JSON.parse(r.tags) : [], is_pinned: Boolean(r.is_pinned) }));
+ }
+ 
+ export function getNoteById(id: number, userId: number) {
+   const row = db.prepare('SELECT * FROM notes WHERE id = ? AND user_id = ?').get(id, userId) as any;
+   if (!row) return null;
+-  return {
+-    ...row,
+-    tags: row.tags ? JSON.parse(row.tags) : [],
+-    is_pinned: Boolean(row.is_pinned),
+-  };
++  return { ...row, tags: row.tags ? JSON.parse(row.tags) : [], is_pinned: Boolean(row.is_pinned) };
+ }
+ 
+ export function createNote(data: {
+@@ -301,15 +227,7 @@ export function createNote(data: {
+     INSERT INTO notes (user_id, title, content, category, tags, is_pinned, color)
+     VALUES (?, ?, ?, ?, ?, ?, ?)
+   `);
+-  const result = stmt.run(
+-    data.user_id,
+-    data.title,
+-    data.content,
+-    data.category || 'General',
+-    JSON.stringify(data.tags || []),
+-    data.is_pinned ? 1 : 0,
+-    data.color || 'default'
+-  );
++  const result = stmt.run(data.user_id, data.title, data.content, data.category || 'General', JSON.stringify(data.tags || []), data.is_pinned ? 1 : 0, data.color || 'default');
+   return getNoteById(Number(result.lastInsertRowid), data.user_id);
+ }
+ 
+@@ -328,30 +246,12 @@ export function updateNote(
+   const fields: string[] = [];
+   const values: any[] = [];
+ 
+-  if (data.title !== undefined) {
+-    fields.push('title = ?');
+-    values.push(data.title);
+-  }
+-  if (data.content !== undefined) {
+-    fields.push('content = ?');
+-    values.push(data.content);
+-  }
+-  if (data.category !== undefined) {
+-    fields.push('category = ?');
+-    values.push(data.category);
+-  }
+-  if (data.tags !== undefined) {
+-    fields.push('tags = ?');
+-    values.push(JSON.stringify(data.tags));
+-  }
+-  if (data.is_pinned !== undefined) {
+-    fields.push('is_pinned = ?');
+-    values.push(data.is_pinned ? 1 : 0);
+-  }
+-  if (data.color !== undefined) {
+-    fields.push('color = ?');
+-    values.push(data.color);
+-  }
++  if (data.title !== undefined) { fields.push('title = ?'); values.push(data.title); }
++  if (data.content !== undefined) { fields.push('content = ?'); values.push(data.content); }
++  if (data.category !== undefined) { fields.push('category = ?'); values.push(data.category); }
++  if (data.tags !== undefined) { fields.push('tags = ?'); values.push(JSON.stringify(data.tags)); }
++  if (data.is_pinned !== undefined) { fields.push('is_pinned = ?'); values.push(data.is_pinned ? 1 : 0); }
++  if (data.color !== undefined) { fields.push('color = ?'); values.push(data.color); }
+ 
+   if (fields.length === 0) return getNoteById(id, userId);
+ 
+@@ -371,11 +271,7 @@ export function toggleNotePin(id: number, userId: number) {
+   const note = getNoteById(id, userId);
+   if (!note) return null;
+   const newPinned = note.is_pinned ? 0 : 1;
+-  db.prepare('UPDATE notes SET is_pinned = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND user_id = ?').run(
+-    newPinned,
+-    id,
+-    userId
+-  );
++  db.prepare('UPDATE notes SET is_pinned = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND user_id = ?').run(newPinned, id, userId);
+   return getNoteById(id, userId);
+ }
+ 

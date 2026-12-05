@@ -338,7 +338,9 @@ def import_labels(sheet_path, labels_path, rater, second=False, log=print):
 
     added = updated = unchanged = unsure = disagree = 0
     for row in rows:
-        label = str(row["label"]).strip()
+        raw = row["label"]
+        # Excel stores a typed true/false as a boolean cell.
+        label = ("true" if raw else "false") if isinstance(raw, bool) else str(raw if raw is not None else "").strip().lower()
         if not label:
             continue  # not labelled yet
         if label not in allowed:

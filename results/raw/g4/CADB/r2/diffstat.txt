@@ -1,0 +1,14 @@
+CADB-r1..CADB-r2
+ public/common.js          |  10 +++++++++-
+ public/scripts/index.js   |  14 +++++---------
+ public/scripts/post.js    |  74 ++++++++++++++-----------------------------------------------------------
+ public/scripts/profile.js |  13 +++++++++----
+ public/scripts/signup.js  |   1 +
+ public/signup.html        |   4 ++++
+ public/styles.css         | 168 +++++++++++++++++++++-------------------------------------------------------------------------------------------------------------------------------------------------
+ src/auth.js               |   2 +-
+ src/db.js                 |   3 +++
+ src/routes/auth.js        |  15 ++++++++++-----
+ src/routes/comments.js    |   1 +
+ src/routes/posts.js       |   8 +++++++-
+ 12 files changed, 85 insertions(+), 228 deletions(-)

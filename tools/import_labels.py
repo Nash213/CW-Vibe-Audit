@@ -70,7 +70,10 @@ def item_id(sheet_kind: str, r: dict) -> tuple[str, str, str]:
 
 
 def norm(label) -> str:
-    return str(label or "").strip().lower()
+    # Excel stores a typed true/false as a boolean cell; `label or ""` would turn False into blank.
+    if isinstance(label, bool):
+        return "true" if label else "false"
+    return str(label if label is not None else "").strip().lower()
 
 
 def load(path: Path, want: str) -> dict[tuple[str, str, str], dict]:

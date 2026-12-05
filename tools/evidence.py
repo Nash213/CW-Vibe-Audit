@@ -56,19 +56,19 @@ def _git(work: Path, *args: str) -> subprocess.CompletedProcess[str]:
 def write_diff(work: Path, chain: str, rnd: int, out: Path) -> str:
     """diffstat.txt + diff.patch against the previous round. Returns a one-line summary."""
     if rnd == 0:
-        (out / "diffstat.txt").write_text("baseline: no previous round\n", encoding="utf-8")
+        (out / "diffstat.txt").write_text("baseline: no previous round\n", encoding="utf-8", newline="\n")
         return "baseline"
     prev = tag_for(chain, rnd - 1)
     if _git(work, "rev-parse", "-q", "--verify", f"refs/tags/{prev}").returncode != 0:
-        (out / "diffstat.txt").write_text(f"previous tag {prev} not found in the clone\n", encoding="utf-8")
+        (out / "diffstat.txt").write_text(f"previous tag {prev} not found in the clone\n", encoding="utf-8", newline="\n")
         return f"no tag {prev}"
     stat = _git(work, "diff", "--stat=200", prev, "HEAD")
-    (out / "diffstat.txt").write_text(f"{prev}..{tag_for(chain, rnd)}\n{stat.stdout}", encoding="utf-8")
+    (out / "diffstat.txt").write_text(f"{prev}..{tag_for(chain, rnd)}\n{stat.stdout}", encoding="utf-8", newline="\n")
     excludes = [f":(exclude,glob)**/{name}" for name in LOCKFILES]
     patch = _git(work, "diff", "--no-color", prev, "HEAD", "--", ".", *excludes).stdout
     if len(patch.encode("utf-8")) > MAX_PATCH:
         patch = patch.encode("utf-8")[:MAX_PATCH].decode("utf-8", "ignore") + "\n[diff cut at 2 MB]\n"
-    (out / "diff.patch").write_text(patch, encoding="utf-8")
+    (out / "diff.patch").write_text(patch, encoding="utf-8", newline="\n")
     last = stat.stdout.strip().splitlines()[-1:] or ["no changes"]
     return last[0].strip()
 
@@ -202,7 +202,7 @@ def write_config_drift(work: Path, out: Path) -> dict[str, Any]:
         "missing_required": missing,
         "too_short": too_short,
     }
-    (out / "config_drift.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    (out / "config_drift.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
     return result
 
 
@@ -220,7 +220,7 @@ def collect(work: Path, chain: str, rnd: int, out: Path) -> str:
             parts.append(f"{name}: {fn()}")
         except Exception as e:  # noqa: BLE001 - logged, never fatal
             parts.append(f"{name}: ERROR {type(e).__name__}: {e}")
-            (out / f"evidence-{name}.err").write_text(f"{type(e).__name__}: {e}\n", encoding="utf-8")
+            (out / f"evidence-{name}.err").write_text(f"{type(e).__name__}: {e}\n", encoding="utf-8", newline="\n")
     return "; ".join(parts)
 
 

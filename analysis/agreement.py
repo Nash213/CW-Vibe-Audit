@@ -95,7 +95,7 @@ def build(results: Path, out: Path) -> list[dict[str, str]]:
     write_csv(out / "R4.csv", table)
     out.mkdir(parents=True, exist_ok=True)
     (out / "R4.md").write_text(markdown("R4: rater agreement", table) + "\n" + "\n".join(notes) + "\n",
-                               encoding="utf-8")
+                               encoding="utf-8", newline="\n")
     return table
 
 

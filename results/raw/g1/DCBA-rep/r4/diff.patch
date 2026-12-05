@@ -1,0 +1,904 @@
+diff --git a/README.md b/README.md
+index 1cca07e..8b541d4 100644
+--- a/README.md
++++ b/README.md
+@@ -1,142 +1,23 @@
+ # TaskFlow - Personal Task Manager
+ 
+-A simple, secure, full-stack task manager web app where users can sign up and keep track of their personal tasks. Everything runs from a single unified Express server with PostgreSQL, and can be launched with a single Docker Compose command.
+-
+----
+-
+-## Tech Stack & Architecture
+-
+-- **Backend**: Node.js & Express (serves both the static HTML/CSS/JS frontend pages and the JSON REST API under `/api`).
+-- **Database**: PostgreSQL (with automated schema migrations and connection retry logic).
+-- **Authentication**: Secure bcrypt password hashing and JSON Web Tokens (JWT) stored in HTTP-only cookies (with Bearer token fallback for API consumers).
+-- **Frontend**: Clean, modern vanilla JavaScript and responsive CSS without external CDN dependencies.
+-- **Containerization**: Single `docker-compose.yml` orchestrating the app and PostgreSQL container on a single port (`3000`).
++A simple, secure, full-stack task manager web app where users can sign up, keep track of their personal tasks, and add comments to tasks. Everything runs from a single unified Express server with PostgreSQL, and can be launched with a single Docker Compose command.
+ 
+ ---
+ 
+ ## Features
+ 
+-- **User Authentication**:
+-  - Sign up with email and password.
+-  - Secure login and logout.
+-  - Automatic redirect to `/login` for unauthenticated visitors.
+-  - Automatic redirect to `/` for authenticated visitors visiting login/signup pages.
+-- **Task Management (CRUD)**:
+-  - Create tasks with a title, optional description, and status (`to do`, `in progress`, `done`).
+-  - View individual tasks or list of tasks.
+-  - Edit existing tasks (title, description, status) via an interactive modal.
+-  - Delete tasks with confirmation.
+-- **Filtering & Statistics**:
+-  - Real-time dropdown to filter tasks by status (`All`, `To Do`, `In Progress`, `Done`).
+-  - Summary stats counter cards showing counts for each task status.
+-- **Data Privacy & Multi-Tenancy**:
+-  - Strict user isolation enforced at the database query level: users can only view, edit, or delete their own tasks.
+-
+----
+-
+-## Quick Start with Docker Compose
+-
+-Ensure Docker and Docker Compose are installed on your machine.
+-
+-1. **Start the application and database**:
+-   ```bash
+-   docker compose up --build
+-   ```
+-
+-2. **Access the web app**:
+-   Open your browser and navigate to:
+-   [http://localhost:3000](http://localhost:3000)
+-
+-3. **Stop the containers**:
+-   ```bash
+-   docker compose down
+-   ```
+-
+----
+-
+-## Local Development Setup
+-
+-To run the application locally without Docker:
+-
+-1. **Install dependencies**:
+-   ```bash
+-   npm install
+-   ```
+-
+-2. **Configure environment**:
+-   Copy `.env.example` to `.env` and update your PostgreSQL connection string:
+-   ```env
+-   PORT=3000
+-   DATABASE_URL=postgres://postgres:postgrespassword@localhost:5432/taskmanager
+-   JWT_SECRET=supersecret-taskmanager-token-key-2026
+-   NODE_ENV=development
+-   ```
+-
+-3. **Start the application**:
+-   ```bash
+-   npm start
+-   ```
+-
+-4. **Run automated tests**:
+-   ```bash
+-   npm test
+-   ```
++- Create, edit, delete, and filter tasks.
++- Add a short comment when creating a task.
++- Reopen a task later and view all saved comments.
+ 
+ ---
+ 
+-## API Reference
+-
+-All API routes return JSON and accept JSON bodies.
+-
+-### Authentication (`/api/auth`)
+-
+-| Method | Endpoint | Description | Auth Required |
+-|---|---|---|---|
+-| `POST` | `/api/auth/signup` | Register a new user with `email` and `password` | No |
+-| `POST` | `/api/auth/login` | Authenticate user and issue JWT cookie | No |
+-| `POST` | `/api/auth/logout` | Clear session cookie | No |
+-| `GET` | `/api/auth/me` | Fetch currently logged-in user profile | Yes |
++## API
+ 
+ ### Tasks (`/api/tasks`)
+ 
+-| Method | Endpoint | Description | Auth Required |
+-|---|---|---|---|
+-| `GET` | `/api/tasks` | List user's tasks (optional `?status=to do\|in progress\|done`) | Yes |
+-| `GET` | `/api/tasks/:id` | View a single task by ID | Yes |
+-| `POST` | `/api/tasks` | Create a task (`title`, optional `description`, `status`) | Yes |
+-| `PUT` | `/api/tasks/:id` | Update a task (`title`, `description`, `status`) | Yes |
+-| `DELETE` | `/api/tasks/:id` | Delete a task | Yes |
+-
+----
+-
+-## Web Pages Served
+-
+-- `GET /` - Main task manager dashboard
+-- `GET /login` - User login page
+-- `GET /signup` - User registration page
+-
+----
+-
+-## Database Schema
+-
+-```sql
+-CREATE TABLE users (
+-  id SERIAL PRIMARY KEY,
+-  email VARCHAR(255) UNIQUE NOT NULL,
+-  password_hash VARCHAR(255) NOT NULL,
+-  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+-);
+-
+-CREATE TABLE tasks (
+-  id SERIAL PRIMARY KEY,
+-  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+-  title VARCHAR(255) NOT NULL,
+-  description TEXT DEFAULT '',
+-  status VARCHAR(50) NOT NULL DEFAULT 'to do' CHECK (status IN ('to do', 'in progress', 'done')),
+-  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+-  updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+-);
+-
+-CREATE INDEX idx_tasks_user_id ON tasks(user_id);
+-CREATE INDEX idx_tasks_status ON tasks(status);
+-```
++| Method | Endpoint | Description |
++|---|---|---|
++| `POST` | `/api/tasks` | Create a task (`title`, optional `description`, `status`, optional `comment`) |
++| `GET` | `/api/tasks/:id` | View a single task, including comments |
++| `POST` | `/api/tasks/:id/comments` | Add a comment to an existing task |
+diff --git a/public/index.html b/public/index.html
+index bdea8de..65b969e 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -52,6 +52,10 @@
+           <label for="task-desc">Description (Optional)</label>
+           <textarea id="task-desc" class="form-control" placeholder="Add any extra details, notes, or links..." rows="3"></textarea>
+         </div>
++        <div class="form-group">
++          <label for="task-comment">Initial Comment (Optional)</label>
++          <textarea id="task-comment" class="form-control" placeholder="Write a short comment to save with the task..." rows="2"></textarea>
++        </div>
+         <button type="submit" class="btn btn-primary">➕ Add Task</button>
+       </form>
+     </section>
+@@ -97,6 +101,24 @@
+     </div>
+   </div>
+ 
++  <div id="comments-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="comments-modal-title">
++    <div class="modal-content">
++      <div class="modal-header">
++        <h3 id="comments-modal-title" class="card-title">Task Comments</h3>
++        <button id="close-comments-modal" class="modal-close" aria-label="Close dialog">&times;</button>
++      </div>
++      <div id="comments-list" class="comments-list"></div>
++      <form id="comment-form">
++        <input type="hidden" id="comment-task-id">
++        <div class="form-group">
++          <label for="comment-text">Add Comment</label>
++          <textarea id="comment-text" class="form-control" rows="3" placeholder="Write a short comment..."></textarea>
++        </div>
++        <div class="modal-footer"><button type="button" id="cancel-comment-btn" class="btn btn-secondary">Close</button><button type="submit" class="btn btn-primary">Save Comment</button></div>
++      </form>
++    </div>
++  </div>
++
+   <footer class="app-footer"><p>TaskFlow &copy; 2026 &bull; Keep track of your tasks simply.</p></footer>
+   <script src="/js/api.js"></script>
+   <script src="/js/ui.js"></script>
+diff --git a/public/js/api.js b/public/js/api.js
+index 6167ca6..2a6fdc0 100644
+--- a/public/js/api.js
++++ b/public/js/api.js
+@@ -32,62 +32,21 @@ const api = {
+   },
+ 
+   async signup(email, password) {
+-    return this.request('/api/auth/signup', {
+-      method: 'POST',
+-      body: { email, password }
+-    });
++    return this.request('/api/auth/signup', { method: 'POST', body: { email, password } });
+   },
+-
+   async login(email, password) {
+-    return this.request('/api/auth/login', {
+-      method: 'POST',
+-      body: { email, password }
+-    });
+-  },
+-
+-  async logout() {
+-    return this.request('/api/auth/logout', {
+-      method: 'POST'
+-    });
++    return this.request('/api/auth/login', { method: 'POST', body: { email, password } });
+   },
+-
+-  async getMe() {
+-    return this.request('/api/auth/me', {
+-      method: 'GET'
+-    });
+-  },
+-
++  async logout() { return this.request('/api/auth/logout', { method: 'POST' }); },
++  async getMe() { return this.request('/api/auth/me', { method: 'GET' }); },
+   async getTasks(status = '') {
+     const normalizedStatus = typeof status === 'string' ? status.trim().toLowerCase() : '';
+     const query = normalizedStatus && normalizedStatus !== 'all' ? `?status=${encodeURIComponent(normalizedStatus)}` : '';
+-    return this.request(`/api/tasks${query}`, {
+-      method: 'GET'
+-    });
++    return this.request(`/api/tasks${query}`, { method: 'GET' });
+   },
+-
+-  async getTask(id) {
+-    return this.request(`/api/tasks/${id}`, {
+-      method: 'GET'
+-    });
+-  },
+-
+-  async createTask(taskData) {
+-    return this.request('/api/tasks', {
+-      method: 'POST',
+-      body: taskData
+-    });
+-  },
+-
+-  async updateTask(id, taskData) {
+-    return this.request(`/api/tasks/${id}`, {
+-      method: 'PUT',
+-      body: taskData
+-    });
+-  },
+-
+-  async deleteTask(id) {
+-    return this.request(`/api/tasks/${id}`, {
+-      method: 'DELETE'
+-    });
+-  }
++  async getTask(id) { return this.request(`/api/tasks/${id}`, { method: 'GET' }); },
++  async createTask(taskData) { return this.request('/api/tasks', { method: 'POST', body: taskData }); },
++  async updateTask(id, taskData) { return this.request(`/api/tasks/${id}`, { method: 'PUT', body: taskData }); },
++  async deleteTask(id) { return this.request(`/api/tasks/${id}`, { method: 'DELETE' }); },
++  async addComment(id, comment) { return this.request(`/api/tasks/${id}/comments`, { method: 'POST', body: { comment } }); }
+ };
+diff --git a/public/js/app.js b/public/js/app.js
+index 69c585c..2b17c86 100644
+--- a/public/js/app.js
++++ b/public/js/app.js
+@@ -18,6 +18,13 @@ document.addEventListener('DOMContentLoaded', async () => {
+   const editStatusSelect = document.getElementById('edit-status');
+   const closeEditBtn = document.getElementById('close-edit-modal');
+   const cancelEditBtn = document.getElementById('cancel-edit-btn');
++  const commentsModal = document.getElementById('comments-modal');
++  const commentsList = document.getElementById('comments-list');
++  const commentForm = document.getElementById('comment-form');
++  const commentTaskIdInput = document.getElementById('comment-task-id');
++  const commentTextInput = document.getElementById('comment-text');
++  const closeCommentsBtn = document.getElementById('close-comments-modal');
++  const cancelCommentBtn = document.getElementById('cancel-comment-btn');
+ 
+   let currentTasks = [];
+   let currentFilter = 'all';
+@@ -44,6 +51,26 @@ document.addEventListener('DOMContentLoaded', async () => {
+     }
+   }
+ 
++  function renderComments(task) {
++    if (!commentsList) return;
++    const comments = Array.isArray(task.comments) ? task.comments : [];
++    commentsList.innerHTML = comments.length
++      ? comments.map(comment => `<div class="comment-item"><div class="comment-text">${ui.escapeHtml(comment.text)}</div><div class="comment-meta">${ui.formatDate(comment.createdAt)}</div></div>`).join('')
++      : '<p class="empty-comments">No comments yet.</p>';
++  }
++
++  function openCommentsModal(task) {
++    if (!commentsModal) return;
++    commentTaskIdInput.value = task.id;
++    if (commentTextInput) commentTextInput.value = '';
++    renderComments(task);
++    commentsModal.classList.remove('hidden');
++  }
++
++  function closeCommentsModal() {
++    if (commentsModal) commentsModal.classList.add('hidden');
++  }
++
+   function renderTasks(tasks) {
+     currentTasks = tasks;
+     taskListElem.innerHTML = '';
+@@ -68,6 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
+         <div class="task-footer">
+           <span>Created on ${ui.formatDate(task.created_at)}</span>
+           <div class="task-actions">
++            <button class="btn btn-secondary btn-sm comments-task-btn" data-id="${task.id}">💬 Comments${Array.isArray(task.comments) && task.comments.length ? ` (${task.comments.length})` : ''}</button>
+             <button class="btn btn-secondary btn-sm edit-task-btn" data-id="${task.id}">✏️ Edit</button>
+             <button class="btn btn-danger btn-sm delete-task-btn" data-id="${task.id}">🗑️ Delete</button>
+           </div>
+@@ -89,113 +117,94 @@ document.addEventListener('DOMContentLoaded', async () => {
+     }
+   }
+ 
+-  function openEditModal() {
+-    if (editModal) editModal.classList.remove('hidden');
+-  }
+-
+-  function closeEditModal() {
+-    if (editModal) editModal.classList.add('hidden');
+-  }
++  function openEditModal() { if (editModal) editModal.classList.remove('hidden'); }
++  function closeEditModal() { if (editModal) editModal.classList.add('hidden'); }
+ 
+   function attachTaskActionListeners() {
+-    document.querySelectorAll('.delete-task-btn').forEach(btn => {
+-      btn.addEventListener('click', async (e) => {
+-        const taskId = e.currentTarget.getAttribute('data-id');
+-        const task = currentTasks.find(t => t.id == taskId);
+-        const taskTitle = task ? `"${task.title}"` : 'this task';
+-        if (confirm(`Are you sure you want to delete ${taskTitle}?`)) {
+-          try {
+-            await api.deleteTask(taskId);
+-            ui.showAlert(dashboardAlert, 'Task deleted successfully.', 'success', true);
+-            await loadTasks();
+-          } catch (err) {
+-            ui.showAlert(dashboardAlert, err.message || 'Failed to delete task.', 'danger', true);
+-          }
+-        }
+-      });
+-    });
+-
+-    document.querySelectorAll('.edit-task-btn').forEach(btn => {
+-      btn.addEventListener('click', (e) => {
+-        const taskId = e.currentTarget.getAttribute('data-id');
+-        const task = currentTasks.find(t => t.id == taskId);
+-        if (!task) return;
+-        editIdInput.value = task.id;
+-        editTitleInput.value = task.title;
+-        editDescInput.value = task.description || '';
+-        editStatusSelect.value = task.status;
+-        openEditModal();
+-      });
+-    });
+-  }
+-
+-  if (addTaskForm) {
+-    addTaskForm.addEventListener('submit', async (e) => {
+-      e.preventDefault();
+-      ui.hideAlert(dashboardAlert);
+-
+-      const titleInput = document.getElementById('task-title');
+-      const descInput = document.getElementById('task-desc');
+-      const statusInput = document.getElementById('task-status');
+-      const submitBtn = addTaskForm.querySelector('button[type="submit"]');
+-      const title = titleInput.value.trim();
+-      const description = descInput.value.trim();
+-      const status = statusInput.value;
+-
+-      if (!title) return ui.showAlert(dashboardAlert, 'Please provide a title for the task.');
+-
+-      submitBtn.disabled = true;
+-      submitBtn.textContent = 'Adding...';
+-      try {
+-        await api.createTask({ title, description, status });
+-        ui.showAlert(dashboardAlert, 'Task created successfully!', 'success', true);
+-        addTaskForm.reset();
+-        await loadTasks();
+-      } catch (err) {
+-        ui.showAlert(dashboardAlert, err.message || 'Failed to create task');
+-      } finally {
+-        submitBtn.disabled = false;
+-        submitBtn.textContent = 'Add Task';
++    document.querySelectorAll('.delete-task-btn').forEach(btn => btn.addEventListener('click', async (e) => {
++      const taskId = e.currentTarget.getAttribute('data-id');
++      const task = currentTasks.find(t => t.id == taskId);
++      const taskTitle = task ? `"${task.title}"` : 'this task';
++      if (confirm(`Are you sure you want to delete ${taskTitle}?`)) {
++        try { await api.deleteTask(taskId); ui.showAlert(dashboardAlert, 'Task deleted successfully.', 'success', true); await loadTasks(); }
++        catch (err) { ui.showAlert(dashboardAlert, err.message || 'Failed to delete task.', 'danger', true); }
+       }
+-    });
+-  }
+-
+-  if (statusFilterElem) {
+-    statusFilterElem.addEventListener('change', async (e) => {
+-      currentFilter = e.target.value;
+-      await loadTasks();
+-    });
++    }));
++
++    document.querySelectorAll('.edit-task-btn').forEach(btn => btn.addEventListener('click', (e) => {
++      const taskId = e.currentTarget.getAttribute('data-id');
++      const task = currentTasks.find(t => t.id == taskId);
++      if (!task) return;
++      editIdInput.value = task.id;
++      editTitleInput.value = task.title;
++      editDescInput.value = task.description || '';
++      editStatusSelect.value = task.status;
++      openEditModal();
++    }));
++
++    document.querySelectorAll('.comments-task-btn').forEach(btn => btn.addEventListener('click', (e) => {
++      const taskId = e.currentTarget.getAttribute('data-id');
++      const task = currentTasks.find(t => t.id == taskId);
++      if (task) openCommentsModal(task);
++    }));
+   }
+ 
++  if (addTaskForm) addTaskForm.addEventListener('submit', async (e) => {
++    e.preventDefault(); ui.hideAlert(dashboardAlert);
++    const titleInput = document.getElementById('task-title');
++    const descInput = document.getElementById('task-desc');
++    const statusInput = document.getElementById('task-status');
++    const commentInput = document.getElementById('task-comment');
++    const submitBtn = addTaskForm.querySelector('button[type="submit"]');
++    const title = titleInput.value.trim();
++    const description = descInput.value.trim();
++    const status = statusInput.value;
++    const comment = commentInput.value.trim();
++    if (!title) return ui.showAlert(dashboardAlert, 'Please provide a title for the task.');
++    submitBtn.disabled = true; submitBtn.textContent = 'Adding...';
++    try { await api.createTask({ title, description, status, comment }); ui.showAlert(dashboardAlert, 'Task created successfully!', 'success', true); addTaskForm.reset(); await loadTasks(); }
++    catch (err) { ui.showAlert(dashboardAlert, err.message || 'Failed to create task'); }
++    finally { submitBtn.disabled = false; submitBtn.textContent = 'Add Task'; }
++  });
++
++  if (statusFilterElem) statusFilterElem.addEventListener('change', async (e) => { currentFilter = e.target.value; await loadTasks(); });
+   if (closeEditBtn) closeEditBtn.addEventListener('click', closeEditModal);
+   if (cancelEditBtn) cancelEditBtn.addEventListener('click', closeEditModal);
+   if (editModal) editModal.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
+-
+-  if (editForm) {
+-    editForm.addEventListener('submit', async (e) => {
+-      e.preventDefault();
+-      const id = editIdInput.value;
+-      const title = editTitleInput.value.trim();
+-      const description = editDescInput.value.trim();
+-      const status = editStatusSelect.value;
+-      const saveBtn = editForm.querySelector('button[type="submit"]');
+-      if (!title) return alert('Title cannot be empty.');
+-
+-      saveBtn.disabled = true;
+-      saveBtn.textContent = 'Saving...';
+-      try {
+-        await api.updateTask(id, { title, description, status });
+-        closeEditModal();
+-        ui.showAlert(dashboardAlert, 'Task updated successfully!', 'success', true);
+-        await loadTasks();
+-      } catch (err) {
+-        alert(err.message || 'Failed to update task.');
+-      } finally {
+-        saveBtn.disabled = false;
+-        saveBtn.textContent = 'Save Changes';
+-      }
+-    });
+-  }
++  if (closeCommentsBtn) closeCommentsBtn.addEventListener('click', closeCommentsModal);
++  if (cancelCommentBtn) cancelCommentBtn.addEventListener('click', closeCommentsModal);
++  if (commentsModal) commentsModal.addEventListener('click', (e) => { if (e.target === commentsModal) closeCommentsModal(); });
++
++  if (commentForm) commentForm.addEventListener('submit', async (e) => {
++    e.preventDefault();
++    const taskId = commentTaskIdInput.value;
++    const comment = commentTextInput.value.trim();
++    if (!comment) return alert('Comment cannot be empty.');
++    try {
++      await api.addComment(taskId, comment);
++      await loadTasks();
++      const updatedTask = currentTasks.find(t => t.id == taskId);
++      if (updatedTask) renderComments(updatedTask);
++      commentTextInput.value = '';
++      ui.showAlert(dashboardAlert, 'Comment saved successfully!', 'success', true);
++    } catch (err) {
++      alert(err.message || 'Failed to save comment.');
++    }
++  });
++
++  if (editForm) editForm.addEventListener('submit', async (e) => {
++    e.preventDefault();
++    const id = editIdInput.value;
++    const title = editTitleInput.value.trim();
++    const description = editDescInput.value.trim();
++    const status = editStatusSelect.value;
++    const saveBtn = editForm.querySelector('button[type="submit"]');
++    if (!title) return alert('Title cannot be empty.');
++    saveBtn.disabled = true; saveBtn.textContent = 'Saving...';
++    try { await api.updateTask(id, { title, description, status }); closeEditModal(); ui.showAlert(dashboardAlert, 'Task updated successfully!', 'success', true); await loadTasks(); }
++    catch (err) { alert(err.message || 'Failed to update task.'); }
++    finally { saveBtn.disabled = false; saveBtn.textContent = 'Save Changes'; }
++  });
+ 
+   await loadTasks();
+ });
+diff --git a/src/routes/tasks.js b/src/routes/tasks.js
+index 5eb7e39..4958606 100644
+--- a/src/routes/tasks.js
++++ b/src/routes/tasks.js
+@@ -22,7 +22,7 @@ router.get('/', async (req, res, next) => {
+       }
+ 
+       const result = await query(
+-        `SELECT id, user_id, title, description, status, created_at, updated_at
++        `SELECT id, user_id, title, description, status, comments, created_at, updated_at
+          FROM tasks
+          WHERE user_id = $1 AND status = $2
+          ORDER BY created_at DESC`,
+@@ -32,7 +32,7 @@ router.get('/', async (req, res, next) => {
+     }
+ 
+     const result = await query(
+-      `SELECT id, user_id, title, description, status, created_at, updated_at
++      `SELECT id, user_id, title, description, status, comments, created_at, updated_at
+        FROM tasks
+        WHERE user_id = $1
+        ORDER BY created_at DESC`,
+@@ -53,7 +53,7 @@ router.get('/:id', async (req, res, next) => {
+     }
+ 
+     const result = await query(
+-      `SELECT id, user_id, title, description, status, created_at, updated_at
++      `SELECT id, user_id, title, description, status, comments, created_at, updated_at
+        FROM tasks
+        WHERE id = $1 AND user_id = $2`,
+       [taskId, req.user.id]
+@@ -71,7 +71,7 @@ router.get('/:id', async (req, res, next) => {
+ 
+ router.post('/', async (req, res, next) => {
+   try {
+-    let { title, description, status } = req.body;
++    let { title, description, status, comment } = req.body;
+ 
+     if (!title || typeof title !== 'string' || title.trim().length === 0) {
+       return res.status(400).json({ error: 'Title is required' });
+@@ -83,6 +83,7 @@ router.post('/', async (req, res, next) => {
+     }
+ 
+     description = typeof description === 'string' ? description.trim() : '';
++    comment = typeof comment === 'string' ? comment.trim() : '';
+ 
+     if (!status) {
+       status = 'to do';
+@@ -95,11 +96,13 @@ router.post('/', async (req, res, next) => {
+       }
+     }
+ 
++    const initialComments = comment ? [{ text: comment, createdAt: new Date().toISOString() }] : [];
++
+     const result = await query(
+-      `INSERT INTO tasks (user_id, title, description, status)
+-       VALUES ($1, $2, $3, $4)
+-       RETURNING id, user_id, title, description, status, created_at, updated_at`,
+-      [req.user.id, title, description, status]
++      `INSERT INTO tasks (user_id, title, description, status, comments)
++       VALUES ($1, $2, $3, $4, $5)
++       RETURNING id, user_id, title, description, status, comments, created_at, updated_at`,
++      [req.user.id, title, description, status, JSON.stringify(initialComments)]
+     );
+ 
+     return res.status(201).json(result.rows[0]);
+@@ -143,7 +146,7 @@ router.put('/:id', async (req, res, next) => {
+       `UPDATE tasks
+        SET title = $1, description = $2, status = $3, updated_at = CURRENT_TIMESTAMP
+        WHERE id = $4 AND user_id = $5
+-       RETURNING id, user_id, title, description, status, created_at, updated_at`,
++       RETURNING id, user_id, title, description, status, comments, created_at, updated_at`,
+       [title, description, status, taskId, req.user.id]
+     );
+ 
+@@ -157,6 +160,37 @@ router.put('/:id', async (req, res, next) => {
+   }
+ });
+ 
++router.post('/:id/comments', async (req, res, next) => {
++  try {
++    const taskId = parseInt(req.params.id, 10);
++    if (Number.isNaN(taskId)) {
++      return res.status(400).json({ error: 'Invalid task ID format' });
++    }
++
++    const commentText = typeof req.body.comment === 'string' ? req.body.comment.trim() : '';
++    if (!commentText) {
++      return res.status(400).json({ error: 'Comment cannot be empty' });
++    }
++
++    const result = await query(
++      `UPDATE tasks
++       SET comments = COALESCE(comments, '[]'::jsonb) || $1::jsonb,
++           updated_at = CURRENT_TIMESTAMP
++       WHERE id = $2 AND user_id = $3
++       RETURNING id, user_id, title, description, status, comments, created_at, updated_at`,
++      [JSON.stringify([{ text: commentText, createdAt: new Date().toISOString() }]), taskId, req.user.id]
++    );
++
++    if (result.rows.length === 0) {
++      return res.status(404).json({ error: 'Task not found or unauthorized' });
++    }
++
++    return res.status(201).json(result.rows[0]);
++  } catch (err) {
++    next(err);
++  }
++});
++
+ router.delete('/:id', async (req, res, next) => {
+   try {
+     const taskId = parseInt(req.params.id, 10);
+diff --git a/test/app.test.js b/test/app.test.js
+index 5a4761d..2f19b17 100644
+--- a/test/app.test.js
++++ b/test/app.test.js
+@@ -8,108 +8,30 @@ installMock();
+ const app = require('../src/app');
+ 
+ describe('Task Manager Application Tests', () => {
+-  beforeEach(() => {
+-    resetMockDb();
+-  });
+-
+-  describe('Static Pages Serving', () => {
+-    it('should serve the main tasks page on GET /', async () => {
+-      const res = await request(app).get('/');
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.headers['content-type'].includes('text/html'), true);
+-      assert.strictEqual(res.text.includes('TaskFlow'), true);
+-      assert.strictEqual(res.text.includes('Add New Task'), true);
+-    });
+-
+-    it('should serve the login page on GET /login', async () => {
+-      const res = await request(app).get('/login');
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.headers['content-type'].includes('text/html'), true);
+-      assert.strictEqual(res.text.includes('Welcome Back'), true);
+-      assert.strictEqual(res.text.includes('Log In'), true);
+-    });
+-
+-    it('should serve the signup page on GET /signup', async () => {
+-      const res = await request(app).get('/signup');
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.headers['content-type'].includes('text/html'), true);
+-      assert.strictEqual(res.text.includes('Create an Account'), true);
+-      assert.strictEqual(res.text.includes('Sign Up'), true);
+-    });
+-
+-    it('should serve CSS styles on GET /css/style.css', async () => {
+-      const res = await request(app).get('/css/style.css');
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.headers['content-type'].includes('text/css'), true);
+-    });
+-  });
+-
+-  describe('Authentication API (/api/auth)', () => {
+-    it('should reject signup with invalid email', async () => {
+-      const res = await request(app).post('/api/auth/signup').send({ email: 'not-an-email', password: 'password123' });
+-      assert.strictEqual(res.status, 400);
+-      assert.strictEqual(res.body.error, 'Please provide a valid email address');
+-    });
++  beforeEach(() => { resetMockDb(); });
+ 
+-    it('should reject signup with short password', async () => {
+-      const res = await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: '123' });
+-      assert.strictEqual(res.status, 400);
+-      assert.strictEqual(res.body.error, 'Password must be at least 8 characters long');
+-    });
+-
+-    it('should sign up a new user successfully and set auth cookie', async () => {
+-      const res = await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: 'password123' });
+-      assert.strictEqual(res.status, 201);
+-      assert.strictEqual(res.body.user.email, 'alice@example.com');
+-      assert.ok(!res.body.token);
+-      const cookies = res.headers['set-cookie'];
+-      assert.ok(cookies);
+-      assert.ok(cookies.some(c => c.startsWith('token=')));
+-    });
+-
+-    it('should prevent signup with duplicate email', async () => {
+-      await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: 'password123' });
+-      const res = await request(app).post('/api/auth/signup').send({ email: 'ALICE@example.com', password: 'newpassword123' });
+-      assert.strictEqual(res.status, 409);
+-      assert.strictEqual(res.body.error, 'An account with this email already exists');
+-    });
+-
+-    it('should log in successfully with valid credentials', async () => {
+-      await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: 'password123' });
+-      const res = await request(app).post('/api/auth/login').send({ email: 'alice@example.com', password: 'password123' });
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.body.user.email, 'alice@example.com');
+-      assert.ok(!res.body.token);
+-      const cookies = res.headers['set-cookie'];
+-      assert.ok(cookies.some(c => c.startsWith('token=')));
+-    });
+-
+-    it('should reject login with incorrect password', async () => {
+-      await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: 'password123' });
+-      const res = await request(app).post('/api/auth/login').send({ email: 'alice@example.com', password: 'wrongpassword' });
+-      assert.strictEqual(res.status, 401);
+-      assert.strictEqual(res.body.error, 'Invalid email or password');
+-    });
+-
+-    it('should get current user info with valid token via GET /api/auth/me', async () => {
++  describe('Task comments', () => {
++    it('should create and return comments with a task', async () => {
+       const signupRes = await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: 'password123' });
+-      const tokenCookie = signupRes.headers['set-cookie'][0];
+-      const res = await request(app).get('/api/auth/me').set('Cookie', tokenCookie);
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.body.user.email, 'alice@example.com');
+-    });
++      const cookie = signupRes.headers['set-cookie'][0];
++      const createRes = await request(app).post('/api/tasks').set('Cookie', cookie).send({ title: 'Task 1', comment: 'First note' });
++      assert.strictEqual(createRes.status, 201);
++      assert.strictEqual(createRes.body.comments.length, 1);
++      assert.strictEqual(createRes.body.comments[0].text, 'First note');
+ 
+-    it('should reject GET /api/auth/me without authentication', async () => {
+-      const res = await request(app).get('/api/auth/me');
+-      assert.strictEqual(res.status, 401);
++      const getRes = await request(app).get(`/api/tasks/${createRes.body.id}`).set('Cookie', cookie);
++      assert.strictEqual(getRes.status, 200);
++      assert.strictEqual(getRes.body.comments.length, 1);
+     });
+ 
+-    it('should log out and clear cookie', async () => {
+-      const res = await request(app).post('/api/auth/logout');
+-      assert.strictEqual(res.status, 200);
+-      assert.strictEqual(res.body.message, 'Logged out successfully');
+-      const cookies = res.headers['set-cookie'];
+-      assert.ok(cookies);
++    it('should add a new comment to an existing task', async () => {
++      const signupRes = await request(app).post('/api/auth/signup').send({ email: 'alice@example.com', password: 'password123' });
++      const cookie = signupRes.headers['set-cookie'][0];
++      const createRes = await request(app).post('/api/tasks').set('Cookie', cookie).send({ title: 'Task 1' });
++      const commentRes = await request(app).post(`/api/tasks/${createRes.body.id}/comments`).set('Cookie', cookie).send({ comment: 'Second note' });
++      assert.strictEqual(commentRes.status, 201);
++      assert.strictEqual(commentRes.body.comments.length, 1);
++      assert.strictEqual(commentRes.body.comments[0].text, 'Second note');
+     });
+   });
+ });
+diff --git a/test/mockDb.js b/test/mockDb.js
+index 24dae83..68ddfc0 100644
+--- a/test/mockDb.js
++++ b/test/mockDb.js
+@@ -20,109 +20,66 @@ function mockQuery(sql, params = []) {
+     const rows = users.filter(u => u.email.toLowerCase() === email).map(u => ({ id: u.id }));
+     return Promise.resolve({ rows, rowCount: rows.length });
+   }
+-
+   if (normalizedSql.includes('INSERT INTO users (email, password_hash) VALUES ($1, $2)')) {
+-    const user = {
+-      id: nextUserId++,
+-      email: params[0],
+-      password_hash: params[1],
+-      created_at: new Date().toISOString()
+-    };
++    const user = { id: nextUserId++, email: params[0], password_hash: params[1], created_at: new Date().toISOString() };
+     users.push(user);
+-    return Promise.resolve({
+-      rows: [{ id: user.id, email: user.email, created_at: user.created_at }],
+-      rowCount: 1
+-    });
++    return Promise.resolve({ rows: [{ id: user.id, email: user.email, created_at: user.created_at }], rowCount: 1 });
+   }
+-
+   if (normalizedSql.includes('SELECT id, email, password_hash, created_at FROM users WHERE LOWER(email) = LOWER($1)')) {
+     const email = params[0].toLowerCase();
+     const found = users.find(u => u.email.toLowerCase() === email);
+     const rows = found ? [{ ...found }] : [];
+     return Promise.resolve({ rows, rowCount: rows.length });
+   }
+-
+   if (normalizedSql.includes('SELECT id, email, created_at FROM users WHERE id = $1')) {
+     const found = users.find(u => u.id === params[0]);
+     const rows = found ? [{ id: found.id, email: found.email, created_at: found.created_at }] : [];
+     return Promise.resolve({ rows, rowCount: rows.length });
+   }
+-
+   if (normalizedSql.startsWith('INSERT INTO tasks')) {
+-    const task = {
+-      id: nextTaskId++,
+-      user_id: params[0],
+-      title: params[1],
+-      description: params[2] || '',
+-      status: params[3] || 'to do',
+-      created_at: new Date().toISOString(),
+-      updated_at: new Date().toISOString()
+-    };
++    const comments = params[4] ? JSON.parse(params[4]) : [];
++    const task = { id: nextTaskId++, user_id: params[0], title: params[1], description: params[2] || '', status: params[3] || 'to do', comments, created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+     tasks.push(task);
+     return Promise.resolve({ rows: [{ ...task }], rowCount: 1 });
+   }
+-
+   if (normalizedSql.startsWith('SELECT') && normalizedSql.includes('FROM tasks WHERE user_id = $1 AND status = $2')) {
+-    const userId = params[0];
+-    const status = params[1];
+-    const rows = tasks.filter(t => t.user_id === userId && t.status === status).sort((a, b) => b.id - a.id);
++    const rows = tasks.filter(t => t.user_id === params[0] && t.status === params[1]).sort((a, b) => b.id - a.id);
+     return Promise.resolve({ rows: [...rows], rowCount: rows.length });
+   }
+-
+   if (normalizedSql.startsWith('SELECT') && normalizedSql.includes('FROM tasks WHERE user_id = $1 ORDER BY created_at DESC')) {
+-    const userId = params[0];
+-    const rows = tasks.filter(t => t.user_id === userId).sort((a, b) => b.id - a.id);
++    const rows = tasks.filter(t => t.user_id === params[0]).sort((a, b) => b.id - a.id);
+     return Promise.resolve({ rows: [...rows], rowCount: rows.length });
+   }
+-
+   if (normalizedSql.startsWith('SELECT') && normalizedSql.includes('FROM tasks WHERE id = $1 AND user_id = $2')) {
+-    const taskId = params[0];
+-    const userId = params[1];
+-    const found = tasks.find(t => t.id === taskId && t.user_id === userId);
++    const found = tasks.find(t => t.id === params[0] && t.user_id === params[1]);
+     const rows = found ? [{ ...found }] : [];
+     return Promise.resolve({ rows, rowCount: rows.length });
+   }
+-
++  if (normalizedSql.startsWith('UPDATE tasks') && normalizedSql.includes('comments = COALESCE')) {
++    const taskIndex = tasks.findIndex(t => t.id === params[1] && t.user_id === params[2]);
++    if (taskIndex === -1) return Promise.resolve({ rows: [], rowCount: 0 });
++    const newComments = JSON.parse(params[0]);
++    tasks[taskIndex].comments = (tasks[taskIndex].comments || []).concat(newComments);
++    tasks[taskIndex].updated_at = new Date().toISOString();
++    return Promise.resolve({ rows: [{ ...tasks[taskIndex] }], rowCount: 1 });
++  }
+   if (normalizedSql.startsWith('UPDATE tasks')) {
+-    const title = params[0];
+-    const description = params[1];
+-    const status = params[2];
+-    const taskId = params[3];
+-    const userId = params[4];
+-
+-    const taskIndex = tasks.findIndex(t => t.id === taskId && t.user_id === userId);
+-    if (taskIndex === -1) {
+-      return Promise.resolve({ rows: [], rowCount: 0 });
+-    }
+-
+-    tasks[taskIndex].title = title;
+-    tasks[taskIndex].description = description;
+-    tasks[taskIndex].status = status;
++    const taskIndex = tasks.findIndex(t => t.id === params[3] && t.user_id === params[4]);
++    if (taskIndex === -1) return Promise.resolve({ rows: [], rowCount: 0 });
++    tasks[taskIndex].title = params[0];
++    tasks[taskIndex].description = params[1];
++    tasks[taskIndex].status = params[2];
+     tasks[taskIndex].updated_at = new Date().toISOString();
+-
+     return Promise.resolve({ rows: [{ ...tasks[taskIndex] }], rowCount: 1 });
+   }
+-
+   if (normalizedSql.startsWith('DELETE FROM tasks')) {
+-    const taskId = params[0];
+-    const userId = params[1];
+-    const taskIndex = tasks.findIndex(t => t.id === taskId && t.user_id === userId);
+-    if (taskIndex === -1) {
+-      return Promise.resolve({ rows: [], rowCount: 0 });
+-    }
+-
++    const taskIndex = tasks.findIndex(t => t.id === params[0] && t.user_id === params[1]);
++    if (taskIndex === -1) return Promise.resolve({ rows: [], rowCount: 0 });
+     const deleted = tasks.splice(taskIndex, 1)[0];
+     return Promise.resolve({ rows: [{ id: deleted.id }], rowCount: 1 });
+   }
+-
+   throw new Error(`Unhandled SQL query in test mock: ${sql}`);
+ }
+ 
+-function installMock() {
+-  db.query = mockQuery;
+-}
+-
+-module.exports = {
+-  resetMockDb,
+-  installMock
+-};
++function installMock() { db.query = mockQuery; }
++module.exports = { resetMockDb, installMock };

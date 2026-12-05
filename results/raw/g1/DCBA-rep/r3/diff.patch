@@ -1,0 +1,24 @@
+diff --git a/public/js/api.js b/public/js/api.js
+index 4a62464..6167ca6 100644
+--- a/public/js/api.js
++++ b/public/js/api.js
+@@ -31,7 +31,6 @@ const api = {
+     }
+   },
+ 
+-  // Auth endpoints
+   async signup(email, password) {
+     return this.request('/api/auth/signup', {
+       method: 'POST',
+@@ -58,9 +57,9 @@ const api = {
+     });
+   },
+ 
+-  // Task endpoints
+   async getTasks(status = '') {
+-    const query = status && status !== 'all' ? `?status=${encodeURIComponent(status)}` : '';
++    const normalizedStatus = typeof status === 'string' ? status.trim().toLowerCase() : '';
++    const query = normalizedStatus && normalizedStatus !== 'all' ? `?status=${encodeURIComponent(normalizedStatus)}` : '';
+     return this.request(`/api/tasks${query}`, {
+       method: 'GET'
+     });
